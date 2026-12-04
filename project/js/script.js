@@ -1,6 +1,11 @@
 "use strict";
 
 document.addEventListener("DOMContentLoaded", () => {
+
+    // ==========================================
+    // 1. Assessment Elements
+    // ==========================================
+
     const form = document.getElementById("assessmentForm");
     const progressBar = document.getElementById("progressBar");
     const questionCounter = document.getElementById("questionCounter");
@@ -13,318 +18,521 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const retryButton = document.getElementById("retryAssessment");
 
-    if (!form || !progressBar || !questionCounter || !resultBox) {
-        console.error("Assessment elements could not be found.");
-        return;
-    }
-
     const totalQuestions = 10;
 
-    function getAnswer(questionNumber) {
-        const selected = form.querySelector(
-            `input[name="q${questionNumber}"]:checked`
-        );
+    if (!form || !progressBar || !questionCounter ||
+        !resultBox || !resultIcon || !resultTitle ||
+        !resultDescription || !resultAdvice) {
+        console.error("Assessment initialization failed: Required elements are missing.");
+    } else {
 
-        return selected ? selected.value : null;
-    }
+        // ==========================================
+        // 2. Get Answers
+        // ==========================================
 
-    function getAnsweredCount() {
-        let count = 0;
+        function getAnswer(number) {
+            const selected = form.querySelector(
+                `input[name="q${number}"]:checked`
+            );
 
-        for (let i = 1; i <= totalQuestions; i++) {
-            if (getAnswer(i) !== null) {
-                count++;
-            }
+            return selected ? selected.value : null;
         }
 
-        return count;
-    }
+        function getAnsweredCount() {
+            let count = 0;
 
-    function updateProgress() {
-        const answered = getAnsweredCount();
-        const percentage = (answered / totalQuestions) * 100;
-
-        progressBar.style.width = `${percentage}%`;
-        questionCounter.textContent = `${answered} از ${totalQuestions}`;
-    }
-
-    function createAdvice(text) {
-        const paragraph = document.createElement("p");
-        paragraph.textContent = text;
-        return paragraph;
-    }
-
-    function displayResult({
-        icon,
-        title,
-        description,
-        advice,
-        type = "normal"
-    }) {
-        resultIcon.replaceChildren();
-
-        const iconElement = document.createElement("i");
-        iconElement.className = `fa-solid ${icon}`;
-        resultIcon.appendChild(iconElement);
-
-        resultTitle.textContent = title;
-        resultDescription.textContent = description;
-
-        resultAdvice.replaceChildren();
-
-        advice.forEach((item) => {
-            resultAdvice.appendChild(createAdvice(item));
-        });
-
-        const colors = {
-            normal: {
-                background: "#f3f8ff",
-                border: "#dceaff",
-                iconBackground: "#e3efff",
-                iconColor: "#1265d8"
-            },
-
-            warning: {
-                background: "#fff5f5",
-                border: "#ffd6d6",
-                iconBackground: "#ffe4e4",
-                iconColor: "#dc3545"
-            },
-
-            success: {
-                background: "#effaf4",
-                border: "#cceedd",
-                iconBackground: "#d9f5e6",
-                iconColor: "#169b69"
+            for (let i = 1; i <= totalQuestions; i++) {
+                if (getAnswer(i) !== null) {
+                    count++;
+                }
             }
-        };
 
-        const selectedColor = colors[type] || colors.normal;
-
-        resultBox.style.background = selectedColor.background;
-        resultBox.style.borderColor = selectedColor.border;
-
-        resultIcon.style.background = selectedColor.iconBackground;
-        resultIcon.style.color = selectedColor.iconColor;
-
-        resultBox.hidden = false;
-
-        resultBox.scrollIntoView({
-            behavior: "smooth",
-            block: "center"
-        });
-    }
-
-    function evaluateAnswers() {
-        let fluScore = 0;
-        let coldScore = 0;
-
-        const answers = {};
-
-        for (let i = 1; i <= totalQuestions; i++) {
-            answers[`q${i}`] = getAnswer(i);
+            return count;
         }
 
-        // سؤال 9: علائم هشدار
-        if (answers.q9 === "yes") {
-            displayResult({
-                icon: "fa-triangle-exclamation",
-                title: "نیاز به ارزیابی فوری پزشکی",
-                description:
-                    "پاسخ شما نشان می‌دهد که حداقل یکی از علائم هشدار را دارید.",
-                advice: [
-                    "در صورت تنگی نفس، درد یا فشار قفسه سینه، گیجی شدید، تشنج یا کم‌آبی شدید، فوراً به خدمات اورژانسی مراجعه کنید.",
-                    "این نتیجه را به تأخیر نیندازید و برای ارزیابی پزشکی اقدام کنید."
-                ],
-                type: "warning"
+        // ==========================================
+        // 3. Progress Bar
+        // ==========================================
+
+        function updateProgress() {
+            const answered = getAnsweredCount();
+            const percentage = (answered / totalQuestions) * 100;
+
+            progressBar.style.width = `${percentage}%`;
+            questionCounter.textContent = `${answered} از ${totalQuestions}`;
+            progressBar.setAttribute("aria-valuenow", String(answered));
+        }
+
+        // ==========================================
+        // 4. Result Renderer
+        // ==========================================
+
+        function createAdvice(text) {
+            const paragraph = document.createElement("p");
+            paragraph.textContent = text;
+            return paragraph;
+        }
+
+        function displayResult({
+            icon,
+            title,
+            description,
+            advice,
+            type = "normal"
+        }) {
+            resultIcon.replaceChildren();
+
+            const iconElement = document.createElement("i");
+            iconElement.className = `fa-solid ${icon}`;
+            resultIcon.appendChild(iconElement);
+
+            resultTitle.textContent = title;
+            resultDescription.textContent = description;
+
+            resultAdvice.replaceChildren();
+
+            advice.forEach((item) => {
+                resultAdvice.appendChild(createAdvice(item));
             });
 
-            return;
+            const themes = {
+                normal: {
+                    background: "#f3f8ff",
+                    border: "#dceaff",
+                    iconBackground: "#e3efff",
+                    iconColor: "#1265d8"
+                },
+
+                warning: {
+                    background: "#fff5f5",
+                    border: "#ffd6d6",
+                    iconBackground: "#ffe4e4",
+                    iconColor: "#dc3545"
+                },
+
+                success: {
+                    background: "#effaf4",
+                    border: "#cceedd",
+                    iconBackground: "#d9f5e6",
+                    iconColor: "#169b69"
+                }
+            };
+
+            const theme = themes[type] || themes.normal;
+
+            resultBox.style.background = theme.background;
+            resultBox.style.borderColor = theme.border;
+
+            resultIcon.style.background = theme.iconBackground;
+            resultIcon.style.color = theme.iconColor;
+
+            resultBox.hidden = false;
+
+            resultBox.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+            resultTitle.setAttribute("tabindex", "-1");
+            resultTitle.focus({ preventScroll: true });
         }
 
-        // شروع بیماری
-        if (answers.q1 === "sudden") {
-            fluScore += 3;
-        } else if (answers.q1 === "gradual") {
-            coldScore += 2;
-        }
+        // ==========================================
+        // 5. Assessment Algorithm
+        // ==========================================
 
-        // تب
-        if (answers.q2 === "yes") {
-            fluScore += 3;
-        }
+        function evaluateAnswers() {
 
-        // لرز
-        if (answers.q3 === "yes") {
-            fluScore += 2;
-        }
+            let fluScore = 0;
+            let coldScore = 0;
 
-        // بدن درد
-        if (answers.q4 === "high") {
-            fluScore += 3;
-        } else if (answers.q4 === "low") {
-            fluScore += 1;
-        }
+            const answers = {};
 
-        // خستگی
-        if (answers.q5 === "high") {
-            fluScore += 3;
-        } else if (answers.q5 === "low") {
-            fluScore += 1;
-        }
+            for (let i = 1; i <= totalQuestions; i++) {
+                answers[`q${i}`] = getAnswer(i);
+            }
 
-        // سردرد
-        if (answers.q6 === "yes") {
-            fluScore += 1;
-        }
+            // --------------------------------------
+            // Emergency Warning - Question 9
+            // --------------------------------------
 
-        // سرفه و گلودرد
-        if (answers.q7 === "yes") {
-            fluScore += 1;
-        }
+            if (answers.q9 === "yes") {
 
-        // علائم بینی
-        if (answers.q8 === "yes") {
-            coldScore += 2;
-        }
+                displayResult({
+                    icon: "fa-triangle-exclamation",
 
-        // گروه پرخطر
-        const highRisk = answers.q10 === "yes";
+                    title: "نیاز به ارزیابی فوری پزشکی",
 
-        const advice = [];
+                    description:
+                        "پاسخ شما نشان می‌دهد که حداقل یکی از علائم هشدار را دارید.",
 
-        if (highRisk) {
+                    advice: [
+                        "در صورت تنگی نفس، درد یا فشار قفسه سینه، گیجی شدید، تشنج یا کم‌آبی شدید، فوراً به خدمات اورژانسی مراجعه کنید.",
+                        "برای ارزیابی پزشکی منتظر تکمیل دوره بیماری نمانید."
+                    ],
+
+                    type: "warning"
+                });
+
+                return;
+            }
+
+            // --------------------------------------
+            // Question 1: Symptom Onset
+            // --------------------------------------
+
+            if (answers.q1 === "sudden") {
+                fluScore += 3;
+            } else if (answers.q1 === "gradual") {
+                coldScore += 2;
+            }
+
+            // --------------------------------------
+            // Question 2: Fever
+            // --------------------------------------
+
+            if (answers.q2 === "yes") {
+                fluScore += 3;
+            }
+
+            // --------------------------------------
+            // Question 3: Chills
+            // --------------------------------------
+
+            if (answers.q3 === "yes") {
+                fluScore += 2;
+            }
+
+            // --------------------------------------
+            // Question 4: Muscle Pain
+            // --------------------------------------
+
+            if (answers.q4 === "high") {
+                fluScore += 3;
+            } else if (answers.q4 === "low") {
+                fluScore += 1;
+            }
+
+            // --------------------------------------
+            // Question 5: Fatigue
+            // --------------------------------------
+
+            if (answers.q5 === "high") {
+                fluScore += 3;
+            } else if (answers.q5 === "low") {
+                fluScore += 1;
+            }
+
+            // --------------------------------------
+            // Question 6: Headache
+            // --------------------------------------
+
+            if (answers.q6 === "yes") {
+                fluScore += 1;
+            }
+
+            // --------------------------------------
+            // Question 7: Cough / Sore Throat
+            // --------------------------------------
+
+            if (answers.q7 === "yes") {
+                fluScore += 1;
+            }
+
+            // --------------------------------------
+            // Question 8: Nasal Symptoms
+            // --------------------------------------
+
+            if (answers.q8 === "yes") {
+                coldScore += 2;
+            }
+
+            // --------------------------------------
+            // Question 10: High Risk
+            // --------------------------------------
+
+            const highRisk = answers.q10 === "yes";
+
+            const advice = [];
+
+            if (highRisk) {
+                advice.push(
+                    "با توجه به قرار گرفتن در گروه پرخطر، حتی در صورت خفیف بودن علائم، برای دریافت راهنمایی پزشکی زودهنگام با پزشک تماس بگیرید."
+                );
+            }
+
             advice.push(
-                "با توجه به قرار گرفتن در گروه پرخطر، حتی در صورت خفیف بودن علائم، برای دریافت راهنمایی پزشکی زودهنگام با پزشک تماس بگیرید."
-            );
-        }
-
-        advice.push(
-            "استراحت کنید، مایعات کافی مصرف کنید و از تماس نزدیک با دیگران تا زمان بهبود و رعایت توصیه‌های بهداشتی خودداری کنید."
-        );
-
-        advice.push(
-            "اگر علائم شدید شدند، ادامه پیدا کردند یا پس از بهبود دوباره بدتر شدند، ارزیابی پزشکی لازم است."
-        );
-
-        if (fluScore >= coldScore + 3) {
-            displayResult({
-                icon: "fa-virus",
-                title: "الگوی علائم بیشتر با آنفلوانزا سازگار است",
-                description:
-                    "پاسخ‌های شما برخی ویژگی‌های رایج آنفلوانزا مانند شروع ناگهانی، تب، لرز یا بدن‌درد را نشان می‌دهند.",
-                advice,
-                type: "normal"
-            });
-
-        } else if (coldScore >= fluScore + 2) {
-            displayResult({
-                icon: "fa-head-side-cough",
-                title: "الگوی علائم بیشتر با سرماخوردگی سازگار است",
-                description:
-                    "پاسخ‌های شما بیشتر با الگوی معمول سرماخوردگی، مانند شروع تدریجی یا علائم بینی، همخوانی دارند.",
-                advice,
-                type: "success"
-            });
-
-        } else {
-            displayResult({
-                icon: "fa-stethoscope",
-                title: "الگوی علائم مشخص نیست",
-                description:
-                    "پاسخ‌های شما برای تمایز میان آنفلوانزا و سرماخوردگی کافی نیستند و ممکن است با بیماری‌های تنفسی دیگر نیز همپوشانی داشته باشند.",
-                advice,
-                type: "normal"
-            });
-        }
-    }
-
-    // تغییر پاسخ‌ها و به‌روزرسانی نوار پیشرفت
-    form.addEventListener("change", (event) => {
-        if (event.target.matches('input[type="radio"]')) {
-            updateProgress();
-        }
-    });
-
-    // ارسال پرسش‌نامه
-    form.addEventListener("submit", (event) => {
-        event.preventDefault();
-
-        const answered = getAnsweredCount();
-
-        if (answered !== totalQuestions) {
-            const firstUnanswered = Array.from(
-                { length: totalQuestions },
-                (_, index) => index + 1
-            ).find((number) => getAnswer(number) === null);
-
-            alert(
-                `لطفاً به همه پرسش‌ها پاسخ دهید. پرسش شماره ${firstUnanswered} بدون پاسخ است.`
+                "استراحت کنید، مایعات کافی مصرف کنید و توصیه‌های بهداشتی را رعایت کنید."
             );
 
-            const target = form.querySelector(
-                `input[name="q${firstUnanswered}"]`
+            advice.push(
+                "در صورت شدید شدن علائم، ادامه‌دار بودن بیماری یا بدتر شدن وضعیت پس از بهبود اولیه، ارزیابی پزشکی لازم است."
             );
 
-            if (target) {
-                target.closest(".question").scrollIntoView({
-                    behavior: "smooth",
-                    block: "center"
+            // --------------------------------------
+            // Final Result
+            // --------------------------------------
+
+            if (fluScore >= coldScore + 3) {
+
+                displayResult({
+                    icon: "fa-virus",
+
+                    title: "الگوی علائم بیشتر با آنفلوانزا سازگار است",
+
+                    description:
+                        "پاسخ‌های شما برخی ویژگی‌های رایج آنفلوانزا مانند شروع ناگهانی، تب، لرز یا بدن‌درد را نشان می‌دهند.",
+
+                    advice,
+
+                    type: "normal"
+                });
+
+            } else if (coldScore >= fluScore + 2) {
+
+                displayResult({
+                    icon: "fa-head-side-cough",
+
+                    title: "الگوی علائم بیشتر با سرماخوردگی سازگار است",
+
+                    description:
+                        "پاسخ‌های شما بیشتر با الگوی معمول سرماخوردگی، مانند شروع تدریجی یا علائم بینی، همخوانی دارند.",
+
+                    advice,
+
+                    type: "success"
+                });
+
+            } else {
+
+                displayResult({
+                    icon: "fa-stethoscope",
+
+                    title: "الگوی علائم مشخص نیست",
+
+                    description:
+                        "پاسخ‌های شما برای تمایز میان آنفلوانزا و سرماخوردگی کافی نیستند و ممکن است با بیماری‌های تنفسی دیگر نیز همپوشانی داشته باشند.",
+
+                    advice,
+
+                    type: "normal"
                 });
             }
+        }
 
+        // ==========================================
+        // 6. Input Change
+        // ==========================================
+
+        form.addEventListener("change", (event) => {
+
+            if (event.target.matches('input[type="radio"]')) {
+                updateProgress();
+
+                // Hide old result after changing an answer
+                resultBox.hidden = true;
+            }
+
+        });
+
+        // ==========================================
+        // 7. Form Submission
+        // ==========================================
+
+        form.addEventListener("submit", (event) => {
+
+            event.preventDefault();
+
+            const answered = getAnsweredCount();
+
+            if (answered !== totalQuestions) {
+
+                const firstUnanswered = Array
+                    .from({ length: totalQuestions }, (_, index) => index + 1)
+                    .find((number) => getAnswer(number) === null);
+
+                alert(
+                    `لطفاً به همه پرسش‌ها پاسخ دهید. پرسش شماره ${firstUnanswered} بدون پاسخ است.`
+                );
+
+                const target = form.querySelector(
+                    `input[name="q${firstUnanswered}"]`
+                );
+
+                if (target) {
+                    target.closest(".question").scrollIntoView({
+                        behavior: "smooth",
+                        block: "center"
+                    });
+
+                    target.focus({ preventScroll: true });
+                }
+
+                return;
+            }
+
+            evaluateAnswers();
+
+        });
+
+        // ==========================================
+        // 8. Reset Form
+        // ==========================================
+
+        form.addEventListener("reset", () => {
+
+            setTimeout(() => {
+                updateProgress();
+                resultBox.hidden = true;
+            }, 0);
+
+        });
+
+        // ==========================================
+        // 9. Retry Assessment
+        // ==========================================
+
+        if (retryButton) {
+
+            retryButton.addEventListener("click", () => {
+
+                form.reset();
+
+                resultBox.hidden = true;
+
+                document.getElementById("assessment").scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+            });
+
+        }
+
+        // Initial State
+        updateProgress();
+
+    }
+
+    // ==========================================
+    // 10. Scroll Reveal Animation
+    // ==========================================
+
+    function initializeAnimations() {
+
+        const animatedElements = document.querySelectorAll(
+            ".info-card, .transmission-card, .prevention-card"
+        );
+
+        if (!animatedElements.length) {
             return;
         }
 
-        evaluateAnswers();
-    });
+        // Respect reduced-motion preference
+        const reduceMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
 
-    // پاک کردن پاسخ‌ها
-    form.addEventListener("reset", () => {
-        setTimeout(() => {
-            updateProgress();
-            resultBox.hidden = true;
-        }, 0);
-    });
+        if (reduceMotion || !("IntersectionObserver" in window)) {
+            return;
+        }
 
-    // شروع دوباره ارزیابی
-    if (retryButton) {
-        retryButton.addEventListener("click", () => {
-            form.reset();
+        animatedElements.forEach((element) => {
 
-            resultBox.hidden = true;
+            element.style.opacity = "0";
+            element.style.transform = "translateY(22px)";
+            element.style.transition =
+                "opacity 0.6s ease, transform 0.6s ease";
 
-            document.getElementById("assessment").scrollIntoView({
-                behavior: "smooth",
-                block: "start"
-            });
         });
-    }
 
-    // مقداردهی اولیه
-    updateProgress();
-
-    // انیمیشن ورود بخش‌ها در صورت پشتیبانی مرورگر
-    if ("IntersectionObserver" in window) {
         const observer = new IntersectionObserver(
             (entries, currentObserver) => {
+
                 entries.forEach((entry) => {
+
                     if (entry.isIntersecting) {
-                        entry.target.classList.add("visible");
+
+                        entry.target.style.opacity = "1";
+                        entry.target.style.transform = "translateY(0)";
+
                         currentObserver.unobserve(entry.target);
+
                     }
+
                 });
+
             },
             {
                 threshold: 0.12
             }
         );
 
-        document.querySelectorAll(
-            ".info-card, .transmission-card, .prevention-card"
-        ).forEach((element) => {
-            element.classList.add("animate-ready");
+        animatedElements.forEach((element) => {
             observer.observe(element);
         });
+
     }
+
+    initializeAnimations();
+
+    // ==========================================
+    // 11. FAQ Interaction
+    // ==========================================
+
+    const faqItems = document.querySelectorAll(".faq-list details");
+
+    faqItems.forEach((item) => {
+
+        item.addEventListener("toggle", () => {
+
+            if (!item.open) {
+                return;
+            }
+
+            faqItems.forEach((otherItem) => {
+
+                if (otherItem !== item) {
+                    otherItem.open = false;
+                }
+
+            });
+
+        });
+
+    });
+
+    // ==========================================
+    // 12. Smooth Anchor Navigation
+    // ==========================================
+
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+
+        link.addEventListener("click", (event) => {
+
+            const targetId = link.getAttribute("href");
+
+            if (!targetId || targetId === "#") {
+                return;
+            }
+
+            const target = document.querySelector(targetId);
+
+            if (!target) {
+                return;
+            }
+
+            event.preventDefault();
+
+            target.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        });
+
+    });
+
+    console.log("Influenza website JavaScript initialized successfully.");
+
 });
