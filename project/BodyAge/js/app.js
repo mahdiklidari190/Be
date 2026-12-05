@@ -1,72 +1,77 @@
+
 "use strict";
 
-/* =========================================================
-   VITALAGE - Application
-   ========================================================= */
+/* =========================
+   VitalAge - Application
+========================= */
 
 const $ = (selector) => document.querySelector(selector);
 
 const state = {
-  profile: {
-    name: "کاربر",
-    age: null,
-    height: null,
-    weight: null
-  },
-
+  profile: null,
   scores: {},
-  details: {},
-
+  raw: {},
   hearing: {
-    frequencies: [250, 500, 1000, 2000, 4000, 6000, 8000],
-    index: 0,
-    answers: {},
+    round: 0,
+    total: 5,
+    correct: 0,
     audioContext: null,
     oscillator: null,
-    gainNode: null
+    gain: null,
+    answered: false
   },
-
-  reaction: {
-    running: false,
+  vision: {
     round: 0,
-    totalRounds: 5,
+    total: 8,
+    correct: 0,
+    answer: null
+  },
+  reaction: {
+    round: 0,
+    total: 5,
     times: [],
+    startedAt: 0,
     timeout: null,
-    startTime: 0,
-    targetNumber: null,
-    phase: "idle"
+    waiting: false,
+    active: false
   },
-
-  breathing: {
-    running: false,
-    startTime: 0,
-    interval: null
-  },
-
   memory: {
-    running: false,
     stage: 0,
     totalStages: 3,
     words: [],
-    recalled: new Set(),
-    timer: null,
-    secondsLeft: 0,
-    stageResults: []
-  }
+    allWords: [],
+    score: 0,
+    timer: null
+  },
+  breathing: {
+    startedAt: 0,
+    interval: null,
+    running: false
+  },
+  chart: null
 };
 
-const MEMORY_SETS = [
-  ["سیب", "پنجره", "دریا", "کتاب", "چراغ", "باران", "کلید", "کوه"],
-  ["آینه", "پرنده", "مداد", "باغ", "قطار", "ماه", "لیوان", "درخت"],
-  ["ساعت", "دریاچه", "صندلی", "گل", "ابر", "خیابان", "قاشق", "ستاره"]
+const memorySets = [
+  ["سیب", "کتاب", "دریا", "پنجره", "باران", "چراغ", "مداد", "کوه"],
+  ["آینه", "پرنده", "مدرسه", "لیوان", "جنگل", "کلید", "ابر", "ساعت"],
+  ["قلم", "خیابان", "گل", "دستگاه", "خورشید", "صندلی", "رودخانه", "کفش"]
 ];
 
-/* =========================================================
-   Helpers
-   ========================================================= */
+const visionDirections = [
+  { symbol: "↑", value: "up" },
+  { symbol: "→", value: "right" },
+  { symbol: "↓", value: "down" },
+  { symbol: "←", value: "left" }
+];
 
-function clamp(value, min = 0, max = 100) {
-  return Math.max(min, Math.min(max, value));
+function showMessage(selector, message, type = "normal") {
+  const element = $(selector);
+  if (!element) return;
+
+  element.textContent = message;
+  element.style.color =
+    type === "error" ? "#d9534f" :
+    type === "success" ? "#079887" : "";
 }
 
 function saveScore(id, score) {
@@ -77,32 +82,15 @@ function saveScore(id, score) {
 
   if (!Number.isFinite(score)) return;
 
-  state.scores[id] = clamp(Math.round(score));
-  updateReport();
+  state.scores[id] = Math.max(0, Math.min(100, Math.round(score)));
 }
 
-function showResult(selector, message) {
-  const element = $(selector);
-  if (!element) return;
-
-  element.textContent = message;
-  element.classList.add("visible");
+function randomInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
-function hideResult(selector) {
-  const element = $(selector);
-  if (!element) return;
-
-  element.textContent = "";
-  element.classList.remove("visible");
-}
-
-function formatTime(milliseconds) {
-  return `${(milliseconds / 1000).toFixed(3)} ثانیه`;
-}
-
-function shuffle(array) {
-  const result = [...array];
+function shuffle(items) {
+  const result = [...items];
 
   for (let i = result.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -112,28 +100,44 @@ function shuffle(array) {
   return result;
 }
 
-/* =========================================================
+function normalizeText(text) {
+  return text
+    .trim()
+    .replace(/[،,؛;]+/g, " ")
+    .replace(/\s+/g, " ")
+    .replace(/ي/g, "ی")
+    .replace(/ك/g, "ک")
+    .toLowerCase();
+}
+
+/* =========================
    Profile
-   ========================================================= */
+========================= */
 
 $("#saveProfile").addEventListener("click", () => {
-  const name = $("#userName").value.trim();
-  const age = Number($("#userAge").value);
-  const height = Number($("#userHeight").value);
-  const weight = Number($("#userWeight").value);
+  const name = $("#fullName").value.trim();
+  const age = Number($("#age").value);
+  const height = Number($("#height").value);
+  const weight = Number($("#weight").value);
+  const gender = $("#gender").value;
 
-  if (!Number.isInteger(age) || age < 10 || age > 110) {
-    $("#profileMessage").textContent = "سن باید بین ۱۰ تا ۱۱۰ سال باشد.";
+  if (!Number.isFinite(age) || age < 10 || age > 100) {
+    showMessage("#profileMessage", "سن باید بین ۱۰ تا ۱۰۰ سال باشد.", "error");
     return;
   }
 
   if (!Number.isFinite(height) || height < 100 || height > 230) {
-    $("#profileMessage").textContent = "قد واردشده معتبر نیست.";
+    showMessage("#profileMessage", "قد واردشده معتبر نیست.", "error");
     return;
   }
 
-  if (!Number.isFinite(weight) || weight < 20 || weight > 300) {
-    $("#profileMessage").textContent = "وزن واردشده معتبر نیست.";
+  if (!Number.isFinite(weight) || weight < 25 || weight > 300) {
+    showMessage("#profileMessage", "وزن واردشده معتبر نیست.", "error");
+    return;
+  }
+
+  if (!gender) {
+    showMessage("#profileMessage", "لطفاً گزینه جنسیت را انتخاب کنید.", "error");
     return;
   }
 
@@ -141,933 +145,803 @@ $("#saveProfile").addEventListener("click", () => {
     name: name || "کاربر",
     age,
     height,
-    weight
+    weight,
+    gender,
+    bmi: weight / ((height / 100) ** 2)
   };
 
-  $("#profileMessage").textContent = "اطلاعات با موفقیت ثبت شد.";
-
-  updateReport();
+  showMessage("#profileMessage", "اطلاعات با موفقیت ثبت شد.", "success");
 });
 
-/* =========================================================
-   1. Hearing Test
-   ========================================================= */
+/* =========================
+   Vision Test
+========================= */
 
-function currentFrequency() {
-  return state.hearing.frequencies[state.hearing.index];
+function nextVisionRound() {
+  const target = visionDirections[randomInt(0, visionDirections.length - 1)];
+
+  state.vision.answer = target.value;
+  $("#visionTarget").textContent = target.symbol;
+  $("#visionStatus").textContent =
+    `مرحله ${state.vision.round + 1} از ${state.vision.total}`;
 }
 
-function updateFrequencyDisplay() {
-  $("#frequencyValue").textContent = currentFrequency();
-}
+$("#startVision").addEventListener("click", () => {
+  state.vision.round = 0;
+  state.vision.correct = 0;
+  state.vision.answer = null;
 
-function stopHearingTone() {
-  const hearing = state.hearing;
+  $("#startVision").disabled = true;
+  nextVisionRound();
+});
 
-  if (hearing.oscillator) {
-    try {
-      hearing.oscillator.stop();
-    } catch (error) {
-      // Oscillator may already be stopped.
-    }
+$("#visionChoices").addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-direction]");
+  if (!button || state.vision.answer === null) return;
 
-    hearing.oscillator.disconnect();
-    hearing.oscillator = null;
+  if (button.dataset.direction === state.vision.answer) {
+    state.vision.correct++;
   }
 
-  if (hearing.gainNode) {
-    hearing.gainNode.disconnect();
-    hearing.gainNode = null;
+  state.vision.round++;
+
+  if (state.vision.round >= state.vision.total) {
+    const score = (state.vision.correct / state.vision.total) * 100;
+
+    saveScore("vision", score);
+    state.raw.vision = {
+      correct: state.vision.correct,
+      total: state.vision.total
+    };
+
+    $("#visionTarget").textContent = "✓";
+    $("#visionStatus").textContent =
+      `پایان آزمون: ${state.vision.correct} پاسخ درست از ${state.vision.total}`;
+    $("#startVision").disabled = false;
+    state.vision.answer = null;
+    return;
   }
-}
 
-async function playHearingTone() {
-  const hearing = state.hearing;
+  nextVisionRound();
+});
 
+/* =========================
+   Hearing Test
+   Note: This is not a calibrated
+   audiometry test.
+========================= */
+
+function stopTone() {
   try {
-    stopHearingTone();
-
-    const AudioContextClass =
-      window.AudioContext || window.webkitAudioContext;
-
-    if (!AudioContextClass) {
-      $("#hearingStatus").textContent =
-        "مرورگر شما از پخش صدای آزمایشی پشتیبانی نمی‌کند.";
-      return;
+    if (state.hearing.oscillator) {
+      state.hearing.oscillator.stop();
+      state.hearing.oscillator.disconnect();
     }
 
-    if (!hearing.audioContext) {
-      hearing.audioContext = new AudioContextClass();
+    if (state.hearing.gain) {
+      state.hearing.gain.disconnect();
     }
+  } catch (error) {
+    // The tone may already have stopped.
+  }
 
-    if (hearing.audioContext.state === "suspended") {
-      await hearing.audioContext.resume();
-    }
+  state.hearing.oscillator = null;
+  state.hearing.gain = null;
+}
 
-    const oscillator = hearing.audioContext.createOscillator();
-    const gainNode = hearing.audioContext.createGain();
+function playTone() {
+  stopTone();
 
-    const frequency = currentFrequency();
-    const volume = Number($("#volumeRange").value) / 100;
+  const AudioContextClass =
+    window.AudioContext || window.webkitAudioContext;
 
-    oscillator.type = "sine";
-    oscillator.frequency.value = frequency;
+  if (!AudioContextClass) {
+    showMessage("#hearingStatus", "مرورگر شما از پخش صدای آزمایشی پشتیبانی نمی‌کند.", "error");
+    return;
+  }
 
-    gainNode.gain.setValueAtTime(0, hearing.audioContext.currentTime);
-    gainNode.gain.linearRampToValueAtTime(
-      volume * 0.15,
-      hearing.audioContext.currentTime + 0.08
+  if (!state.hearing.audioContext) {
+    state.hearing.audioContext = new AudioContextClass();
+  }
+
+  const context = state.hearing.audioContext;
+
+  if (context.state === "suspended") {
+    context.resume();
+  }
+
+  const oscillator = context.createOscillator();
+  const gain = context.createGain();
+
+  oscillator.type = "sine";
+  oscillator.frequency.value = 1000;
+
+  gain.gain.setValueAtTime(0.0001, context.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.12, context.currentTime + 0.05);
+  gain.gain.setValueAtTime(0.12, context.currentTime + 0.7);
+  gain.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + 0.85);
+
+  oscillator.connect(gain);
+  gain.connect(context.destination);
+
+  oscillator.start();
+  oscillator.stop(context.currentTime + 0.9);
+
+  state.hearing.oscillator = oscillator;
+  state.hearing.gain = gain;
+
+  oscillator.onended = () => {
+    stopTone();
+  };
+}
+
+function startHearingTest() {
+  state.hearing.round = 0;
+  state.hearing.correct = 0;
+  state.hearing.answered = false;
+
+  showMessage(
+    "#hearingStatus",
+    "صدای آزمایشی را پخش کنید و سپس پاسخ دهید."
+  );
+}
+
+function answerHearing(heard) {
+  if (state.hearing.answered) return;
+
+  state.hearing.answered = true;
+
+  // A positive response is recorded as self-report only.
+  if (heard) {
+    state.hearing.correct++;
+  }
+
+  state.hearing.round++;
+
+  if (state.hearing.round >= state.hearing.total) {
+    const score = (state.hearing.correct / state.hearing.total) * 100;
+
+    saveScore("hearing", score);
+    state.raw.hearing = {
+      heard: state.hearing.correct,
+      total: state.hearing.total
+    };
+
+    showMessage(
+      "#hearingStatus",
+      `ثبت شد: ${state.hearing.correct} پاسخ «شنیدم» از ${state.hearing.total} مرحله. این آزمون شنوایی‌سنجی پزشکی نیست.`,
+      "success"
     );
 
-    oscillator.connect(gainNode);
-    gainNode.connect(hearing.audioContext.destination);
-
-    oscillator.start();
-
-    hearing.oscillator = oscillator;
-    hearing.gainNode = gainNode;
-
-    $("#hearingStatus").textContent =
-      `صدای ${frequency} هرتز در حال پخش است.`;
-
-  } catch (error) {
-    console.error("Hearing audio error:", error);
-
-    $("#hearingStatus").textContent =
-      "پخش صدا ناموفق بود. دوباره تلاش کنید.";
+    $("#playTone").disabled = true;
+    return;
   }
+
+  showMessage(
+    "#hearingStatus",
+    `مرحله ${state.hearing.round} از ${state.hearing.total} ثبت شد. صدای بعدی را پخش کنید.`
+  );
+  $("#playTone").disabled = false;
 }
 
-$("#playTone").addEventListener("click", playHearingTone);
+$("#playTone").addEventListener("click", () => {
+  if (state.hearing.round === 0 && !state.hearing.answered) {
+    startHearingTest();
+  }
+
+  if (state.hearing.answered) {
+    state.hearing.answered = false;
+  }
+
+  playTone();
+  $("#playTone").disabled = true;
+});
 
 $("#stopTone").addEventListener("click", () => {
-  stopHearingTone();
-
-  $("#hearingStatus").textContent = "پخش صدا متوقف شد.";
+  stopTone();
+  $("#playTone").disabled = false;
+  showMessage("#hearingStatus", "پخش صدا متوقف شد.");
 });
 
-function recordHearingAnswer(heard) {
-  state.hearing.answers[currentFrequency()] = heard;
-
-  const answerText = heard
-    ? "پاسخ شما ثبت شد: صدا را شنیدید."
-    : "پاسخ شما ثبت شد: صدا را نشنیدید.";
-
-  $("#hearingStatus").textContent = answerText;
-
-  stopHearingTone();
-
-  const completed = Object.keys(state.hearing.answers).length;
-
-  $("#hearingStatus").textContent +=
-    ` (${completed} از ${state.hearing.frequencies.length} فرکانس)`;
-}
-
-$("#heardYes").addEventListener("click", () => {
-  recordHearingAnswer(true);
-});
-
-$("#heardNo").addEventListener("click", () => {
-  recordHearingAnswer(false);
-});
-
-$("#nextFrequency").addEventListener("click", () => {
-  const hearing = state.hearing;
-
-  if (hearing.answers[currentFrequency()] === undefined) {
-    $("#hearingStatus").textContent =
-      "ابتدا مشخص کنید که صدای آزمایشی را شنیدید یا خیر.";
-    return;
-  }
-
-  stopHearingTone();
-
-  if (hearing.index < hearing.frequencies.length - 1) {
-    hearing.index++;
-    updateFrequencyDisplay();
-
-    $("#hearingStatus").textContent =
-      "برای بررسی فرکانس جدید، روی پخش صدا بزنید.";
-
-    return;
-  }
-
-  finishHearingTest();
-});
-
-function finishHearingTest() {
-  const answers = Object.values(state.hearing.answers);
-
-  const heardCount = answers.filter(Boolean).length;
-  const percentage = Math.round(
-    (heardCount / state.hearing.frequencies.length) * 100
-  );
-
-  saveScore("hearing", percentage);
-
-  state.details.hearing =
-    `${heardCount} از ${state.hearing.frequencies.length} فرکانس ثبت‌شده`;
-
-  showResult(
-    "#hearingResult",
-    `آزمون تمام شد. ${heardCount} فرکانس از ${state.hearing.frequencies.length} فرکانس گزارش شد.`
-  );
-
-  $("#hearingStatus").textContent =
-    "آزمون شنوایی به پایان رسید.";
-
-  $("#nextFrequency").disabled = true;
-  $("#playTone").disabled = true;
-}
-
-/* =========================================================
-   2. Reaction Test
-   ========================================================= */
-
-function resetReactionDisplay() {
-  $("#reactionDisplay").className = "reaction-display";
-  $("#reactionNumber").textContent = "آماده‌اید؟";
-  $("#reactionHint").textContent =
-    "پس از نمایش عدد هدف، سریع دکمه را بزنید.";
-}
-
-function updateReactionRound() {
-  $("#reactionRound").textContent =
-    `${state.reaction.round} / ${state.reaction.totalRounds}`;
-}
-
-function startReactionTest() {
-  const reaction = state.reaction;
-
-  clearTimeout(reaction.timeout);
-
-  reaction.running = true;
-  reaction.round = 0;
-  reaction.times = [];
-  reaction.phase = "idle";
-
-  hideResult("#reactionResult");
-  resetReactionDisplay();
-
-  $("#startReaction").disabled = true;
-  $("#reactionHit").disabled = true;
-
-  $("#reactionStatus").textContent =
-    "آماده باشید. عدد هدف به‌صورت تصادفی ظاهر می‌شود.";
-
-  updateReactionRound();
-
-  nextReactionRound();
-}
-
-function nextReactionRound() {
-  const reaction = state.reaction;
-
-  if (!reaction.running) return;
-
-  if (reaction.round >= reaction.totalRounds) {
-    finishReactionTest();
-    return;
-  }
-
-  reaction.round++;
-  reaction.phase = "waiting";
-
-  updateReactionRound();
-
-  const randomDelay = 1500 + Math.random() * 3500;
-  const randomTarget = Math.floor(Math.random() * 90) + 10;
-
-  reaction.targetNumber = randomTarget;
-
-  $("#reactionDisplay").className = "reaction-display waiting";
-  $("#reactionNumber").textContent = "منتظر بمانید...";
-  $("#reactionHint").textContent =
-    "هنوز دکمه را نزنید.";
-
-  $("#reactionHit").disabled = true;
-
-  reaction.timeout = setTimeout(() => {
-    if (!reaction.running) return;
-
-    reaction.phase = "go";
-    reaction.startTime = performance.now();
-
-    $("#reactionDisplay").className = "reaction-display go";
-    $("#reactionNumber").textContent = randomTarget;
-    $("#reactionHint").textContent =
-      "اکنون دکمه را بزنید!";
-
-    $("#reactionHit").disabled = false;
-
-    $("#reactionStatus").textContent =
-      `عدد هدف ${randomTarget} نمایش داده شد.`;
-
-  }, randomDelay);
-}
-
-function reactionClicked() {
-  const reaction = state.reaction;
-
-  if (!reaction.running) return;
-
-  if (reaction.phase === "waiting") {
-    clearTimeout(reaction.timeout);
-
-    reaction.running = false;
-    reaction.phase = "idle";
-
-    $("#reactionDisplay").className =
-      "reaction-display too-soon";
-
-    $("#reactionNumber").textContent = "زود بود!";
-    $("#reactionHint").textContent =
-      "قبل از نمایش عدد دکمه را زدید.";
-
-    $("#reactionHit").disabled = true;
-    $("#startReaction").disabled = false;
-
-    $("#reactionStatus").textContent =
-      "این نوبت نامعتبر شد. آزمون را دوباره شروع کنید.";
-
-    return;
-  }
-
-  if (reaction.phase !== "go") return;
-
-  const elapsed = performance.now() - reaction.startTime;
-
-  reaction.times.push(elapsed);
-  reaction.phase = "answered";
-
-  $("#reactionHit").disabled = true;
-
-  $("#reactionNumber").textContent =
-    `${Math.round(elapsed)} ms`;
-
-  $("#reactionHint").textContent =
-    "زمان واکنش ثبت شد.";
-
-  $("#reactionStatus").textContent =
-    `زمان واکنش: ${formatTime(elapsed)}`;
-
-  const delay = 900;
-
-  reaction.timeout = setTimeout(() => {
-    nextReactionRound();
+$("#heardYes").addEventListener("click", () => answerHearing(true));
+$("#heardNo").addEventListener("click", () => answerHearing(false));
+
+/* =========================
+   Reaction Test
+========================= */
+
+function resetReactionTarget() {
+  const target = $("#reactionTarget");
+
+  target.classList.remove("active");
+  target.textContent = "منتظر بمانید...";
+  state.reaction.waiting = true;
+  state.reaction.active = false;
+
+  const delay = randomInt(1500, 4000);
+
+  state.reaction.timeout = setTimeout(() => {
+    if (!state.reaction.waiting) return;
+
+    target.classList.add("active");
+    target.textContent = "اکنون کلیک کنید!";
+    state.reaction.startedAt = performance.now();
+    state.reaction.waiting = false;
+    state.reaction.active = true;
   }, delay);
 }
 
 function finishReactionTest() {
-  const reaction = state.reaction;
+  const times = state.reaction.times;
+  const average = times.reduce((sum, value) => sum + value, 0) / times.length;
 
-  reaction.running = false;
-  reaction.phase = "finished";
-
-  $("#reactionHit").disabled = true;
-  $("#startReaction").disabled = false;
-
-  if (reaction.times.length === 0) {
-    $("#reactionStatus").textContent =
-      "هیچ زمان معتبری ثبت نشد.";
-    return;
-  }
-
-  const sorted = [...reaction.times].sort((a, b) => a - b);
-
-  const average =
-    sorted.reduce((sum, value) => sum + value, 0) /
-    sorted.length;
-
-  const median =
-    sorted.length % 2 === 0
-      ? (sorted[sorted.length / 2 - 1] +
-          sorted[sorted.length / 2]) / 2
-      : sorted[Math.floor(sorted.length / 2)];
-
-  /*
-    این امتیاز فقط یک شاخص داخلی و غیرتشخیصی است.
-    مبنای علمی برای تبدیل زمان واکنش به سن زیستی نیست.
-  */
-
-  const score = clamp(
-    100 - ((average - 180) / 7)
-  );
+  // An indicative score, not a clinical reference.
+  const score = Math.max(0, Math.min(100, 100 - ((average - 180) / 5)));
 
   saveScore("reaction", score);
+  state.raw.reaction = {
+    times: [...times],
+    average: Math.round(average)
+  };
 
-  state.details.reaction =
-    `میانگین ${Math.round(average)} میلی‌ثانیه، میانه ${Math.round(median)} میلی‌ثانیه`;
+  $("#reactionTarget").classList.remove("active");
+  $("#reactionTarget").textContent = `${Math.round(average)} میلی‌ثانیه`;
+  $("#reactionStatus").textContent =
+    `پایان آزمون؛ میانگین زمان واکنش: ${Math.round(average)} میلی‌ثانیه`;
+  $("#startReaction").disabled = false;
+}
 
-  showResult(
-    "#reactionResult",
-    `میانگین واکنش: ${Math.round(average)} میلی‌ثانیه | میانه: ${Math.round(median)} میلی‌ثانیه`
-  );
+$("#startReaction").addEventListener("click", () => {
+  clearTimeout(state.reaction.timeout);
+
+  state.reaction.round = 0;
+  state.reaction.times = [];
+  state.reaction.waiting = false;
+  state.reaction.active = false;
+
+  $("#startReaction").disabled = true;
+  $("#reactionStatus").textContent = "به محض ظاهر شدن هدف کلیک کنید.";
+
+  resetReactionTarget();
+});
+
+$("#reactionTarget").addEventListener("click", () => {
+  if (!state.reaction.active) {
+    if (state.reaction.waiting) {
+      clearTimeout(state.reaction.timeout);
+      state.reaction.waiting = false;
+      $("#reactionTarget").textContent = "زود کلیک کردی!";
+      $("#reactionStatus").textContent = "این مرحله از دست رفت. آزمون را دوباره شروع کنید.";
+      $("#startReaction").disabled = false;
+    }
+    return;
+  }
+
+  const elapsed = performance.now() - state.reaction.startedAt;
+
+  state.reaction.times.push(elapsed);
+  state.reaction.round++;
+  state.reaction.active = false;
+
+  if (state.reaction.round >= state.reaction.total) {
+    finishReactionTest();
+    return;
+  }
 
   $("#reactionStatus").textContent =
-    "آزمون واکنش به پایان رسید.";
+    `مرحله ${state.reaction.round} ثبت شد؛ مرحله بعدی آماده می‌شود.`;
 
-  $("#reactionNumber").textContent =
-    `${Math.round(average)} ms`;
+  resetReactionTarget();
+});
 
-  $("#reactionHint").textContent =
-    "میانگین زمان واکنش شما";
+/* =========================
+   Breathing Stopwatch
+   Not a breath-holding challenge.
+========================= */
 
-  updateReactionRound();
+function formatTime(milliseconds) {
+  const seconds = Math.floor(milliseconds / 1000);
+  const minutes = Math.floor(seconds / 60);
+  const remaining = seconds % 60;
+
+  return `${String(minutes).padStart(2, "0")}:${String(remaining).padStart(2, "0")}`;
 }
 
-$("#startReaction").addEventListener("click", startReactionTest);
-$("#reactionHit").addEventListener("click", reactionClicked);
+function stopBreathingTimer() {
+  if (!state.breathing.running) return;
 
-/* =========================================================
-   3. Breathing Test
-   ========================================================= */
+  clearInterval(state.breathing.interval);
 
-function formatClock(milliseconds) {
-  const totalSeconds = Math.floor(milliseconds / 1000);
-  const minutes = Math.floor(totalSeconds / 60);
-  const seconds = totalSeconds % 60;
+  const elapsed = performance.now() - state.breathing.startedAt;
 
-  return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+  state.breathing.running = false;
+  state.raw.breathingMilliseconds = Math.round(elapsed);
+
+  $("#breathTimer").textContent = formatTime(elapsed);
+  $("#startBreath").disabled = false;
+
+  showMessage(
+    "#breathStatus",
+    `زمان ثبت‌شده: ${formatTime(elapsed)}. این مقدار به‌تنهایی معیار سلامت ریه نیست.`,
+    "success"
+  );
 }
 
-function startBreathingTest() {
-  const breathing = state.breathing;
+$("#startBreath").addEventListener("click", () => {
+  if (state.breathing.running) return;
 
-  if (breathing.running) return;
+  state.breathing.startedAt = performance.now();
+  state.breathing.running = true;
 
-  breathing.running = true;
-  breathing.startTime = performance.now();
+  $("#startBreath").disabled = true;
 
-  hideResult("#breathingResult");
-
-  $("#startBreathing").disabled = true;
-  $("#stopBreathing").disabled = false;
-
-  $("#breathingCircle").classList.add("active");
-
-  $("#breathingLabel").textContent =
-    "زمان در حال ثبت است";
-
-  $("#breathingStatus").textContent =
-    "در صورت هرگونه ناراحتی فوراً توقف را بزنید.";
-
-  breathing.interval = setInterval(() => {
-    if (!breathing.running) return;
-
-    const elapsed = performance.now() - breathing.startTime;
-
-    $("#breathingTimer").textContent =
-      formatClock(elapsed);
-
-  }, 100);
-}
-
-function stopBreathingTest() {
-  const breathing = state.breathing;
-
-  if (!breathing.running) return;
-
-  const elapsed = performance.now() - breathing.startTime;
-
-  breathing.running = false;
-
-  clearInterval(breathing.interval);
-  breathing.interval = null;
-
-  $("#startBreathing").disabled = false;
-  $("#stopBreathing").disabled = true;
-
-  $("#breathingCircle").classList.remove("active");
-
-  $("#breathingLabel").textContent =
-    "آزمون متوقف شد";
-
-  $("#breathingTimer").textContent =
-    formatClock(elapsed);
-
-  const seconds = elapsed / 1000;
-
-  /*
-    زمان تنفس به‌عنوان داده خام ذخیره می‌شود.
-    عمداً به امتیاز سلامت یا سن زیستی تبدیل نمی‌شود.
-  */
-
-  state.details.breathing =
-    `${seconds.toFixed(1)} ثانیه`;
-
-  saveScore("breathing", null);
-
-  showResult(
-    "#breathingResult",
-    `مدت ثبت‌شده: ${seconds.toFixed(1)} ثانیه`
+  showMessage(
+    "#breathStatus",
+    "زمان‌سنج فعال است؛ در صورت هرگونه ناراحتی فوراً توقف کنید."
   );
 
-  $("#breathingStatus").textContent =
-    "زمان ثبت شد. این عدد به‌تنهایی معیار سلامت ریه نیست.";
+  state.breathing.interval = setInterval(() => {
+    const elapsed = performance.now() - state.breathing.startedAt;
+    $("#breathTimer").textContent = formatTime(elapsed);
+  }, 100);
+});
 
-  updateReport();
+$("#stopBreath").addEventListener("click", stopBreathingTimer);
+
+/* =========================
+   Memory Test
+   Three stages, eight words each
+========================= */
+
+function showMemoryStage() {
+  const stageIndex = state.memory.stage;
+  const words = memorySets[stageIndex];
+
+  state.memory.words = [...words];
+  state.memory.allWords.push(...words);
+
+  $("#memoryWords").classList.remove("blurred");
+  $("#memoryWords").textContent = words.join(" · ");
+  $("#memoryInputArea").hidden = true;
+  $("#startMemory").disabled = true;
+
+  showMessage(
+    "#memoryStatus",
+    `مرحله ${stageIndex + 1} از ${state.memory.totalStages}: واژه‌ها را به خاطر بسپارید.`
+  );
+
+  let remaining = 12;
+
+  clearInterval(state.memory.timer);
+
+  state.memory.timer = setInterval(() => {
+    remaining--;
+
+    if (remaining <= 0) {
+      clearInterval(state.memory.timer);
+
+      $("#memoryWords").textContent = "اکنون واژه‌ها را وارد کنید.";
+      $("#memoryWords").classList.add("blurred");
+      $("#memoryInputArea").hidden = false;
+      $("#memoryInput").value = "";
+      $("#memoryInput").focus();
+
+      showMessage("#memoryStatus", "واژه‌هایی را که به خاطر دارید وارد کنید.");
+    }
+  }, 1000);
 }
 
-$("#startBreathing").addEventListener("click", startBreathingTest);
-$("#stopBreathing").addEventListener("click", stopBreathingTest);
+$("#startMemory").addEventListener("click", () => {
+  state.memory.stage = 0;
+  state.memory.score = 0;
+  state.memory.allWords = [];
 
-/* =========================================================
-   4. Memory Test
-   ========================================================= */
+  showMemoryStage();
+});
 
-function startMemoryTest() {
-  const memory = state.memory;
+$("#submitMemory").addEventListener("click", () => {
+  const input = normalizeText($("#memoryInput").value);
 
-  clearInterval(memory.timer);
+  const enteredWords = input.split(" ").filter(Boolean);
+  const correctWords = state.memory.words.map(normalizeText);
 
-  memory.running = true;
-  memory.stage = 0;
-  memory.stageResults = [];
+  const uniqueCorrect = new Set(
+    enteredWords.filter(word => correctWords.includes(word))
+  );
 
-  hideResult("#memoryResult");
+  state.memory.score += uniqueCorrect.size;
+  state.memory.stage++;
 
-  $("#startMemory").classList.add("hidden");
-  $("#submitMemory").classList.add("hidden");
-  $("#memoryAnswerArea").classList.add("hidden");
-
-  runMemoryStage();
-}
-
-function runMemoryStage() {
-  const memory = state.memory;
-
-  if (!memory.running) return;
-
-  if (memory.stage >= memory.totalStages) {
-    finishMemoryTest();
+  if (state.memory.stage < state.memory.totalStages) {
+    showMemoryStage();
     return;
   }
 
-  const words = MEMORY_SETS[memory.stage];
-
-  memory.words = [...words];
-  memory.recalled = new Set();
-
-  memory.secondsLeft = 12;
-
-  $("#memoryStage").textContent =
-    `مرحله ${memory.stage + 1} از ${memory.totalStages}`;
-
-  $("#memoryTimer").textContent =
-    `${memory.secondsLeft} ثانیه`;
-
-  $("#memoryInstruction").textContent =
-    "واژه‌ها را با دقت به خاطر بسپارید.";
-
-  $("#memoryWords").innerHTML = "";
-
-  words.forEach((word) => {
-    const item = document.createElement("span");
-
-    item.className = "memory-word";
-    item.textContent = word;
-
-    $("#memoryWords").appendChild(item);
-  });
-
-  $("#memoryAnswerArea").classList.add("hidden");
-  $("#submitMemory").classList.add("hidden");
-
-  clearInterval(memory.timer);
-
-  memory.timer = setInterval(() => {
-    memory.secondsLeft--;
-
-    $("#memoryTimer").textContent =
-      `${memory.secondsLeft} ثانیه`;
-
-    if (memory.secondsLeft <= 0) {
-      clearInterval(memory.timer);
-      beginMemoryRecall();
-    }
-
-  }, 1000);
-}
-
-function beginMemoryRecall() {
-  const memory = state.memory;
-
-  $("#memoryWords").innerHTML = "";
-
-  $("#memoryInstruction").textContent =
-    "اکنون واژه‌هایی را که به خاطر دارید وارد کنید.";
-
-  $("#memoryTimer").textContent =
-    "یادآوری";
-
-  $("#memoryAnswerArea").classList.remove("hidden");
-  $("#submitMemory").classList.remove("hidden");
-
-  $("#memoryInput").value = "";
-  $("#memoryInput").focus();
-
-  $("#memoryStatus").textContent =
-    "پاسخ‌ها را با فاصله یا ویرگول از هم جدا کنید.";
-}
-
-function normalizePersianText(text) {
-  return text
-    .replace(/[يى]/g, "ی")
-    .replace(/ك/g, "ک")
-    .replace(/[ًٌٍَُِّْـ]/g, "")
-    .trim()
-    .toLowerCase();
-}
-
-function submitMemoryStage() {
-  const memory = state.memory;
-
-  if (!memory.running) return;
-
-  const input = normalizePersianText($("#memoryInput").value);
-
-  const userWords = input
-    .split(/[\s،,؛;]+/)
-    .filter(Boolean);
-
-  const correctWords = memory.words.map(normalizePersianText);
-
-  const uniqueAnswers = [...new Set(userWords)];
-
-  const correctCount = uniqueAnswers.filter(word =>
-    correctWords.includes(word)
-  ).length;
-
-  const incorrectCount = uniqueAnswers.filter(word =>
-    !correctWords.includes(word)
-  ).length;
-
-  memory.stageResults.push({
-    correct: correctCount,
-    incorrect: incorrectCount,
-    total: memory.words.length
-  });
-
-  memory.stage++;
-
-  $("#memoryStatus").textContent =
-    `${correctCount} واژه صحیح و ${incorrectCount} واژه نامرتبط ثبت شد.`;
-
-  $("#memoryInput").value = "";
-
-  $("#memoryAnswerArea").classList.add("hidden");
-  $("#submitMemory").classList.add("hidden");
-
-  setTimeout(() => {
-    runMemoryStage();
-  }, 1000);
-}
-
-function finishMemoryTest() {
-  const memory = state.memory;
-
-  memory.running = false;
-
-  const totalCorrect = memory.stageResults.reduce(
-    (sum, result) => sum + result.correct,
-    0
-  );
-
-  const totalWords = memory.stageResults.reduce(
-    (sum, result) => sum + result.total,
-    0
-  );
-
-  const totalIncorrect = memory.stageResults.reduce(
-    (sum, result) => sum + result.incorrect,
-    0
-  );
-
-  const score = Math.round(
-    (totalCorrect / totalWords) * 100
-  );
+  const totalWords = state.memory.totalStages * 8;
+  const score = (state.memory.score / totalWords) * 100;
 
   saveScore("memory", score);
+  state.raw.memory = {
+    correct: state.memory.score,
+    total: totalWords
+  };
 
-  state.details.memory =
-    `${totalCorrect} از ${totalWords} واژه صحیح`;
+  $("#memoryWords").classList.remove("blurred");
+  $("#memoryWords").textContent = "آزمون حافظه پایان یافت.";
+  $("#memoryInputArea").hidden = true;
+  $("#startMemory").disabled = false;
 
-  $("#memoryInstruction").textContent =
-    "آزمون حافظه به پایان رسید.";
-
-  $("#memoryTimer").textContent =
-    "پایان";
-
-  $("#memoryWords").innerHTML = "";
-
-  $("#memoryAnswerArea").classList.add("hidden");
-  $("#submitMemory").classList.add("hidden");
-  $("#startMemory").classList.remove("hidden");
-
-  $("#memoryStatus").textContent =
-    "هر سه مرحله آزمون تکمیل شدند.";
-
-  showResult(
-    "#memoryResult",
-    `پاسخ صحیح: ${totalCorrect} از ${totalWords} واژه | پاسخ نامرتبط: ${totalIncorrect} | امتیاز این آزمون: ${score} از ۱۰۰`
+  showMessage(
+    "#memoryStatus",
+    `پاسخ صحیح: ${state.memory.score} از ${totalWords} واژه.`,
+    "success"
   );
-}
+});
 
-$("#startMemory").addEventListener("click", startMemoryTest);
-$("#submitMemory").addEventListener("click", submitMemoryStage);
+/* =========================
+   Chair Stand Self-Report
+========================= */
 
-/* =========================================================
-   5. Lifestyle Assessment
-   ========================================================= */
+$("#saveChair").addEventListener("click", () => {
+  const count = Number($("#chairInput").value);
 
-$("#saveLifestyle").addEventListener("click", () => {
-  const sleep = Number($("#sleepHours").value);
-  const activity = Number($("#activityLevel").value);
-  const water = Number($("#waterLevel").value);
-
-  if (!sleep || !activity || !water) {
-    showResult(
-      "#lifestyleResult",
-      "لطفاً به تمام پرسش‌ها پاسخ دهید."
-    );
+  if (!Number.isInteger(count) || count < 0 || count > 100) {
+    showMessage("#reportStatus", "تعداد واردشده معتبر نیست.", "error");
     return;
   }
 
-  const score = Math.round(
-    ((sleep + activity + water) / 9) * 100
-  );
+  state.raw.chairCount = count;
+  $("#chairCount").textContent = String(count);
+
+  // A simple display scale, not age/sex-adjusted clinical scoring.
+  const score = Math.min(100, (count / 25) * 100);
+  saveScore("chair", score);
+
+  showMessage("#reportStatus", "تعداد دفعات ثبت شد.", "success");
+});
+
+/* =========================
+   Lifestyle
+========================= */
+
+$("#saveLifestyle").addEventListener("click", () => {
+  const sleep = $("#sleep").value;
+  const activity = $("#activity").value;
+  const water = $("#water").value;
+  const stress = $("#stress").value;
+  const smoking = $("#smoking").value;
+
+  if ([sleep, activity, water, stress, smoking].some(value => value === "")) {
+    showMessage("#lifestyleStatus", "لطفاً به همه پرسش‌ها پاسخ دهید.", "error");
+    return;
+  }
+
+  const sleepScore = {
+    5: 30,
+    6: 65,
+    7: 100,
+    9: 85
+  }[sleep];
+
+  const activityScore = Number(activity) * (100 / 3);
+  const waterScore = Number(water) * (100 / 3);
+  const stressScore = Number(stress) * (100 / 3);
+  const smokingScore = Number(smoking) * (100 / 3);
+
+  const score = (
+    sleepScore +
+    activityScore +
+    waterScore +
+    stressScore +
+    smokingScore
+  ) / 5;
 
   saveScore("lifestyle", score);
 
-  state.details.lifestyle =
-    `امتیاز پرسش‌نامه: ${score} از ۱۰۰`;
+  state.raw.lifestyle = {
+    sleep,
+    activity,
+    water,
+    stress,
+    smoking
+  };
 
-  showResult(
-    "#lifestyleResult",
-    `پاسخ‌ها ثبت شدند. امتیاز پرسش‌نامه: ${score} از ۱۰۰`
-  );
+  showMessage("#lifestyleStatus", "پاسخ‌های سبک زندگی ثبت شد.", "success");
 });
 
-/* =========================================================
+/* =========================
    Report
-   ========================================================= */
+========================= */
 
-const TEST_NAMES = {
-  hearing: "آزمون شنوایی",
-  reaction: "سرعت واکنش",
-  memory: "حافظه",
-  breathing: "ثبت زمان تنفس",
+const scoreLabels = {
+  vision: "آزمون تشخیص جهت",
+  hearing: "گزارش خوداظهاری شنوایی",
+  reaction: "زمان واکنش",
+  memory: "یادآوری واژه‌ها",
+  chair: "برخاستن از صندلی",
   lifestyle: "سبک زندگی"
 };
 
-function updateReport() {
-  $("#reportName").textContent =
-    state.profile.name || "کاربر";
-
-  $("#resultAge").textContent =
-    state.profile.age
-      ? `${state.profile.age} سال`
-      : "--";
-
-  const scores = Object.values(state.scores);
-
-  const completed = Object.keys(state.scores).length +
-    (state.details.breathing ? 1 : 0);
-
-  $("#completedTests").textContent = completed;
-
-  if (scores.length > 0) {
-    const average = Math.round(
-      scores.reduce((sum, value) => sum + value, 0) /
-      scores.length
-    );
-
-    $("#overallScore").textContent =
-      `${average} / 100`;
-
-    $("#reportStatus").textContent =
-      completed >= 4 ? "در حال تکمیل" : "ناقص";
-  } else {
-    $("#overallScore").textContent = "--";
-    $("#reportStatus").textContent =
-      completed ? "در حال تکمیل" : "در انتظار";
-  }
-
-  renderResults();
+function getAvailableScores() {
+  return Object.entries(state.scores)
+    .filter(([, score]) => Number.isFinite(score));
 }
 
-function renderResults() {
-  const list = $("#resultsList");
-  list.innerHTML = "";
+function calculateFunctionalAge(chronologicalAge, score) {
+  /*
+    Experimental demonstration only.
+    This is not a validated biological-age algorithm.
+    The mapping is intentionally disclosed in the report.
+  */
 
-  const keys = new Set([
-    ...Object.keys(state.scores),
-    ...Object.keys(state.details)
-  ]);
+  const adjustment = ((50 - score) / 50) * 5;
+  const estimatedAge = chronologicalAge + adjustment;
 
-  if (keys.size === 0) {
-    list.textContent = "هنوز آزمونی ثبت نشده است.";
+  return Math.max(10, Math.min(100, Math.round(estimatedAge)));
+}
+
+function getScoreDescription(score) {
+  if (score >= 80) {
+    return "امتیاز ثبت‌شده در آزمون‌های انجام‌شده بالا است.";
+  }
+
+  if (score >= 60) {
+    return "امتیاز ثبت‌شده در محدوده میانی قرار دارد.";
+  }
+
+  if (score >= 40) {
+    return "برخی نتایج پایین‌تر هستند؛ شرایط انجام آزمون‌ها را بررسی کنید.";
+  }
+
+  return "امتیاز ثبت‌شده پایین است؛ در صورت نگرانی، ارزیابی تخصصی انجام دهید.";
+}
+
+function renderScoreDetails(scores) {
+  const container = $("#scoreDetails");
+  container.innerHTML = "";
+
+  for (const [id, score] of scores) {
+    const item = document.createElement("div");
+    item.className = "score-item";
+
+    const label = document.createElement("span");
+    label.textContent = scoreLabels[id] || id;
+
+    const value = document.createElement("strong");
+    value.textContent = `${Math.round(score)} از ۱۰۰`;
+
+    item.append(label, value);
+    container.appendChild(item);
+  }
+}
+
+function renderChart(scores) {
+  const canvas = $("#resultChart");
+
+  if (!canvas || typeof Chart === "undefined") return;
+
+  const labels = scores.map(([id]) => scoreLabels[id] || id);
+  const values = scores.map(([, score]) => Math.round(score));
+
+  if (state.chart) {
+    state.chart.destroy();
+  }
+
+  state.chart = new Chart(canvas, {
+    type: "radar",
+    data: {
+      labels,
+      datasets: [{
+        label: "امتیاز ثبت‌شده",
+        data: values,
+        fill: true,
+        backgroundColor: "rgba(18, 184, 166, 0.16)",
+        borderColor: "#12b8a6",
+        pointBackgroundColor: "#079887",
+        pointBorderColor: "#ffffff",
+        pointRadius: 4
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        r: {
+          min: 0,
+          max: 100,
+          ticks: {
+            stepSize: 20,
+            backdropColor: "transparent"
+          },
+          pointLabels: {
+            font: {
+              family: "Vazirmatn",
+              size: 11
+            }
+          }
+        }
+      },
+      plugins: {
+        legend: {
+          labels: {
+            font: {
+              family: "Vazirmatn"
+            }
+          }
+        }
+      }
+    }
+  });
+}
+
+function generateReport() {
+  if (!state.profile) {
+    showMessage("#reportStatus", "ابتدا اطلاعات اولیه را ثبت کنید.", "error");
+    $("#assessment").scrollIntoView({ behavior: "smooth" });
     return;
   }
 
-  keys.forEach((key) => {
-    const row = document.createElement("div");
-    row.className = "result-row";
+  const scores = getAvailableScores();
 
-    const name = document.createElement("span");
-    name.textContent = TEST_NAMES[key] || key;
+  if (scores.length === 0) {
+    showMessage("#reportStatus", "هنوز هیچ آزمونی برای گزارش ثبت نشده است.", "error");
+    return;
+  }
 
-    const value = document.createElement("strong");
+  const average = scores.reduce((sum, [, score]) => sum + score, 0) / scores.length;
+  const functionalAge = calculateFunctionalAge(state.profile.age, average);
+  const difference = functionalAge - state.profile.age;
 
-    if (state.scores[key] !== undefined) {
-      value.textContent = `${state.scores[key]} از ۱۰۰`;
-    } else {
-      value.textContent = state.details[key] || "ثبت شده";
-    }
+  $("#reportName").textContent = state.profile.name;
+  $("#reportDate").textContent = new Date().toLocaleDateString("fa-IR");
 
-    row.append(name, value);
-    list.appendChild(row);
-  });
+  $("#resultAge").textContent = `${state.profile.age} سال`;
+  $("#functionalAge").textContent = `${functionalAge} سال`;
+
+  let differenceText = "برابر با سن تقویمی";
+
+  if (difference < 0) {
+    differenceText = `${Math.abs(difference)} سال کمتر از سن تقویمی`;
+  } else if (difference > 0) {
+    differenceText = `${difference} سال بیشتر از سن تقویمی`;
+  }
+
+  $("#ageDifference").textContent = differenceText;
+
+  $("#overallScore").textContent = `${Math.round(average)} / 100`;
+  $("#overallProgress").style.width = `${average}%`;
+  $("#scoreDescription").textContent = getScoreDescription(average);
+
+  renderScoreDetails(scores);
+  renderChart(scores);
+
+  showMessage("#reportStatus", "گزارش با موفقیت محاسبه شد.", "success");
+
+  $("#report").scrollIntoView({ behavior: "smooth" });
 }
 
-/* =========================================================
+$("#generateReport").addEventListener("click", generateReport);
+
+/* =========================
    Print
-   ========================================================= */
+========================= */
 
 $("#printReport").addEventListener("click", () => {
-  updateReport();
+  if (!state.profile || getAvailableScores().length === 0) {
+    showMessage("#reportStatus", "ابتدا گزارش را محاسبه کنید.", "error");
+    return;
+  }
+
   window.print();
 });
 
-/* =========================================================
+/* =========================
    Reset
-   ========================================================= */
+========================= */
 
-function resetHearing() {
-  stopHearingTone();
+function resetAll() {
+  if (!confirm("تمام اطلاعات و نتایج ثبت‌شده پاک شوند؟")) return;
 
-  state.hearing.index = 0;
-  state.hearing.answers = {};
-
-  $("#playTone").disabled = false;
-  $("#nextFrequency").disabled = false;
-
-  updateFrequencyDisplay();
-
-  $("#hearingStatus").textContent =
-    "برای شروع، روی پخش صدا بزنید.";
-
-  hideResult("#hearingResult");
-}
-
-function resetReaction() {
+  stopTone();
   clearTimeout(state.reaction.timeout);
+  clearInterval(state.memory.timer);
+  clearInterval(state.breathing.interval);
 
-  state.reaction.running = false;
-  state.reaction.round = 0;
-  state.reaction.times = [];
-  state.reaction.phase = "idle";
-
-  $("#startReaction").disabled = false;
-  $("#reactionHit").disabled = true;
-
-  updateReactionRound();
-  resetReactionDisplay();
-
-  $("#reactionStatus").textContent =
-    "ابتدا آزمون را شروع کنید.";
-
-  hideResult("#reactionResult");
-}
-
-function resetBreathing() {
-  if (state.breathing.interval) {
-    clearInterval(state.breathing.interval);
+  if (state.hearing.audioContext) {
+    state.hearing.audioContext.close();
   }
 
-  state.breathing.running = false;
-  state.breathing.interval = null;
-
-  $("#startBreathing").disabled = false;
-  $("#stopBreathing").disabled = true;
-
-  $("#breathingCircle").classList.remove("active");
-  $("#breathingTimer").textContent = "00:00";
-  $("#breathingLabel").textContent = "آماده شروع";
-
-  $("#breathingStatus").textContent =
-    "با شروع آزمون، زمان ثبت می‌شود.";
-
-  hideResult("#breathingResult");
-}
-
-function resetMemory() {
-  clearInterval(state.memory.timer);
-
-  state.memory.running = false;
-  state.memory.stage = 0;
-  state.memory.stageResults = [];
-
-  $("#memoryStage").textContent = "مرحله ۱ از ۳";
-  $("#memoryTimer").textContent = "--";
-  $("#memoryInstruction").textContent =
-    "برای شروع آزمون آماده شوید.";
-
-  $("#memoryWords").innerHTML = "";
-  $("#memoryInput").value = "";
-
-  $("#memoryAnswerArea").classList.add("hidden");
-  $("#submitMemory").classList.add("hidden");
-  $("#startMemory").classList.remove("hidden");
-
-  $("#memoryStatus").textContent =
-    "در این آزمون سه مرحله یادآوری انجام می‌شود.";
-
-  hideResult("#memoryResult");
-}
-
-$("#resetAll").addEventListener("click", () => {
-  const confirmed = window.confirm(
-    "تمام نتایج آزمون‌ها پاک شوند و ارزیابی از ابتدا شروع شود؟"
-  );
-
-  if (!confirmed) return;
-
-  resetHearing();
-  resetReaction();
-  resetBreathing();
-  resetMemory();
-
+  state.profile = null;
   state.scores = {};
-  state.details = {};
+  state.raw = {};
 
-  $("#sleepHours").value = "";
-  $("#activityLevel").value = "";
-  $("#waterLevel").value = "";
+  state.hearing = {
+    round: 0,
+    total: 5,
+    correct: 0,
+    audioContext: null,
+    oscillator: null,
+    gain: null,
+    answered: false
+  };
 
-  hideResult("#lifestyleResult");
+  state.vision = {
+    round: 0,
+    total: 8,
+    correct: 0,
+    answer: null
+  };
 
-  updateReport();
+  state.reaction = {
+    round: 0,
+    total: 5,
+    times: [],
+    startedAt: 0,
+    timeout: null,
+    waiting: false,
+    active: false
+  };
 
-  $("#assessment").scrollIntoView({
-    behavior: "smooth"
+  state.memory = {
+    stage: 0,
+    totalStages: 3,
+    words: [],
+    allWords: [],
+    score: 0,
+    timer: null
+  };
+
+  state.breathing = {
+    startedAt: 0,
+    interval: null,
+    running: false
+  };
+
+  if (state.chart) {
+    state.chart.destroy();
+    state.chart = null;
+  }
+
+  document.querySelectorAll("input, select, textarea").forEach(element => {
+    element.value = "";
   });
-});
 
-/* =========================================================
-   Initial Setup
-   ========================================================= */
+  $("#visionTarget").textContent = "←";
+  $("#visionStatus").textContent = "برای شروع کلیک کنید.";
+  $("#startVision").disabled = false;
 
-function initializeApp() {
-  updateFrequencyDisplay();
-  updateReactionRound();
-  updateReport();
+  $("#reactionTarget").textContent = "آماده‌ای؟";
+  $("#reactionTarget").classList.remove("active");
+  $("#reactionStatus").textContent = "۵ مرحله در انتظار شروع است.";
+  $("#startReaction").disabled = false;
 
-  $("#stopBreathing").disabled = true;
-  $("#reactionHit").disabled = true;
+  $("#breathTimer").textContent = "00:00";
+  $("#startBreath").disabled = false;
 
-  console.log("VitalAge initialized successfully.");
+  $("#memoryWords").textContent = "آماده شروع";
+  $("#memoryWords").classList.remove("blurred");
+  $("#memoryInputArea").hidden = true;
+  $("#startMemory").disabled = false;
+
+  $("#chairCount").textContent = "۰";
+
+  $("#playTone").disabled = false;
+
+  $("#reportName").textContent = "کاربر";
+  $("#reportDate").textContent = "";
+  $("#resultAge").textContent = "--";
+  $("#functionalAge").textContent = "--";
+  $("#ageDifference").textContent = "پس از تکمیل ارزیابی";
+  $("#overallScore").textContent = "--";
+  $("#overallProgress").style.width = "0";
+  $("#scoreDescription").textContent = "";
+  $("#scoreDetails").innerHTML = "";
+
+  showMessage("#profileMessage", "");
+  showMessage("#lifestyleStatus", "");
+  showMessage("#hearingStatus", "برای شروع صدا را پخش کنید.");
+  showMessage("#breathStatus", "در صورت ناراحتی، فوراً متوقف کنید.");
+  showMessage("#reportStatus", "");
 }
 
-initializeApp();
+$("#resetAll").addEventListener("click", resetAll);
