@@ -158,7 +158,11 @@ function renderTestHeading(title, description) {
 }
 
 function saveScore(id, score) {
-  state.scores[id] = Math.max(0, Math.min(100, Math.round(score)));
+  if (score === null || score === undefined || !Number.isFinite(Number(score))) {
+    state.scores[id] = null;
+    return;
+  }
+  state.scores[id] = Math.max(0, Math.min(100, Math.round(Number(score))));
 }
 
 function clamp(value, min = 0, max = 100) {
@@ -519,50 +523,42 @@ function showVisionResult() {
 function renderHearing() {
   state.hearingIndex = 0;
   state.hearingCorrect = 0;
+  state.hearingPlaying = false;
 
   $("#testContent").innerHTML = `
-    ${renderTestHeading(
-      "آزمون شنیدن صدا",
-      "در محیطی آرام و با صدای کم، آزمون را انجام دهید."
-    )}
-
+    ${renderTestHeading("آزمون شنیدن صدا", "در محیطی آرام و با صدای کم، آزمون را انجام دهید.")}
     <div class="notice warning">
       این آزمون ادیومتری نیست. بلندگوها و هدفون‌ها کالیبره نیستند.
-      اگر صدای محیط یا تجهیزات مناسب نیست، این آزمون را رد کنید.
-      صدا را هرگز تا سطح آزاردهنده زیاد نکنید.
+      صدا را تا سطح آزاردهنده زیاد نکنید. در صورت نامناسب بودن شرایط، آزمون را رد کنید.
     </div>
-
     <div class="test-center">
       <div class="welcome-icon">♫</div>
-
       <h3 id="hearingTitle">آماده شنیدن هستید؟</h3>
-
       <p id="hearingDescription">
-        یک صدای کوتاه پخش می‌شود. اعلام کنید آیا آن را شنیدید یا خیر.
+        یک صدای کوتاه پخش می‌شود. در صورت نیاز می‌توانید آن را دوباره پخش کنید.
       </p>
-
       <div class="timer-display" id="hearingFrequency">---</div>
-
       <div class="test-actions" style="justify-content:center">
-        <button class="btn-primary" id="playSoundBtn">
-          پخش صدای آزمایشی
-        </button>
-        <button class="btn-secondary" id="skipHearing">
-          رد کردن آزمون
-        </button>
+        <button class="btn-primary" id="playSoundBtn" type="button">پخش صدای آزمایشی</button>
+        <button class="btn-secondary" id="skipHearing" type="button">رد کردن آزمون</button>
       </div>
-
       <div id="hearingOptions" class="option-grid hidden">
         ${optionButton("yes", "صدا را شنیدم")}
         ${optionButton("no", "صدا را نشنیدم")}
       </div>
-
+      <p id="hearingFeedback" class="notice" aria-live="polite">
+        برای شروع، دکمه پخش را بزنید.
+      </p>
     </div>
   `;
 
   $("#playSoundBtn").addEventListener("click", playHearingTone);
-
   $("#skipHearing").addEventListener("click", () => {
+    if (state.hearingOscillator) {
+      try { state.hearingOscillator.stop(); } catch (_) {}
+      state.hearingOscillator = null;
+    }
+    state.hearingPlaying = false;
     saveScore("hearing", null);
     showToast("آزمون شنوایی رد شد.");
     nextStep();
@@ -570,77 +566,103 @@ function renderHearing() {
 
   $("#hearingOptions").addEventListener("click", event => {
     const target = event.target.closest("[data-option]");
-    if (!target) return;
+    if (!target || target.disabled || state.hearingPlaying) return;
 
-    if (target.dataset.option === "yes") {
-      state.hearingCorrect++;
-    }
+    $("#hearingOptions").querySelectorAll("button").forEach(btn => {
+      btn.disabled = true;
+    });
 
+    if (target.dataset.option === "yes") state.hearingCorrect++;
     state.hearingIndex++;
 
     if (state.hearingIndex >= 4) {
       saveScore("hearing", state.hearingCorrect * 25);
       showHearingResult();
-    } else {
-      $("#hearingOptions").classList.add("hidden");
-      $("#playSoundBtn").disabled = false;
-      $("#hearingFrequency").textContent = "---";
-      $("#hearingTitle").textContent = "مرحله بعد";
-      $("#hearingDescription").textContent =
-        "برای پخش صدای بعدی دکمه را بزنید.";
+      return;
     }
+
+    $("#hearingOptions").classList.add("hidden");
+    $("#playSoundBtn").disabled = false;
+    $("#hearingFrequency").textContent = "---";
+    $("#hearingTitle").textContent = `مرحله ${state.hearingIndex + 1} از ۴`;
+    $("#hearingDescription").textContent = "برای پخش صدای بعدی دکمه را بزنید.";
+    $("#hearingFeedback").textContent = "پاسخ قبلی ثبت شد.";
   });
 }
 
-function playHearingTone() {
+async function playHearingTone() {
+  if (state.hearingPlaying) return;
+
   const frequencies = [500, 1000, 2000, 3000];
-
   const frequency = frequencies[state.hearingIndex];
-
-  const AudioContextClass =
-    window.AudioContext || window.webkitAudioContext;
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
 
   if (!AudioContextClass) {
     showToast("پخش صوت در این مرورگر پشتیبانی نمی‌شود.");
     return;
   }
 
+  const playButton = $("#playSoundBtn");
+  const options = $("#hearingOptions");
+  if (!playButton || !options) return;
+
+  state.hearingPlaying = true;
+  playButton.disabled = true;
+  options.querySelectorAll("button").forEach(btn => {
+    btn.disabled = true;
+  });
+  $("#hearingFeedback").textContent = "در حال پخش صدا...";
+  $("#hearingFrequency").textContent = "♪";
+
   try {
-    const context = state.audioContext || new AudioContextClass();
-    state.audioContext = context;
+    let context = state.audioContext;
+    if (!context || context.state === "closed") {
+      context = new AudioContextClass();
+      state.audioContext = context;
+    }
+    if (context.state === "suspended") await context.resume();
 
-    context.resume().then(() => {
-      const oscillator = context.createOscillator();
-      const gain = context.createGain();
+    const oscillator = context.createOscillator();
+    const gain = context.createGain();
+    const startAt = context.currentTime;
 
-      oscillator.type = "sine";
-      oscillator.frequency.value = frequency;
+    oscillator.type = "sine";
+    oscillator.frequency.setValueAtTime(frequency, startAt);
+    gain.gain.setValueAtTime(0.0001, startAt);
+    gain.gain.exponentialRampToValueAtTime(0.025, startAt + 0.05);
+    gain.gain.setValueAtTime(0.025, startAt + 0.45);
+    gain.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.65);
 
-      gain.gain.setValueAtTime(0.0001, context.currentTime);
-      gain.gain.exponentialRampToValueAtTime(
-        0.025, context.currentTime + 0.05
-      );
-      gain.gain.setValueAtTime(
-        0.025, context.currentTime + 0.45
-      );
-      gain.gain.exponentialRampToValueAtTime(
-        0.0001, context.currentTime + 0.65
-      );
+    oscillator.connect(gain);
+    gain.connect(context.destination);
 
-      oscillator.connect(gain);
-      gain.connect(context.destination);
+    state.hearingOscillator = oscillator;
+    oscillator.onended = () => {
+      state.hearingPlaying = false;
+      state.hearingOscillator = null;
+      const button = $("#playSoundBtn");
+      if (button) button.disabled = false;
+      const currentOptions = $("#hearingOptions");
+      if (currentOptions) {
+        currentOptions.classList.remove("hidden");
+        currentOptions.querySelectorAll("button").forEach(btn => {
+          btn.disabled = false;
+        });
+      }
+      const feedback = $("#hearingFeedback");
+      if (feedback) feedback.textContent =
+        "در صورت نیاز صدا را دوباره پخش کنید؛ سپس پاسخ خود را انتخاب کنید.";
+    };
 
-      oscillator.start();
-      oscillator.stop(context.currentTime + 0.7);
-    });
-
-    $("#hearingFrequency").textContent = "♪";
-    $("#hearingTitle").textContent = "آیا صدا را شنیدید؟";
-    $("#playSoundBtn").disabled = true;
-    $("#hearingOptions").classList.remove("hidden");
-
+    oscillator.start(startAt);
+    oscillator.stop(startAt + 0.7);
+    $("#hearingTitle").textContent = `صدای ${frequency} هرتز`;
+    $("#hearingDescription").textContent =
+      "پس از پایان پخش، اعلام کنید آیا صدا را شنیدید یا خیر.";
   } catch (error) {
-    showToast("پخش صدا انجام نشد. آزمون را رد کنید.");
+    state.hearingPlaying = false;
+    playButton.disabled = false;
+    showToast("پخش صدا انجام نشد. دوباره تلاش کنید یا آزمون را رد کنید.");
   }
 }
 
@@ -674,101 +696,62 @@ function renderLungs() {
     {
       id: "cough",
       title: "آیا سرفه مداوم یا طولانی‌مدت دارید؟",
-      options: [
-        ["0", "خیر"],
-        ["1", "گاهی"],
-        ["2", "بله، مکرر"]
-      ]
+      options: [["0", "خیر"], ["1", "گاهی"], ["2", "بله، مکرر"]]
     },
     {
       id: "breath",
       title: "آیا هنگام فعالیت معمولی دچار تنگی نفس می‌شوید؟",
-      options: [
-        ["0", "خیر"],
-        ["1", "گاهی"],
-        ["2", "بله"]
-      ]
+      options: [["0", "خیر"], ["1", "گاهی"], ["2", "بله"]]
     },
     {
       id: "wheezing",
       title: "آیا هنگام تنفس صدای خس‌خس احساس می‌کنید؟",
-      options: [
-        ["0", "خیر"],
-        ["1", "گاهی"],
-        ["2", "بله"]
-      ]
+      options: [["0", "خیر"], ["1", "گاهی"], ["2", "بله"]]
     },
     {
       id: "smoking",
       title: "وضعیت مصرف دخانیات شما چگونه است؟",
-      options: [
-        ["0", "هرگز"],
-        ["1", "قبلاً مصرف می‌کردم"],
-        ["2", "در حال حاضر مصرف می‌کنم"]
-      ]
+      options: [["0", "هرگز"], ["1", "قبلاً مصرف می‌کردم"], ["2", "در حال حاضر مصرف می‌کنم"]]
     }
   ];
 
   $("#testContent").innerHTML = `
     ${renderTestHeading(
       "ارزیابی تنفس و ریه",
-      "چهار پرسش درباره علائم تنفسی و عوامل خطر"
+      "ابتدا به چهار پرسش پاسخ دهید؛ سپس تمرین زمان‌دار حبس نفس نمایش داده می‌شود."
     )}
-
     <div class="notice warning">
-      برای این آزمون نفس خود را حبس نکنید و هیچ فعالیت تنفسی
-      اجباری انجام ندهید. این پرسشنامه جایگزین اسپیرومتری نیست.
-      تنگی نفس شدید یا ناگهانی نیازمند رسیدگی فوری پزشکی است.
+      این پرسش‌ها جایگزین معاینه یا اسپیرومتری نیستند. تنگی نفس شدید یا ناگهانی
+      نیازمند رسیدگی فوری پزشکی است.
     </div>
-
     <form id="lungForm">
-
       ${questions.map(question => `
         <div class="question-block" style="margin-bottom:25px">
-          <h4 style="font-size:14px;margin-bottom:12px">
-            ${question.title}
-          </h4>
-
+          <h4 style="font-size:14px;margin-bottom:12px">${question.title}</h4>
           ${renderOptions(question.options.map(item => ({
-            value: item[0],
-            label: item[1]
+            value: item[0], label: item[1]
           })))}
-
           <input type="hidden" name="${question.id}">
         </div>
       `).join("")}
-
       <div class="test-actions">
-        <button class="btn-primary" type="submit">
-          ثبت پاسخ‌ها
-        </button>
+        <button class="btn-primary" type="submit">ثبت پاسخ‌ها و ادامه</button>
       </div>
-
     </form>
   `;
 
   $("#lungForm").addEventListener("click", event => {
     const target = event.target.closest("[data-option]");
     if (!target) return;
-
     const group = target.closest(".question-block");
-
-    group.querySelectorAll(".option-btn").forEach(btn => {
-      btn.classList.remove("selected");
-    });
-
+    group.querySelectorAll(".option-btn").forEach(btn => btn.classList.remove("selected"));
     target.classList.add("selected");
-
     group.querySelector("input").value = target.dataset.option;
   });
 
   $("#lungForm").addEventListener("submit", event => {
     event.preventDefault();
-
-    const inputs = [
-      ...$("#lungForm").querySelectorAll('input[type="hidden"]')
-    ];
-
+    const inputs = [...$("#lungForm").querySelectorAll('input[type="hidden"]')];
     if (inputs.some(input => input.value === "")) {
       showToast("لطفاً به همه سؤال‌ها پاسخ دهید.");
       return;
@@ -776,13 +759,117 @@ function renderLungs() {
 
     const values = inputs.map(input => Number(input.value));
     const total = values.reduce((sum, value) => sum + value, 0);
-
-    const score = Math.round((1 - total / 8) * 100);
-
+    const questionnaireScore = Math.round((1 - total / 8) * 100);
     state.answers.lungs = values;
-    saveScore("lungs", score);
+    renderBreathHoldTest(questionnaireScore);
+  });
+}
 
-    nextStep();
+function renderBreathHoldTest(questionnaireScore) {
+  const TARGET_SECONDS = 30;
+  let intervalId = null;
+  let startedAt = 0;
+  let finished = false;
+
+  $("#testContent").innerHTML = `
+    ${renderTestHeading(
+      "آزمون زمان حبس نفس",
+      "در حالت نشسته و بدون فشار آوردن به خود، مدت زمان را ثبت کنید."
+    )}
+    <div class="notice warning">
+      این تمرین آزمون تشخیصی ریه نیست و زمان آن معیار استاندارد پزشکی محسوب نمی‌شود.
+      فقط در حالت نشسته انجام دهید؛ پیش از شروع نفس‌نفس نزنید و عمداً تنفس عمیق و سریع انجام ندهید.
+      در صورت سرگیجه، درد، تنگی نفس یا هرگونه ناراحتی فوراً توقف کنید.
+      اگر بیماری قلبی یا تنفسی، سابقه غش یا محدودیت پزشکی دارید، این تمرین را انجام ندهید.
+      هرگز در آب یا هنگام رانندگی انجام ندهید.
+    </div>
+    <div class="test-center">
+      <p id="breathStatus">برای شروع، در وضعیت راحت بنشینید.</p>
+      <div class="breath-timer" id="breathTimer" role="timer" aria-label="زمان باقی‌مانده">
+        <svg class="breath-timer-svg" viewBox="0 0 220 220" aria-hidden="true">
+          <circle class="breath-timer-track" cx="110" cy="110" r="96"></circle>
+          <circle class="breath-timer-progress" id="breathProgress" cx="110" cy="110" r="96"></circle>
+        </svg>
+        <div class="breath-timer-value">
+          <strong id="breathCountdown">۳۰</strong><span>ثانیه</span>
+        </div>
+      </div>
+      <p id="breathElapsed" class="notice">سقف زمان این تمرین: ۳۰ ثانیه</p>
+      <div class="test-actions" style="justify-content:center">
+        <button class="btn-primary" id="breathStart" type="button">شروع حبس نفس</button>
+        <button class="btn-secondary" id="breathStop" type="button" disabled>توقف و ثبت زمان</button>
+      </div>
+      <p class="notice" id="breathResultNote">
+        هر زمان احساس ناراحتی کردید، دکمه توقف را بزنید.
+      </p>
+    </div>
+  `;
+
+  const circumference = 2 * Math.PI * 96;
+  const progress = $("#breathProgress");
+  progress.style.strokeDasharray = `${circumference}`;
+  progress.style.strokeDashoffset = "0";
+
+  const startButton = $("#breathStart");
+  const stopButton = $("#breathStop");
+
+  function finishBreathTest(completed) {
+    if (finished) return;
+    finished = true;
+    if (intervalId !== null) {
+      clearInterval(intervalId);
+      intervalId = null;
+    }
+
+    const elapsed = completed
+      ? TARGET_SECONDS
+      : Math.min(TARGET_SECONDS, Math.max(0, (Date.now() - startedAt) / 1000));
+    const recordedSeconds = Math.round(elapsed);
+    const breathScore = (recordedSeconds / TARGET_SECONDS) * 100;
+    const combinedScore = (questionnaireScore * 0.7) + (breathScore * 0.3);
+
+    saveScore("lungs", combinedScore);
+    state.answers.breathHoldSeconds = recordedSeconds;
+
+    $("#breathCountdown").textContent = String(recordedSeconds);
+    $("#breathElapsed").textContent = `زمان ثبت‌شده: ${recordedSeconds} ثانیه`;
+    $("#breathStatus").textContent = completed
+      ? "به سقف زمانی تمرین رسیدید."
+      : "تمرین متوقف شد و زمان سپری‌شده ثبت شد.";
+    $("#breathResultNote").textContent =
+      "زمان این تمرین همراه با پاسخ‌های پرسشنامه در امتیاز آموزشی ثبت شد؛ این نتیجه ظرفیت ریه یا سلامت پزشکی را تعیین نمی‌کند.";
+
+    startButton.disabled = true;
+    stopButton.disabled = true;
+
+    $("#testContent").insertAdjacentHTML(
+      "beforeend",
+      `<div class="test-actions">${button("ادامه", "next")}</div>`
+    );
+  }
+
+  startButton.addEventListener("click", () => {
+    if (finished || intervalId !== null) return;
+    startedAt = Date.now();
+    startButton.disabled = true;
+    stopButton.disabled = false;
+    $("#breathStatus").textContent =
+      "تمرین آغاز شد؛ در صورت نیاز هر لحظه توقف را انتخاب کنید.";
+
+    intervalId = setInterval(() => {
+      const elapsed = Math.min(TARGET_SECONDS, (Date.now() - startedAt) / 1000);
+      const remaining = Math.max(0, TARGET_SECONDS - elapsed);
+      $("#breathCountdown").textContent = String(Math.ceil(remaining));
+      progress.style.strokeDashoffset =
+        String(circumference * (elapsed / TARGET_SECONDS));
+      if (remaining <= 0) finishBreathTest(true);
+    }, 100);
+    addTimer(intervalId);
+  });
+
+  stopButton.addEventListener("click", () => {
+    if (intervalId === null || finished) return;
+    finishBreathTest(false);
   });
 }
 
@@ -904,30 +991,26 @@ function showMemoryQuestion() {
 function renderReaction() {
   state.reactionTimes = [];
   state.reactionStarted = false;
+  state.reactionTarget = null;
 
   $("#testContent").innerHTML = `
     ${renderTestHeading(
       "آزمون سرعت واکنش",
-      "هنگامی که رنگ صفحه سبز شد، سریع روی دکمه کلیک کنید."
+      "عدد هدف هر مرحله را به خاطر بسپارید و هنگام ظاهر شدن همان عدد، سریع دکمه را بزنید."
     )}
-
     <div class="notice">
-      سه مرحله اجرا می‌شود. تا قبل از سبز شدن صفحه، روی دکمه کلیک نکنید.
+      آزمون در سه مرحله انجام می‌شود. در هر مرحله یک عدد هدف تصادفی نمایش داده می‌شود.
+      شمارش اعداد را دنبال کنید و فقط وقتی عدد هدف ظاهر شد، دکمه را بزنید.
+      زدن دکمه پیش از نمایش هدف، خطا محسوب می‌شود.
     </div>
-
     <div class="test-center">
+      <p id="reactionInstruction">برای شروع مرحله اول آماده شوید.</p>
+      <div class="timer-display" id="reactionTargetLabel">هدف: ـ</div>
       <div class="timer-display" id="reactionDisplay">---</div>
-
-      <button class="big-action" id="reactionBtn">
-        شروع مرحله
-      </button>
-
-      <p id="reactionStatus" class="notice">
-        برای شروع آماده شوید.
-      </p>
+      <button class="big-action" id="reactionBtn" type="button">شروع مرحله</button>
+      <p id="reactionStatus" class="notice" aria-live="polite">سه تلاش ثبت خواهد شد.</p>
     </div>
   `;
-
   $("#reactionBtn").addEventListener("click", reactionHandler);
 }
 
@@ -935,23 +1018,13 @@ function reactionHandler() {
   const btn = $("#reactionBtn");
   const display = $("#reactionDisplay");
   const status = $("#reactionStatus");
+  const instruction = $("#reactionInstruction");
 
   if (state.reactionStarted) {
     const reaction = performance.now() - state.reactionStartTime;
-
-    if (reaction < 100) {
-      status.textContent = "پاسخ خیلی زود ثبت شد؛ دوباره امتحان کنید.";
-      state.reactionStarted = false;
-      btn.textContent = "تلاش مجدد";
-      btn.style.background = "var(--primary)";
-      return;
-    }
-
-    state.reactionTimes.push(reaction);
-
-    display.textContent = `${Math.round(reaction)} ms`;
-
     state.reactionStarted = false;
+    state.reactionTimes.push(reaction);
+    display.textContent = `${Math.round(reaction)} ms`;
     btn.style.background = "var(--primary)";
 
     if (state.reactionTimes.length >= 3) {
@@ -959,56 +1032,61 @@ function reactionHandler() {
       return;
     }
 
+    btn.disabled = false;
     btn.textContent = "مرحله بعد";
     status.textContent =
-      `مرحله ${state.reactionTimes.length} از ۳ تکمیل شد.`;
-
+      `زمان واکنش ثبت شد. ${state.reactionTimes.length} تلاش از ۳ تلاش تکمیل شده است.`;
+    instruction.textContent = "برای اجرای مرحله بعد دکمه را بزنید.";
     return;
   }
 
-  if (state.reactionTimes.length >= 3) return;
+  if (state.reactionTimes.length >= 3 || btn.disabled) return;
+
+  const target = Math.floor(3 + Math.random() * 6); // عدد تصادفی ۳ تا ۸
+  state.reactionTarget = target;
+  $("#reactionTargetLabel").textContent = `عدد هدف: ${target}`;
+  display.textContent = "آماده...";
+  instruction.textContent =
+    `وقتی شمارنده به عدد ${target} رسید، فوراً همین دکمه را بزنید.`;
 
   btn.disabled = true;
-  btn.textContent = "منتظر بمانید...";
-  status.textContent = "به محض سبز شدن، کلیک کنید.";
+  btn.textContent = "منتظر عدد هدف...";
+  status.textContent = "شمارش آغاز می‌شود؛ زودتر کلیک نکنید.";
 
-  const delay = 1200 + Math.random() * 2800;
+  let current = 0;
+  const interval = setInterval(() => {
+    current++;
+    display.textContent = String(current);
 
-  addTimer(setTimeout(() => {
-    state.reactionStarted = true;
-    state.reactionStartTime = performance.now();
+    if (current >= target) {
+      clearInterval(interval);
+      state.reactionStarted = true;
+      state.reactionStartTime = performance.now();
+      btn.disabled = false;
+      btn.textContent = "توقف";
+      btn.style.background = "#15ae65";
+      status.textContent = "اکنون! عدد هدف ظاهر شده است.";
+    }
+  }, 650);
 
-    btn.disabled = false;
-    btn.textContent = "اکنون کلیک کنید";
-    btn.style.background = "#15ae65";
-    display.textContent = "GO";
-
-  }, delay));
+  addTimer(interval);
 }
 
 function finishReaction() {
   const sorted = [...state.reactionTimes].sort((a, b) => a - b);
-  const median = sorted[1];
-
-  let score = clamp(100 - (median - 200) / 6);
-
+  const median = sorted[Math.floor(sorted.length / 2)];
+  const score = clamp(100 - (median - 200) / 6);
   saveScore("reaction", score);
 
   $("#testContent").innerHTML = `
     ${renderTestHeading("نتیجه سرعت واکنش", "سه تلاش تکمیل شد.")}
-
     <div class="test-center">
-      <div class="timer-display">
-        ${Math.round(median)} ms
-      </div>
-
+      <div class="timer-display">${Math.round(median)} ms</div>
       <p>میانه زمان واکنش شما</p>
-
       <div class="notice">
-        این نتیجه به دستگاه، نمایشگر، مرورگر و شرایط اجرای آزمون وابسته است.
-        آن را با معیارهای تشخیصی پزشکی مقایسه نکنید.
+        زمان ثبت‌شده به نمایشگر، مرورگر، دستگاه، نرخ تازه‌سازی و شرایط اجرای آزمون
+        وابسته است. این آزمون معیار تشخیصی پزشکی یا عصبی نیست.
       </div>
-
       ${button("ادامه", "next")}
     </div>
   `;
@@ -1270,10 +1348,15 @@ function calculateResults() {
   const lowScores = entries.filter(([, score]) => score < 60);
 
   const completed = entries.length;
-  const skipped = 7 - completed;
+  const totalAssessments = 7;
+  const skipped = Math.max(0, totalAssessments - completed);
+
+  // برآورد نمایشی و غیرپزشکی بر پایه امتیاز ترکیبی غربالگری.
+  const ageAdjustment = Math.round((50 - average) * 0.1);
+  const estimatedBodyAge = clamp(state.profile.age + ageAdjustment, 18, 100);
 
   $("#finalScore").textContent = average;
-  $("#resultAge").textContent = `${state.profile.age} سال`;
+  $("#resultAge").textContent = `${estimatedBodyAge} سال`;
   $("#completedCount").textContent = `${completed} از ۷`;
   $("#attentionCount").textContent = lowScores.length;
 
@@ -1294,7 +1377,7 @@ function calculateResults() {
   $("#resultTitle").textContent = title;
 
   $("#resultDescription").textContent =
-    description + " این امتیاز، سن زیستی یا تشخیص پزشکی نیست.";
+    description + ` سن بدنی نمایش‌داده‌شده (${estimatedBodyAge} سال) فقط یک برآورد تقریبی و آموزشی بر پایه امتیاز همین آزمون‌هاست؛ اعتبارسنجی بالینی ندارد و سن زیستی واقعی محسوب نمی‌شود.`;
 
   const ring = $("#scoreRing");
 
@@ -1464,6 +1547,8 @@ function resetAssessment() {
   state.visionCorrect = 0;
   state.hearingIndex = 0;
   state.hearingCorrect = 0;
+  state.hearingPlaying = false;
+  state.hearingOscillator = null;
   state.memoryTarget = "";
   state.reactionTimes = [];
   state.reactionStarted = false;
