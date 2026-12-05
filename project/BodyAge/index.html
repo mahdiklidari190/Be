@@ -3,319 +3,342 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f2fbfa">
-  <meta name="description" content="سامانه ارزیابی عملکرد جسمی، شناختی و سبک زندگی و بررسی شاخص سلامت بدن">
-  <title>VitalAge | ارزیابی سلامت و عملکرد بدن</title>
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="سامانه ارزیابی عملکرد جسمی، شناختی و سبک زندگی">
+  <title>VitalAge | ارزیابی سلامت و عملکرد</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 </head>
 
 <body>
 
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
+<main class="container">
 
-  <main class="main-container">
-
-    <!-- INTRO -->
-    <section class="hero" id="home">
-
-      <div class="hero-content">
-
-        <div class="brand">
-          <div class="brand-icon">V</div>
-          <span>Vital<span>Age</span></span>
-        </div>
-
-        <div class="hero-tag">
-          <span class="pulse-dot"></span>
-          ارزیابی جامع عملکرد بدن
-        </div>
-
-        <h1>
-          بدن شما چند ساله است؟
-          <span>فراتر از عدد شناسنامه</span>
-        </h1>
-
-        <p class="hero-description">
-          با مجموعه‌ای از آزمون‌های عملکردی، شناختی و سبک زندگی،
-          وضعیت سلامت و توانایی‌های بدنت را بررسی کن و گزارش
-          اختصاصی خودت را دریافت کن.
-        </p>
-
-        <div class="hero-actions">
-          <button class="btn-primary" id="startBtn">
-            شروع ارزیابی
-            <span>←</span>
-          </button>
-
-          <button class="btn-secondary" id="learnBtn">
-            آشنایی با آزمون‌ها
-          </button>
-        </div>
-
-        <div class="hero-stats">
-          <div>
-            <strong>۷+</strong>
-            <span>بخش ارزیابی</span>
-          </div>
-          <div>
-            <strong>۲۰</strong>
-            <span>دقیقه زمان تقریبی</span>
-          </div>
-          <div>
-            <strong>۱۰۰٪</strong>
-            <span>مرحله‌ای و تعاملی</span>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="hero-visual">
-        <div class="visual-glow"></div>
-
-        <img
-          src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1000&q=85"
-          alt="ارزیابی و مراقبت سلامت"
-          class="hero-image"
-        >
-
-        <div class="floating-card floating-top">
-          <span class="floating-icon">♡</span>
-          <div>
-            <strong>سلامت هوشمند</strong>
-            <small>ارزیابی چندبعدی</small>
-          </div>
-        </div>
-
-        <div class="floating-card floating-bottom">
-          <div class="mini-chart">
-            <span></span><span></span><span></span>
-            <span></span><span></span><span></span>
-            <span></span>
-          </div>
-          <div>
-            <strong>گزارش عملکرد</strong>
-            <small>تحلیل اختصاصی نتایج</small>
-          </div>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- FEATURES -->
-    <section class="features-section" id="features">
-
-      <div class="section-heading">
-        <span class="eyebrow">YOUR HEALTH JOURNEY</span>
-        <h2>بدن خود را بهتر بشناسید</h2>
-        <p>هفت حوزه مهم عملکرد بدن در یک ارزیابی یکپارچه</p>
-      </div>
-
-      <div class="feature-grid">
-
-        <article class="feature-card">
-          <div class="feature-icon eye-icon">◉</div>
-          <h3>بینایی</h3>
-          <p>بررسی تشخیص نمادها و عملکرد دید</p>
-        </article>
-
-        <article class="feature-card">
-          <div class="feature-icon ear-icon">♫</div>
-          <h3>شنوایی</h3>
-          <p>ارزیابی اولیه دریافت صدا</p>
-        </article>
-
-        <article class="feature-card">
-          <div class="feature-icon lung-icon">♧</div>
-          <h3>تنفس و ریه</h3>
-          <p>بررسی علائم و وضعیت تنفسی</p>
-        </article>
-
-        <article class="feature-card">
-          <div class="feature-icon brain-icon">✳</div>
-          <h3>حافظه و شناخت</h3>
-          <p>حافظه کوتاه‌مدت و تمرکز</p>
-        </article>
-
-        <article class="feature-card">
-          <div class="feature-icon muscle-icon">↗</div>
-          <h3>توان جسمانی</h3>
-          <p>ارزیابی استقامت و قدرت عضلات</p>
-        </article>
-
-        <article class="feature-card">
-          <div class="feature-icon heart-icon">♥</div>
-          <h3>سلامت عمومی</h3>
-          <p>بررسی اطلاعات عمومی و عوامل خطر</p>
-        </article>
-
-        <article class="feature-card">
-          <div class="feature-icon sleep-icon">☾</div>
-          <h3>سبک زندگی</h3>
-          <p>خواب، تغذیه و فعالیت بدنی</p>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- ASSESSMENT -->
-    <section class="assessment-section" id="assessment">
-
-      <div class="section-heading">
-        <span class="eyebrow">PERSONAL ASSESSMENT</span>
-        <h2>ارزیابی اختصاصی شما</h2>
-        <p>اطلاعات اولیه را وارد کنید تا آزمون‌ها آغاز شوند.</p>
-      </div>
-
-      <div class="assessment-layout">
-
-        <aside class="assessment-sidebar">
-
-          <div class="sidebar-title">
-            <span class="status-circle"></span>
-            مراحل ارزیابی
-          </div>
-
-          <div id="stepList" class="step-list"></div>
-
-          <div class="sidebar-note">
-            <span>ⓘ</span>
-            <p>
-              نتایج این سامانه غربالگری آموزشی هستند
-              و جایگزین تشخیص پزشکی نیستند.
-            </p>
-          </div>
-
-        </aside>
-
-        <div class="assessment-panel">
-
-          <div class="progress-header">
-            <span id="progressLabel">مرحله ۱ از ۸</span>
-            <span id="progressPercent">۰٪</span>
-          </div>
-
-          <div class="progress-track">
-            <div class="progress-fill" id="progressFill"></div>
-          </div>
-
-          <div id="testContent">
-
-            <div class="welcome-test">
-              <div class="welcome-icon">✚</div>
-              <h3>آماده شروع هستید؟</h3>
-              <p>
-                برای تحلیل دقیق‌تر، ابتدا اطلاعات پایه خود را وارد کنید.
-              </p>
-              <button class="btn-primary" id="profileStart">
-                شروع مرحله اول
-              </button>
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-    <!-- RESULT -->
-    <section class="result-section hidden" id="resultSection">
-
-      <div class="section-heading">
-        <span class="eyebrow">YOUR HEALTH REPORT</span>
-        <h2>گزارش ارزیابی شما</h2>
-        <p>نتایج آزمون‌های انجام‌شده در این بخش نمایش داده می‌شوند.</p>
-      </div>
-
-      <div class="result-main-card">
-
-        <div class="result-score">
-          <div class="score-ring" id="scoreRing">
-            <div class="score-ring-inner">
-              <strong id="finalScore">۰</strong>
-              <span>از ۱۰۰</span>
-            </div>
-          </div>
-
-          <h3 id="resultTitle">شاخص عملکرد بدن</h3>
-          <p id="resultDescription"></p>
-        </div>
-
-        <div class="result-details">
-
-          <div class="result-info">
-            <span>سن تقویمی</span>
-            <strong id="resultAge">--</strong>
-          </div>
-
-          <div class="result-info">
-            <span>آزمون‌های تکمیل‌شده</span>
-            <strong id="completedCount">--</strong>
-          </div>
-
-          <div class="result-info">
-            <span>حوزه‌های نیازمند توجه</span>
-            <strong id="attentionCount">--</strong>
-          </div>
-
-          <div class="result-info">
-            <span>وضعیت گزارش</span>
-            <strong class="result-status">تکمیل شد</strong>
-          </div>
-
-        </div>
-
-      </div>
-
-      <div class="chart-card">
-        <h3>نمودار عملکرد حوزه‌های مختلف</h3>
-        <p>مقایسه امتیازهای غربالگری شما</p>
-        <div class="chart-container">
-          <canvas id="healthChart"></canvas>
-        </div>
-      </div>
-
-      <div class="recommendations-card">
-        <h3>تحلیل و پیشنهادها</h3>
-        <div id="recommendations"></div>
-      </div>
-
-      <div class="result-disclaimer">
-        <strong>محدودیت علمی گزارش</strong>
-        <p>
-          این امتیاز، شاخص ترکیبی آزمایشگاهی یا سن زیستی معتبر نیست.
-          محاسبه سن واقعی زیستی به نشانگرهای بالینی، آزمایشگاهی،
-          اطلاعات پزشکی و مدل‌های اعتبارسنجی‌شده نیاز دارد.
-          برای تشخیص بیماری یا تصمیم درمانی به پزشک مراجعه کنید.
-        </p>
-      </div>
-
-      <div class="result-actions">
-        <button class="btn-primary" id="printBtn">چاپ / ذخیره گزارش</button>
-        <button class="btn-secondary" id="restartBtn">شروع مجدد</button>
-      </div>
-
-    </section>
-
-    <div class="medical-disclaimer">
-      <span>ⓘ</span>
+  <section class="hero">
+    <div class="hero-content">
+      <span class="eyebrow">VITALAGE · HEALTH ASSESSMENT</span>
+      <h1>سلامت خود را <span>هوشمندانه</span> ارزیابی کنید</h1>
       <p>
-        VitalAge یک نمونه سامانه ارزیابی عملکردی است.
-        آزمون‌های آنلاین آن جایگزین معاینه، آزمایش خون،
-        اسپیرومتری، ادیومتری یا ارزیابی تخصصی پزشکی نیستند.
+        مجموعه‌ای از آزمون‌های عملکردی برای بررسی واکنش، حافظه،
+        شنوایی، تنفس و سبک زندگی.
       </p>
+      <a href="#assessment" class="primary-btn">شروع ارزیابی</a>
     </div>
 
-  </main>
+    <div class="hero-visual">
+      <div class="visual-circle">
+        <div class="visual-inner">
+          <span>VA</span>
+          <small>VITAL AGE</small>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <script src="js/app.js"></script>
+  <section class="profile-section" id="assessment">
+    <div class="section-heading">
+      <span class="eyebrow">YOUR PROFILE</span>
+      <h2>اطلاعات اولیه</h2>
+      <p>برای ثبت نتایج، اطلاعات زیر را وارد کنید.</p>
+    </div>
+
+    <div class="profile-card">
+      <div class="form-grid">
+        <div class="field">
+          <label for="userName">نام</label>
+          <input id="userName" type="text" placeholder="نام شما">
+        </div>
+
+        <div class="field">
+          <label for="userAge">سن تقویمی</label>
+          <input id="userAge" type="number" min="10" max="110" placeholder="مثلاً 25">
+        </div>
+
+        <div class="field">
+          <label for="userHeight">قد (سانتی‌متر)</label>
+          <input id="userHeight" type="number" min="100" max="230" placeholder="مثلاً 175">
+        </div>
+
+        <div class="field">
+          <label for="userWeight">وزن (کیلوگرم)</label>
+          <input id="userWeight" type="number" min="20" max="300" placeholder="مثلاً 70">
+        </div>
+      </div>
+
+      <button class="primary-btn" id="saveProfile">ثبت اطلاعات</button>
+      <span class="form-message" id="profileMessage"></span>
+    </div>
+  </section>
+
+  <section class="tests-section">
+    <div class="section-heading">
+      <span class="eyebrow">ASSESSMENT MODULES</span>
+      <h2>آزمون‌های ارزیابی</h2>
+      <p>هر آزمون را جداگانه انجام دهید و نتیجه آن را مشاهده کنید.</p>
+    </div>
+
+    <div class="tests-grid">
+
+      <!-- Hearing -->
+      <article class="test-card" id="hearingCard">
+        <div class="test-icon">♫</div>
+        <span class="test-tag">شنوایی</span>
+        <h3>آزمون شنوایی</h3>
+        <p>پخش صداهای آزمایشی در فرکانس‌های مختلف و ثبت پاسخ کاربر.</p>
+
+        <div class="test-content">
+          <div class="frequency-display">
+            <span id="frequencyValue">1000</span>
+            <small>هرتز</small>
+          </div>
+
+          <label for="volumeRange">شدت صدای آزمایشی</label>
+          <input type="range" id="volumeRange" min="5" max="80" value="35">
+
+          <div class="button-row">
+            <button class="secondary-btn" id="playTone">پخش صدا</button>
+            <button class="secondary-btn" id="stopTone">توقف صدا</button>
+          </div>
+
+          <div class="button-row">
+            <button class="answer-btn" id="heardYes">صدا را شنیدم</button>
+            <button class="answer-btn muted" id="heardNo">نشنیدم</button>
+          </div>
+
+          <div class="test-status" id="hearingStatus">
+            برای شروع، روی «پخش صدا» بزنید.
+          </div>
+
+          <button class="primary-btn full-btn" id="nextFrequency">
+            فرکانس بعدی
+          </button>
+
+          <div class="test-result" id="hearingResult"></div>
+        </div>
+      </article>
+
+      <!-- Reaction -->
+      <article class="test-card" id="reactionCard">
+        <div class="test-icon">⚡</div>
+        <span class="test-tag">سرعت واکنش</span>
+        <h3>آزمون واکنش</h3>
+        <p>سرعت پاسخ شما به محرک دیداری در چند مرحله اندازه‌گیری می‌شود.</p>
+
+        <div class="test-content">
+          <div class="reaction-display" id="reactionDisplay">
+            <span id="reactionNumber">آماده‌اید؟</span>
+            <small id="reactionHint">برای آغاز آزمون دکمه را بزنید</small>
+          </div>
+
+          <div class="reaction-counter">
+            مرحله:
+            <strong id="reactionRound">0 / 5</strong>
+          </div>
+
+          <button class="primary-btn full-btn" id="startReaction">
+            شروع آزمون واکنش
+          </button>
+
+          <button class="reaction-hit" id="reactionHit" disabled>
+            عدد هدف را دیدم
+          </button>
+
+          <div class="test-status" id="reactionStatus">
+            ابتدا آزمون را شروع کنید.
+          </div>
+
+          <div class="test-result" id="reactionResult"></div>
+        </div>
+      </article>
+
+      <!-- Breathing -->
+      <article class="test-card" id="breathingCard">
+        <div class="test-icon">◉</div>
+        <span class="test-tag">تنفس</span>
+        <h3>آزمون کنترل تنفس</h3>
+        <p>ثبت مدت‌زمان نگه‌داشتن نفس، صرفاً به‌عنوان یک مشاهده شخصی.</p>
+
+        <div class="test-content">
+          <div class="breathing-circle" id="breathingCircle">
+            <strong id="breathingTimer">00:00</strong>
+            <span id="breathingLabel">آماده شروع</span>
+          </div>
+
+          <div class="breathing-warning">
+            این آزمون را در حالت نشسته انجام دهید. در صورت سرگیجه،
+            تنگی نفس یا ناراحتی فوراً متوقف کنید. نفس را به اجبار نگه ندارید.
+            افراد دارای بیماری قلبی یا تنفسی نباید این آزمون را بدون نظر پزشک انجام دهند.
+          </div>
+
+          <div class="button-row">
+            <button class="primary-btn" id="startBreathing">شروع شمارنده</button>
+            <button class="secondary-btn" id="stopBreathing" disabled>توقف</button>
+          </div>
+
+          <div class="test-status" id="breathingStatus">
+            با شروع آزمون، زمان ثبت می‌شود.
+          </div>
+
+          <div class="test-result" id="breathingResult"></div>
+        </div>
+      </article>
+
+      <!-- Memory -->
+      <article class="test-card" id="memoryCard">
+        <div class="test-icon">▦</div>
+        <span class="test-tag">حافظه</span>
+        <h3>آزمون حافظه دیداری و یادآوری</h3>
+        <p>مشاهده و به‌خاطر سپردن واژه‌ها و سپس بازیابی آن‌ها.</p>
+
+        <div class="test-content">
+          <div class="memory-progress">
+            <span id="memoryStage">مرحله ۱ از ۳</span>
+            <span id="memoryTimer">--</span>
+          </div>
+
+          <div class="memory-display" id="memoryDisplay">
+            <span id="memoryInstruction">برای شروع آزمون آماده شوید.</span>
+            <div class="memory-words" id="memoryWords"></div>
+          </div>
+
+          <div id="memoryAnswerArea" class="memory-answer-area hidden">
+            <label for="memoryInput">واژه‌هایی را که به خاطر دارید وارد کنید.</label>
+            <textarea id="memoryInput" rows="4" placeholder="واژه‌ها را با فاصله یا ویرگول جدا کنید..."></textarea>
+          </div>
+
+          <button class="primary-btn full-btn" id="startMemory">
+            شروع آزمون حافظه
+          </button>
+
+          <button class="secondary-btn full-btn hidden" id="submitMemory">
+            ثبت پاسخ‌ها
+          </button>
+
+          <div class="test-status" id="memoryStatus">
+            در این آزمون سه مرحله یادآوری انجام می‌شود.
+          </div>
+
+          <div class="test-result" id="memoryResult"></div>
+        </div>
+      </article>
+
+      <!-- Lifestyle -->
+      <article class="test-card" id="lifestyleCard">
+        <div class="test-icon">⌁</div>
+        <span class="test-tag">سبک زندگی</span>
+        <h3>ارزیابی سبک زندگی</h3>
+        <p>بررسی عادت‌های روزانه مرتبط با سلامت عمومی.</p>
+
+        <div class="test-content">
+          <div class="field">
+            <label for="sleepHours">میانگین خواب شبانه</label>
+            <select id="sleepHours">
+              <option value="">انتخاب کنید</option>
+              <option value="1">کمتر از ۵ ساعت</option>
+              <option value="2">۵ تا ۶ ساعت</option>
+              <option value="3">۷ تا ۹ ساعت</option>
+              <option value="2">بیشتر از ۹ ساعت</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="activityLevel">فعالیت بدنی</label>
+            <select id="activityLevel">
+              <option value="">انتخاب کنید</option>
+              <option value="1">کمتر از یک روز در هفته</option>
+              <option value="2">۱ تا ۲ روز در هفته</option>
+              <option value="3">۳ تا ۵ روز در هفته</option>
+              <option value="3">تقریباً هر روز</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="waterLevel">مصرف آب روزانه</label>
+            <select id="waterLevel">
+              <option value="">انتخاب کنید</option>
+              <option value="1">کمتر از ۳ لیوان</option>
+              <option value="2">۳ تا ۵ لیوان</option>
+              <option value="3">۶ تا ۸ لیوان</option>
+              <option value="3">بیشتر از ۸ لیوان</option>
+            </select>
+          </div>
+
+          <button class="primary-btn full-btn" id="saveLifestyle">
+            ثبت ارزیابی
+          </button>
+
+          <div class="test-result" id="lifestyleResult"></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section class="results-section" id="results">
+    <div class="section-heading">
+      <span class="eyebrow">YOUR REPORT</span>
+      <h2>گزارش ارزیابی</h2>
+      <p>نتایج آزمون‌های تکمیل‌شده در این بخش نمایش داده می‌شوند.</p>
+    </div>
+
+    <div class="report-card">
+      <div class="report-top">
+        <div>
+          <span class="report-label">گزارش کاربر</span>
+          <h3 id="reportName">کاربر</h3>
+        </div>
+
+        <div class="age-box">
+          <span>سن تقویمی</span>
+          <strong id="resultAge">--</strong>
+        </div>
+      </div>
+
+      <div class="report-stats">
+        <div class="stat-box">
+          <span>آزمون‌های تکمیل‌شده</span>
+          <strong id="completedTests">0</strong>
+        </div>
+
+        <div class="stat-box">
+          <span>میانگین امتیاز عملکردی</span>
+          <strong id="overallScore">--</strong>
+        </div>
+
+        <div class="stat-box">
+          <span>وضعیت گزارش</span>
+          <strong id="reportStatus">در انتظار</strong>
+        </div>
+      </div>
+
+      <div class="results-list" id="resultsList">
+        هنوز آزمونی ثبت نشده است.
+      </div>
+
+      <p class="medical-disclaimer">
+        توجه: این سامانه ابزار غربالگری و خودارزیابی غیرپزشکی است.
+        امتیازها تشخیص بیماری، سن زیستی یا پیش‌بینی طول عمر نیستند.
+        آزمون شنوایی آنلاین نیز جایگزین ادیومتری استاندارد نیست.
+      </p>
+
+      <div class="button-row report-actions">
+        <button class="primary-btn" id="printReport">چاپ گزارش</button>
+        <button class="secondary-btn" id="resetAll">شروع مجدد</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-note">
+    VITALAGE · Functional Health Assessment
+  </div>
+
+</main>
+
+<script src="js/app.js"></script>
 </body>
 </html>
