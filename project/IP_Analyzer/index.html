@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d0b">
+  <meta name="description" content="ابزار حرفه‌ای بررسی IP، تست سرعت اینترنت، پینگ و موقعیت جغرافیایی">
+  <title>NETSCOPE | تحلیلگر اینترنت</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="background-grid"></div>
+<div class="glow glow-one"></div>
+<div class="glow glow-two"></div>
+
+<header class="header">
+  <div class="brand">
+    <div class="brand-icon">N</div>
+    <div>
+      <h1>NET<span>SCOPE</span></h1>
+      <small>INTERNET ANALYTICS SYSTEM</small>
+    </div>
+  </div>
+
+  <div class="header-status">
+    <span class="status-dot"></span>
+    سیستم آماده بررسی
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <div class="hero-label">
+      <span></span>
+      ADVANCED NETWORK DIAGNOSTICS
+    </div>
+
+    <h2>اینترنت خود را<br><span>دقیق‌تر بشناسید.</span></h2>
+
+    <p>
+      تحلیل سرعت اینترنت، پینگ، آپلود، دانلود، آدرس IP
+      و موقعیت جغرافیایی در یک محیط حرفه‌ای.
+    </p>
+
+    <button id="startBtn" class="start-btn">
+      <span class="play-icon">▶</span>
+      <span id="startText">شروع بررسی اینترنت</span>
+    </button>
+
+    <div class="test-progress">
+      <div class="progress-info">
+        <span id="progressLabel">آماده شروع آزمون</span>
+        <span id="progressPercent">0%</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressBar"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <div>
+        <span class="section-tag">NETWORK PERFORMANCE</span>
+        <h3>عملکرد اینترنت</h3>
+      </div>
+      <span class="live-badge"><i></i> LIVE TEST</span>
+    </div>
+
+    <div class="metrics-grid">
+
+      <article class="metric-card">
+        <div class="metric-top">
+          <span>دانلود</span>
+          <span class="metric-icon">↓</span>
+        </div>
+        <div class="metric-value">
+          <strong id="downloadValue">--</strong>
+          <small id="downloadUnit">Mbps</small>
+        </div>
+        <div class="metric-description">Download Speed</div>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-top">
+          <span>آپلود</span>
+          <span class="metric-icon">↑</span>
+        </div>
+        <div class="metric-value">
+          <strong id="uploadValue">--</strong>
+          <small id="uploadUnit">Mbps</small>
+        </div>
+        <div class="metric-description">Upload Speed</div>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-top">
+          <span>پینگ</span>
+          <span class="metric-icon">◉</span>
+        </div>
+        <div class="metric-value">
+          <strong id="pingValue">--</strong>
+          <small>ms</small>
+        </div>
+        <div class="metric-description">Latency</div>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-top">
+          <span>نوسان پینگ</span>
+          <span class="metric-icon">⌁</span>
+        </div>
+        <div class="metric-value">
+          <strong id="jitterValue">--</strong>
+          <small>ms</small>
+        </div>
+        <div class="metric-description">Jitter</div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <div>
+        <span class="section-tag">SERVER COMPARISON</span>
+        <h3>مقایسه سرورها</h3>
+      </div>
+    </div>
+
+    <div class="server-grid">
+
+      <article class="server-card">
+        <div class="server-header">
+          <div class="server-symbol">IR</div>
+          <div>
+            <h4>سرور داخلی</h4>
+            <small>IRAN SERVER</small>
+          </div>
+          <span class="server-status" id="localStatus">تنظیم نشده</span>
+        </div>
+
+        <div class="server-results">
+          <div>
+            <small>پینگ</small>
+            <strong id="localPing">--</strong>
+          </div>
+          <div>
+            <small>دانلود</small>
+            <strong id="localDownload">--</strong>
+          </div>
+          <div>
+            <small>آپلود</small>
+            <strong id="localUpload">--</strong>
+          </div>
+        </div>
+
+        <div class="server-note" id="localNote">
+          برای آزمون واقعی، سرور داخلی باید پیکربندی شود.
+        </div>
+      </article>
+
+      <article class="server-card">
+        <div class="server-header">
+          <div class="server-symbol external">GL</div>
+          <div>
+            <h4>سرور خارجی</h4>
+            <small>GLOBAL SERVER</small>
+          </div>
+          <span class="server-status" id="globalStatus">آماده</span>
+        </div>
+
+        <div class="server-results">
+          <div>
+            <small>پینگ</small>
+            <strong id="globalPing">--</strong>
+          </div>
+          <div>
+            <small>دانلود</small>
+            <strong id="globalDownload">--</strong>
+          </div>
+          <div>
+            <small>آپلود</small>
+            <strong id="globalUpload">--</strong>
+          </div>
+        </div>
+
+        <div class="server-note" id="globalNote">
+          منتظر اجرای آزمون
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <div>
+        <span class="section-tag">IP INTELLIGENCE</span>
+        <h3>اطلاعات اتصال شما</h3>
+      </div>
+      <span class="live-badge">IP ANALYSIS</span>
+    </div>
+
+    <div class="ip-card">
+      <div class="ip-main">
+        <div>
+          <small>PUBLIC IP ADDRESS</small>
+          <strong id="ipAddress">در انتظار بررسی...</strong>
+        </div>
+        <div class="ip-symbol">⌘</div>
+      </div>
+
+      <div class="ip-details">
+        <div>
+          <small>کشور</small>
+          <strong id="ipCountry">--</strong>
+        </div>
+        <div>
+          <small>شهر</small>
+          <strong id="ipCity">--</strong>
+        </div>
+        <div>
+          <small>منطقه</small>
+          <strong id="ipRegion">--</strong>
+        </div>
+        <div>
+          <small>ارائه‌دهنده اینترنت</small>
+          <strong id="ipISP">--</strong>
+        </div>
+        <div>
+          <small>کد پستی</small>
+          <strong id="ipPostal">--</strong>
+        </div>
+        <div>
+          <small>مختصات تقریبی</small>
+          <strong id="ipCoordinates">--</strong>
+        </div>
+      </div>
+
+      <div class="map-placeholder">
+        <span>◎</span>
+        <div>
+          <strong>موقعیت تقریبی اتصال</strong>
+          <small id="mapDescription">اطلاعات موقعیت پس از بررسی نمایش داده می‌شود.</small>
+        </div>
+        <a id="mapLink" href="#" target="_blank" rel="noopener" hidden>مشاهده نقشه ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <div>
+        <span class="section-tag">NETWORK QUALITY</span>
+        <h3>ارزیابی کیفیت اینترنت</h3>
+      </div>
+    </div>
+
+    <div class="quality-card">
+      <div class="quality-score">
+        <div class="score-circle" id="scoreCircle">
+          <div>
+            <strong id="qualityScore">--</strong>
+            <small>از 100</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="quality-info">
+        <span class="quality-label">NETWORK STATUS</span>
+        <h3 id="qualityTitle">هنوز آزمونی انجام نشده</h3>
+        <p id="qualityDescription">
+          برای ارزیابی کیفیت اینترنت، آزمون را اجرا کنید.
+        </p>
+      </div>
+    </div>
+
+    <div class="usage-grid">
+      <div class="usage-item" id="gamingResult">
+        <span>🎮</span>
+        <div>
+          <strong>بازی آنلاین</strong>
+          <small>در انتظار بررسی</small>
+        </div>
+      </div>
+
+      <div class="usage-item" id="videoResult">
+        <span>🎬</span>
+        <div>
+          <strong>تماشای ویدئو</strong>
+          <small>در انتظار بررسی</small>
+        </div>
+      </div>
+
+      <div class="usage-item" id="meetingResult">
+        <span>📹</span>
+        <div>
+          <strong>تماس تصویری</strong>
+          <small>در انتظار بررسی</small>
+        </div>
+      </div>
+
+      <div class="usage-item" id="downloadResult">
+        <span>📥</span>
+        <div>
+          <strong>دانلود فایل</strong>
+          <small>در انتظار بررسی</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <div>
+        <span class="section-tag">TEST INFORMATION</span>
+        <h3>جزئیات آزمون</h3>
+      </div>
+    </div>
+
+    <div class="details-card">
+      <div><span>وضعیت آزمون</span><strong id="testStatus">آماده</strong></div>
+      <div><span>زمان اجرای آزمون</span><strong id="testDuration">--</strong></div>
+      <div><span>سرور دانلود خارجی</span><strong>Cloudflare</strong></div>
+      <div><span>واحد سرعت</span><strong>Mbps / MB/s / KB/s</strong></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">NET<span>SCOPE</span></div>
+    <p>Advanced Internet Diagnostic Platform</p>
+    <small>نتایج آزمون به شرایط شبکه، سرور و دستگاه شما وابسته هستند.</small>
+  </footer>
+
+</main>
+
+<script src="js/app.js"></script>
+</body>
+</html>
