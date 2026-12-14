@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fa-IR" dir="rtl">
 <head>
@@ -46,10 +47,11 @@
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
   <link rel="preconnect" href="https://cdn.tailwindcss.com">
 
-  <!-- Styles -->
+  <!-- External Stylesheets -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="/css/style.css">
 
+  <!-- Tailwind -->
   <script src="https://cdn.tailwindcss.com"></script>
 
   <script>
@@ -175,132 +177,32 @@
     ]
   }
   </script>
-
-  <style>
-    .projects-hero {
-      background:
-        radial-gradient(circle at 15% 20%, rgba(59,130,246,.18), transparent 32%),
-        radial-gradient(circle at 85% 70%, rgba(139,92,246,.16), transparent 30%),
-        linear-gradient(135deg,#0b1220,#111c35 55%,#172554);
-    }
-
-    .project-card {
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      border: 1px solid rgba(148,163,184,.16);
-      transition: transform .25s ease, box-shadow .25s ease;
-    }
-
-    .project-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 22px 55px rgba(15,23,42,.16);
-    }
-
-    .project-image-wrap {
-      position: relative;
-      display: block;
-      overflow: hidden;
-      background: #111827;
-    }
-
-    .project-image {
-      width: 100%;
-      height: 220px;
-      display: block;
-      object-fit: cover;
-      transition: transform .5s ease;
-    }
-
-    .project-card:hover .project-image {
-      transform: scale(1.045);
-    }
-
-    .project-number {
-      position: absolute;
-      z-index: 2;
-      top: 14px;
-      right: 14px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: rgba(15,23,42,.75);
-      color: #fff;
-      font-size: 12px;
-      backdrop-filter: blur(8px);
-    }
-
-    .project-tag {
-      display: inline-flex;
-      align-items: center;
-      padding: 5px 9px;
-      border-radius: 7px;
-      font-size: 11px;
-      font-weight: 600;
-      background: rgba(59,130,246,.10);
-      color: #2563eb;
-    }
-
-    .dark .project-tag {
-      background: rgba(59,130,246,.18);
-      color: #bfdbfe;
-    }
-
-    .project-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: 11px;
-      color: #fff;
-      font-weight: 700;
-      background: linear-gradient(110deg,#2563eb,#4f46e5);
-      transition: filter .2s ease, transform .2s ease;
-    }
-
-    .project-link:hover {
-      filter: brightness(1.1);
-      transform: translateY(-1px);
-    }
-
-    .project-link:focus-visible {
-      outline: 3px solid #93c5fd;
-      outline-offset: 3px;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-        animation-duration: .01ms !important;
-      }
-    }
-  </style>
 </head>
 
 <body class="bg-gray-50 dark:bg-gray-900 transition-colors duration-500">
 
+  <!-- Skip Navigation -->
   <a href="#main-content"
      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:right-3 focus:z-50 focus:bg-white focus:px-4 focus:py-2 focus:rounded-lg">
     رفتن به محتوای اصلی
   </a>
 
+  <!-- Header -->
   <div id="header-container"></div>
 
   <main id="main-content">
 
-    <!-- Hero -->
-    <section class="projects-hero py-16 md:py-24 text-white">
+    <!-- Hero Section -->
+    <section class="parallax-bg py-16 md:py-24 text-white bg-gray-900">
       <div class="container mx-auto px-4 max-w-7xl text-center">
 
-        <p class="text-blue-200 font-semibold text-sm md:text-base mb-4 scroll-reveal">
+        <p class="text-blue-300 font-semibold text-sm md:text-base mb-4 scroll-reveal">
           PORTFOLIO / SELECTED WORK
         </p>
 
         <h1 class="text-3xl md:text-5xl lg:text-6xl font-black leading-tight mb-6 scroll-reveal">
           پروژه‌ها و
-          <span class="text-transparent bg-clip-text bg-gradient-to-l from-cyan-300 to-blue-400">
+          <span class="gradient-text">
             نمونه‌کارها
           </span>
         </h1>
@@ -313,12 +215,13 @@
       </div>
     </section>
 
-    <!-- Projects -->
+    <!-- Projects Section -->
     <section class="py-14 md:py-20 bg-white dark:bg-gray-800"
              aria-labelledby="projects-heading">
 
       <div class="container mx-auto px-4 max-w-7xl">
 
+        <!-- Section Heading -->
         <div class="text-center mb-10 md:mb-14 scroll-reveal">
 
           <h2 id="projects-heading"
@@ -327,32 +230,30 @@
           </h2>
 
           <p class="text-gray-600 dark:text-gray-300 text-sm md:text-base max-w-2xl mx-auto leading-8">
-            برای مشاهده هر پروژه، تصویر یا دکمه ورود به پروژه را انتخاب کنید.
+            برای مشاهده جزئیات هر پروژه، تصویر یا دکمه مشاهده پروژه را انتخاب کنید.
           </p>
 
         </div>
 
+        <!-- Projects Grid -->
         <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 md:gap-8">
 
-          <!-- 01 - VitalAge -->
-          <article class="project-card card-hover bg-gray-50 dark:bg-gray-900 rounded-2xl overflow-hidden shadow-xl scroll-reveal">
+          <!-- Project 01: VitalAge -->
+          <article class="card-hover bg-gray-50 dark:bg-gray-900 rounded-2xl overflow-hidden shadow-xl flex flex-col scroll-reveal">
 
-            <a class="project-image-wrap"
-               href="https://klidari.ir/project/BodyAge/index.html"
+            <a href="https://klidari.ir/project/BodyAge/index.html"
                target="_blank"
                rel="noopener noreferrer"
                aria-label="مشاهده پروژه VitalAge">
 
               <img
-                class="project-image"
+                class="w-full h-56 object-cover"
                 src="https://res-3.cloudinary.com/gll/image/upload/v1772901353/jd01tef9va8aoxuaauih.jpg"
-                alt="نمای ارزیابی سن تندرستی و شاخص‌های عملکرد جسمی و ذهنی"
+                alt="نمای پروژه VitalAge برای ارزیابی سن عملکردی بدن و سلامت"
                 width="900"
                 height="600"
                 fetchpriority="high"
                 decoding="async">
-
-              <span class="project-number">پروژه ۰۱</span>
 
             </a>
 
@@ -375,49 +276,50 @@
 
               <p class="text-gray-600 dark:text-gray-300 text-sm leading-7 mb-5">
                 با مجموعه‌ای از آزمون‌های عملکردی، شناختی و سبک زندگی،
-                وضعیت سلامت و توانایی‌های بدن را بررسی کنید و گزارش اختصاصی خود را دریافت کنید.
-                VitalAge با هدف ارائه تصویری کاربردی از وضعیت عملکرد بدن طراحی شده است؛
-                این ارزیابی جایگزین تشخیص یا مشاوره پزشکی نیست.
+                وضعیت سلامت و توانایی‌های بدنت را بررسی کن و گزارش اختصاصی خودت را دریافت کن.
               </p>
 
               <div class="flex flex-wrap gap-2 mb-6">
-                <span class="project-tag">سلامت دیجیتال</span>
-                <span class="project-tag">آزمون‌های عملکردی</span>
-                <span class="project-tag">ارزیابی شناختی</span>
+                <span class="bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 px-3 py-1 rounded-lg text-xs">
+                  سلامت دیجیتال
+                </span>
+                <span class="bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 px-3 py-1 rounded-lg text-xs">
+                  آزمون‌های عملکردی
+                </span>
+                <span class="bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 px-3 py-1 rounded-lg text-xs">
+                  ارزیابی شناختی
+                </span>
               </div>
 
               <div class="mt-auto">
-                <a class="project-link"
-                   href="https://klidari.ir/project/BodyAge/index.html"
+                <a href="https://klidari.ir/project/BodyAge/index.html"
                    target="_blank"
-                   rel="noopener noreferrer">
+                   rel="noopener noreferrer"
+                   class="block text-center bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl transition-colors duration-300">
                   مشاهده پروژه
-                  <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                  <i class="fa-solid fa-arrow-left mr-2" aria-hidden="true"></i>
                 </a>
               </div>
 
             </div>
           </article>
 
-          <!-- 02 - NETSCOPE -->
-          <article class="project-card card-hover bg-gray-50 dark:bg-gray-900 rounded-2xl overflow-hidden shadow-xl scroll-reveal">
+          <!-- Project 02: NETSCOPE -->
+          <article class="card-hover bg-gray-50 dark:bg-gray-900 rounded-2xl overflow-hidden shadow-xl flex flex-col scroll-reveal">
 
-            <a class="project-image-wrap"
-               href="https://klidari.ir/project/IP_Analyzer/index.html"
+            <a href="https://klidari.ir/project/IP_Analyzer/index.html"
                target="_blank"
                rel="noopener noreferrer"
                aria-label="مشاهده پروژه NETSCOPE">
 
               <img
-                class="project-image"
+                class="w-full h-56 object-cover"
                 src="https://cdn.iplocation.net/assets/images/blog/2026/featured/visitors-ip-addresses.png"
-                alt="داشبورد تحلیل شبکه، موقعیت جغرافیایی IP و اطلاعات اتصال اینترنت"
+                alt="تحلیل اطلاعات شبکه، آدرس IP و موقعیت جغرافیایی اتصال اینترنت"
                 width="900"
                 height="600"
                 loading="lazy"
                 decoding="async">
-
-              <span class="project-number">پروژه ۰۲</span>
 
             </a>
 
@@ -439,49 +341,51 @@
               </h4>
 
               <p class="text-gray-600 dark:text-gray-300 text-sm leading-7 mb-5">
-                ابزاری برای بررسی و تحلیل وضعیت اتصال اینترنت در یک محیط حرفه‌ای؛
-                شامل سنجش سرعت دانلود و آپلود، پینگ، نمایش آدرس IP
-                و بررسی اطلاعات موقعیت جغرافیایی مرتبط با اتصال.
+                تحلیل سرعت اینترنت، پینگ، آپلود، دانلود، آدرس IP و موقعیت جغرافیایی
+                در یک محیط حرفه‌ای.
               </p>
 
               <div class="flex flex-wrap gap-2 mb-6">
-                <span class="project-tag">تست سرعت اینترنت</span>
-                <span class="project-tag">IP Analysis</span>
-                <span class="project-tag">Network Tools</span>
+                <span class="bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 px-3 py-1 rounded-lg text-xs">
+                  تست سرعت اینترنت
+                </span>
+                <span class="bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 px-3 py-1 rounded-lg text-xs">
+                  IP Analysis
+                </span>
+                <span class="bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 px-3 py-1 rounded-lg text-xs">
+                  Network Tools
+                </span>
               </div>
 
               <div class="mt-auto">
-                <a class="project-link"
-                   href="https://klidari.ir/project/IP_Analyzer/index.html"
+                <a href="https://klidari.ir/project/IP_Analyzer/index.html"
                    target="_blank"
-                   rel="noopener noreferrer">
+                   rel="noopener noreferrer"
+                   class="block text-center bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl transition-colors duration-300">
                   مشاهده پروژه
-                  <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                  <i class="fa-solid fa-arrow-left mr-2" aria-hidden="true"></i>
                 </a>
               </div>
 
             </div>
           </article>
 
-          <!-- 03 - Influenza -->
-          <article class="project-card card-hover bg-gray-50 dark:bg-gray-900 rounded-2xl overflow-hidden shadow-xl scroll-reveal">
+          <!-- Project 03: Influenza -->
+          <article class="card-hover bg-gray-50 dark:bg-gray-900 rounded-2xl overflow-hidden shadow-xl flex flex-col scroll-reveal">
 
-            <a class="project-image-wrap"
-               href="https://klidari.ir/project/Influenza/index.html"
+            <a href="https://klidari.ir/project/Influenza/index.html"
                target="_blank"
                rel="noopener noreferrer"
                aria-label="مشاهده پروژه آموزشی آنفلوانزا">
 
               <img
-                class="project-image"
+                class="w-full h-56 object-cover"
                 src="https://wwwn.cdc.gov/phil/PHIL_Images/23225/23225_lores.jpg"
-                alt="تصویر علمی ویروس آنفلوانزا از کتابخانه تصاویر سلامت عمومی CDC"
+                alt="تصویر علمی ویروس آنفلوانزا"
                 width="900"
                 height="600"
                 loading="lazy"
                 decoding="async">
-
-              <span class="project-number">پروژه ۰۳</span>
 
             </a>
 
@@ -495,7 +399,7 @@
               </div>
 
               <h3 class="text-xl md:text-2xl font-extrabold mb-3 text-gray-900 dark:text-white">
-                آنفلوانزا را بشناسیم
+                Influenza
               </h3>
 
               <h4 class="font-bold text-gray-800 dark:text-gray-100 mb-2">
@@ -503,105 +407,112 @@
               </h4>
 
               <p class="text-gray-600 dark:text-gray-300 text-sm leading-7 mb-5">
-                یک صفحه آموزشی برای آشنایی با آنفلوانزا؛ بیماری ویروسی تنفسی‌ای
-                که می‌تواند از علائم خفیف تا عوارض جدی متغیر باشد.
-                شناخت نشانه‌ها و رعایت اصول پیشگیری، به محافظت از سلامت فرد و اطرافیان کمک می‌کند.
+                آنفلوانزا یک بیماری ویروسی تنفسی است که می‌تواند از یک بیماری خفیف
+                تا عوارض جدی متغیر باشد. شناخت علائم و رعایت اصول پیشگیری،
+                نقش مهمی در محافظت از سلامت شما و اطرافیانتان دارد.
               </p>
 
               <div class="flex flex-wrap gap-2 mb-6">
-                <span class="project-tag">آموزش سلامت</span>
-                <span class="project-tag">آگاهی‌بخشی</span>
-                <span class="project-tag">پیشگیری</span>
+                <span class="bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 px-3 py-1 rounded-lg text-xs">
+                  آموزش سلامت
+                </span>
+                <span class="bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 px-3 py-1 rounded-lg text-xs">
+                  آگاهی‌بخشی
+                </span>
+                <span class="bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 px-3 py-1 rounded-lg text-xs">
+                  پیشگیری
+                </span>
               </div>
 
               <div class="mt-auto">
-                <a class="project-link"
-                   href="https://klidari.ir/project/Influenza/index.html"
+                <a href="https://klidari.ir/project/Influenza/index.html"
                    target="_blank"
-                   rel="noopener noreferrer">
+                   rel="noopener noreferrer"
+                   class="block text-center bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl transition-colors duration-300">
                   مشاهده پروژه
-                  <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                  <i class="fa-solid fa-arrow-left mr-2" aria-hidden="true"></i>
                 </a>
               </div>
 
             </div>
           </article>
 
-          <!-- 04 - DARKWOLF AGENCY -->
-          <article class="project-card card-hover bg-gray-50 dark:bg-gray-900 rounded-2xl overflow-hidden shadow-xl scroll-reveal md:col-span-2 xl:col-span-3">
+          <!-- Project 04: DARKWOLF AGENCY -->
+          <article class="card-hover bg-gray-50 dark:bg-gray-900 rounded-2xl overflow-hidden shadow-xl flex flex-col scroll-reveal">
 
-            <div class="grid grid-cols-1 lg:grid-cols-5 h-full">
+            <a href="https://darkwolfagency.com/"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="مشاهده وب‌سایت DARKWOLF AGENCY">
 
-              <a class="project-image-wrap block lg:col-span-2 min-h-[220px] lg:min-h-full"
-                 href="https://darkwolfagency.com/"
-                 target="_blank"
-                 rel="noopener noreferrer"
-                 aria-label="مشاهده وب‌سایت DARKWOLF AGENCY">
+              <img
+                class="w-full h-56 object-cover"
+                src="https://assets.awwwards.com/awards/element/2025/01/6776532f75307014522245.png"
+                alt="تصویر نمونه طراحی وب‌سایت آژانس دیجیتال DARKWOLF AGENCY"
+                width="900"
+                height="600"
+                loading="lazy"
+                decoding="async">
 
-                <img
-                  class="project-image h-full min-h-[260px] lg:min-h-full"
-                  src="https://assets.awwwards.com/awards/element/2025/01/6776532f75307014522245.png"
-                  alt="نمونه‌ای از طراحی مدرن وب‌سایت آژانس دیجیتال"
-                  width="1000"
-                  height="700"
-                  loading="lazy"
-                  decoding="async">
+            </a>
 
-                <span class="project-number">پروژه ۰۴</span>
+            <div class="p-5 md:p-6 flex flex-col flex-1">
 
-              </a>
-
-              <div class="p-5 md:p-7 lg:col-span-3 flex flex-col">
-
-                <div class="flex items-center justify-between gap-3 mb-3">
-                  <span class="text-xs font-bold tracking-wider text-violet-600 dark:text-violet-400">
-                    SEO · WEB DEVELOPMENT · AI
-                  </span>
-                  <i class="fa-solid fa-wolf-pack-battalion text-violet-500 text-xl" aria-hidden="true"></i>
-                </div>
-
-                <h3 class="text-2xl md:text-3xl font-black mb-3 text-gray-900 dark:text-white">
-                  DARKWOLF AGENCY
-                </h3>
-
-                <h4 class="font-bold text-gray-800 dark:text-gray-100 mb-3">
-                  تجربه‌ای چندزبانه برای معرفی خدمات دیجیتال در بازار جهانی
-                </h4>
-
-                <p class="text-gray-600 dark:text-gray-300 text-sm md:text-base leading-8 mb-4">
-                  طراحی و توسعه وب‌سایتی چندزبانه با ساختار محتوایی و سئوی فنی،
-                  برای معرفی خدمات آژانس در حوزه بهینه‌سازی موتورهای جست‌وجو،
-                  توسعه وب، اتوماسیون هوش مصنوعی و برندسازی.
-                  ساختار سایت برای معرفی خدمات به کسب‌وکارهای منطقه مرسبورگ
-                  و زاله‌کرایس و همچنین مخاطبان بین‌المللی تنظیم شده است.
-                </p>
-
-                <p class="text-gray-600 dark:text-gray-300 text-sm leading-7 mb-5">
-                  وب‌سایت DARKWOLF AGENCY خدماتی مانند سئو، طراحی و توسعه وب،
-                  اتوماسیون فرایندها با هوش مصنوعی، بازاریابی دیجیتال و هویت برند را معرفی می‌کند.
-                  نسخه‌های زبانی مختلف و ساختار بهینه‌شده برای موتورهای جست‌وجو،
-                  از ویژگی‌های مهم این پروژه هستند.
-                </p>
-
-                <div class="flex flex-wrap gap-2 mb-6">
-                  <span class="project-tag">Technical SEO</span>
-                  <span class="project-tag">چندزبانه</span>
-                  <span class="project-tag">توسعه وب</span>
-                  <span class="project-tag">AI Automation</span>
-                  <span class="project-tag">Branding</span>
-                </div>
-
-                <div class="mt-auto">
-                  <a class="project-link lg:max-w-xs"
-                     href="https://darkwolfagency.com/"
-                     target="_blank"
-                     rel="noopener noreferrer">
-                    مشاهده وب‌سایت DARKWOLF
-                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-                  </a>
-                </div>
-
+              <div class="flex items-center justify-between gap-3 mb-3">
+                <span class="text-xs font-bold tracking-wider text-violet-600 dark:text-violet-400">
+                  SEO · WEB DEVELOPMENT · AI
+                </span>
+                <i class="fa-solid fa-paw text-violet-500 text-xl" aria-hidden="true"></i>
               </div>
+
+              <h3 class="text-xl md:text-2xl font-extrabold mb-3 text-gray-900 dark:text-white">
+                DARKWOLF AGENCY
+              </h3>
+
+              <h4 class="font-bold text-gray-800 dark:text-gray-100 mb-2">
+                توسعه وب و سئو برای بازار بین‌المللی
+              </h4>
+
+              <p class="text-gray-600 dark:text-gray-300 text-sm leading-7 mb-5">
+                طراحی و توسعه وب‌سایتی چندزبانه برای معرفی خدمات آژانس در حوزه
+                سئو، توسعه وب، اتوماسیون هوش مصنوعی و برندسازی.
+                این وب‌سایت برای کسب‌وکارهای منطقه مرسبورگ و زاله‌کرایس
+                و همچنین مخاطبان بین‌المللی طراحی شده است.
+              </p>
+
+              <p class="text-gray-600 dark:text-gray-300 text-sm leading-7 mb-5">
+                پیاده‌سازی ساختار چندزبانه و بهینه‌سازی موتورهای جست‌وجو (SEO)
+                از بخش‌های مهم این پروژه است.
+              </p>
+
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="bg-violet-100 dark:bg-violet-900/40 text-violet-700 dark:text-violet-300 px-3 py-1 rounded-lg text-xs">
+                  Technical SEO
+                </span>
+                <span class="bg-violet-100 dark:bg-violet-900/40 text-violet-700 dark:text-violet-300 px-3 py-1 rounded-lg text-xs">
+                  چندزبانه
+                </span>
+                <span class="bg-violet-100 dark:bg-violet-900/40 text-violet-700 dark:text-violet-300 px-3 py-1 rounded-lg text-xs">
+                  توسعه وب
+                </span>
+                <span class="bg-violet-100 dark:bg-violet-900/40 text-violet-700 dark:text-violet-300 px-3 py-1 rounded-lg text-xs">
+                  AI Automation
+                </span>
+                <span class="bg-violet-100 dark:bg-violet-900/40 text-violet-700 dark:text-violet-300 px-3 py-1 rounded-lg text-xs">
+                  Branding
+                </span>
+              </div>
+
+              <div class="mt-auto">
+                <a href="https://darkwolfagency.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="block text-center bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl transition-colors duration-300">
+                  مشاهده وب‌سایت DARKWOLF
+                  <i class="fa-solid fa-arrow-left mr-2" aria-hidden="true"></i>
+                </a>
+              </div>
+
             </div>
           </article>
 
@@ -615,7 +526,7 @@
           </div>
 
           <h2 class="text-xl md:text-2xl font-extrabold text-gray-900 dark:text-white mb-3">
-            این مجموعه در حال توسعه است
+            پروژه‌های بیشتری در راه هستند
           </h2>
 
           <p class="text-gray-600 dark:text-gray-300 leading-8">
@@ -629,8 +540,10 @@
 
   </main>
 
+  <!-- Footer -->
   <div id="footer-container"></div>
 
+  <!-- Main JavaScript -->
   <script src="/js/script.js" defer></script>
 
 </body>
