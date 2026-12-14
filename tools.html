@@ -1,63 +1,576 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>بردیا کلیدری | ابزارها</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>بردیا کلیدری | ابزارها و نرم‌افزارها</title>
+  <meta name="description" content="معرفی ابزارها، نرم‌افزارها و پروژه‌های توسعه‌یافته در حوزه هوش مصنوعی، امنیت سایبری، اتوماسیون و فناوری." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://klidari.ir/tools.html" />
+
+  <meta property="og:title" content="بردیا کلیدری | ابزارها و نرم‌افزارها" />
+  <meta property="og:description" content="مجموعه‌ای از ابزارها و نرم‌افزارهای توسعه‌یافته در حوزه هوش مصنوعی، امنیت و اتوماسیون." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://klidari.ir/tools.html" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="/css/style.css">
-  <script>tailwind.config = { darkMode: 'class', theme: { extend: {} } }</script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {}
+      }
+    };
+  </script>
+
+  <style>
+    .tool-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .tool-card-content {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .tool-description {
+      line-height: 2;
+    }
+
+    .tool-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: auto;
+      padding-top: 18px;
+    }
+
+    .tool-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 18px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: .25s ease;
+      width: fit-content;
+    }
+
+    .tool-link:hover {
+      transform: translateY(-2px);
+    }
+
+    .tool-status {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 30px;
+      background: rgba(255,255,255,.92);
+      color: #1f2937;
+    }
+
+    .tool-icon {
+      font-size: 42px;
+      margin-bottom: 12px;
+    }
+
+    .tool-category {
+      scroll-margin-top: 100px;
+    }
+  </style>
 </head>
+
 <body class="bg-gray-50 dark:bg-gray-900 transition-colors duration-500">
+
   <div id="header-container"></div>
 
-  <section class="py-16 md:py-20 bg-white dark:bg-gray-800">
+  <!-- Hero -->
+  <section class="py-16 md:py-24 bg-white dark:bg-gray-800">
+    <div class="container mx-auto px-4 text-center">
+
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 text-sm mb-6">
+        <i class="fas fa-code"></i>
+        <span>ابزارها و محصولات نرم‌افزاری</span>
+      </div>
+
+      <h1 class="text-3xl md:text-5xl font-black text-gray-900 dark:text-white mb-6 scroll-reveal">
+        ابزارها و نرم‌افزارهای من
+      </h1>
+
+      <p class="max-w-3xl mx-auto text-gray-600 dark:text-gray-300 text-sm md:text-base leading-8 scroll-reveal">
+        مجموعه‌ای از ابزارها و نرم‌افزارهای توسعه‌یافته در زمینه هوش مصنوعی،
+        امنیت سایبری، اتوماسیون و فناوری. برخی از این پروژه‌ها منتشر شده‌اند
+        و برخی دیگر در مرحله توسعه و تکمیل قرار دارند.
+      </p>
+
+      <div class="flex flex-wrap justify-center gap-3 mt-9">
+        <a href="#published" class="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold transition">
+          پروژه‌های منتشرشده
+        </a>
+
+        <a href="#development" class="px-5 py-3 rounded-xl bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-800 dark:text-white text-sm font-bold transition">
+          پروژه‌های در حال توسعه
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- Published Projects -->
+  <section id="published" class="py-16 md:py-20 bg-gray-50 dark:bg-gray-900 tool-category">
+
     <div class="container mx-auto px-4">
-      <h2 class="text-3xl md:text-5xl font-bold text-center mb-12 scroll-reveal"><span class="gradient-text">ابزارهای امنیت و اتوماسیون</span></h2>
+
+      <div class="text-center mb-12">
+        <h2 class="text-2xl md:text-4xl font-black text-gray-900 dark:text-white mb-4 scroll-reveal">
+          پروژه‌های منتشرشده
+        </h2>
+
+        <p class="text-gray-600 dark:text-gray-400 text-sm md:text-base">
+          ابزارها و محصولاتی که نسخه قابل دسترسی یا مخزن عمومی دارند.
+        </p>
+      </div>
+
+
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 max-w-7xl mx-auto">
-        
-        <article class="project-card card-hover bg-gray-50 dark:bg-gray-900 rounded-2xl overflow-hidden shadow-xl scroll-reveal">
-          <div class="h-48 bg-gradient-to-br from-red-500 to-orange-600 flex items-center justify-center relative overflow-hidden">
-            <div class="flex flex-col items-center justify-center text-white text-center p-4">
-              <i class="fas fa-shield-alt text-4xl mb-2"></i>
-              <h4 class="font-bold text-lg">اسکنر امنیتی</h4>
+
+
+        <!-- V-Guard -->
+        <article class="tool-card project-card card-hover bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-xl scroll-reveal">
+
+          <div class="h-48 bg-gradient-to-br from-blue-600 to-indigo-800 flex items-center justify-center relative">
+            <span class="tool-status">منتشرشده</span>
+
+            <div class="text-center text-white p-4">
+              <i class="fas fa-shield-halved tool-icon"></i>
+              <h3 class="font-black text-xl">V-Guard</h3>
+              <p class="text-sm opacity-90">امنیت فایل</p>
             </div>
           </div>
-          <div class="p-5 md:p-6">
-            <h3 class="text-lg md:text-xl font-bold mb-2 text-gray-800 dark:text-white">Security Scanner Suite</h3>
-            <p class="text-gray-600 dark:text-gray-300 text-sm mb-3">ابزار جامع تست نفوذ با اسکن خودکار آسیب‌پذیری‌های OWASP Top 10، گزارش‌گیری حرفه‌ای PDF/CSV و داشبورد مدیریتی ریل‌تایم.</p>
-            <div class="flex flex-wrap gap-1 mb-3">
-              <span class="px-2 py-1 bg-red-100 dark:bg-red-900 text-red-600 dark:text-red-300 rounded text-xs">Python</span>
-              <span class="px-2 py-1 bg-red-100 dark:bg-red-900 text-red-600 dark:text-red-300 rounded text-xs">OWASP</span>
-              <span class="px-2 py-1 bg-red-100 dark:bg-red-900 text-red-600 dark:text-red-300 rounded text-xs">Docker</span>
+
+          <div class="tool-card-content p-5 md:p-6">
+
+            <h3 class="text-xl font-bold mb-3 text-gray-900 dark:text-white">
+              V-Guard | امنیت فایل
+            </h3>
+
+            <p class="tool-description text-sm text-gray-600 dark:text-gray-300">
+              نرم‌افزار امنیت فایل برای رمزنگاری و رمزگشایی فایل‌های تصویری
+              و ویدئویی. این برنامه با هدف محافظت از محتوای شخصی و افزایش
+              امنیت فایل‌ها توسعه داده شده است.
+            </p>
+
+            <div class="tool-tags">
+              <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 rounded text-xs">Encryption</span>
+              <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 rounded text-xs">File Security</span>
+              <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 rounded text-xs">Android</span>
             </div>
+
+            <a href="https://myket.ir/app/com.Vguard.mesh"
+               target="_blank" rel="noopener noreferrer"
+               class="tool-link bg-blue-600 hover:bg-blue-700 text-white">
+              <i class="fas fa-download"></i>
+              مشاهده در مایکت
+            </a>
+
           </div>
         </article>
 
-        <article class="project-card card-hover bg-gray-50 dark:bg-gray-900 rounded-2xl overflow-hidden shadow-xl scroll-reveal">
-          <div class="h-48 bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center relative overflow-hidden">
-            <div class="flex flex-col items-center justify-center text-white text-center p-4">
-              <i class="fas fa-robot text-4xl mb-2"></i>
-              <h4 class="font-bold text-lg">اتوماسیون هوشمند</h4>
+
+        <!-- Karjo AI -->
+        <article class="tool-card project-card card-hover bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-xl scroll-reveal">
+
+          <div class="h-48 bg-gradient-to-br from-purple-600 to-blue-700 flex items-center justify-center relative">
+            <span class="tool-status">نسخه آنلاین</span>
+
+            <div class="text-center text-white p-4">
+              <i class="fas fa-briefcase tool-icon"></i>
+              <h3 class="font-black text-xl">Karjo AI</h3>
+              <p class="text-sm opacity-90">دستیار هوشمند کاریابی</p>
             </div>
           </div>
-          <div class="p-5 md:p-6">
-            <h3 class="text-lg md:text-xl font-bold mb-2 text-gray-800 dark:text-white">AI Automation System - n8n</h3>
-            <p class="text-gray-600 dark:text-gray-300 text-sm mb-3">سیستم اتوماسیون هوشمند با n8n برای مدیریت 200+ workflow و ادغام AI. اتوماسیون کامل فرآیندهای کسب‌وکار از CRM تا ساپورت.</p>
-            <div class="flex flex-wrap gap-1 mb-3">
-              <span class="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-300 rounded text-xs">n8n</span>
-              <span class="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-300 rounded text-xs">Node.js</span>
-              <span class="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-300 rounded text-xs">OpenAI API</span>
+
+          <div class="tool-card-content p-5 md:p-6">
+
+            <h3 class="text-xl font-bold mb-3 text-gray-900 dark:text-white">
+              کارساز AI
+            </h3>
+
+            <p class="tool-description text-sm text-gray-600 dark:text-gray-300">
+              سامانه هوشمند کاریابی با هدف کمک به پیدا کردن فرصت‌های شغلی
+              مناسب. کارساز AI با تحلیل رزومه و بررسی فرصت‌های شغلی،
+              به کاربران کمک می‌کند مسیر مناسب‌تری برای استخدام پیدا کنند.
+            </p>
+
+            <div class="tool-tags">
+              <span class="px-2 py-1 bg-purple-100 dark:bg-purple-900 text-purple-700 dark:text-purple-300 rounded text-xs">Artificial Intelligence</span>
+              <span class="px-2 py-1 bg-purple-100 dark:bg-purple-900 text-purple-700 dark:text-purple-300 rounded text-xs">Resume Analysis</span>
+              <span class="px-2 py-1 bg-purple-100 dark:bg-purple-900 text-purple-700 dark:text-purple-300 rounded text-xs">Web App</span>
             </div>
+
+            <a href="https://mahdiklidari190.github.io/Karjo/"
+               target="_blank" rel="noopener noreferrer"
+               class="tool-link bg-purple-600 hover:bg-purple-700 text-white">
+              <i class="fas fa-external-link-alt"></i>
+              مشاهده پروژه
+            </a>
+
           </div>
         </article>
+
+
+        <!-- Elda -->
+        <article class="tool-card project-card card-hover bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-xl scroll-reveal">
+
+          <div class="h-48 bg-gradient-to-br from-red-500 to-pink-700 flex items-center justify-center relative">
+            <span class="tool-status">نسخه آنلاین</span>
+
+            <div class="text-center text-white p-4">
+              <i class="fas fa-moon tool-icon"></i>
+              <h3 class="font-black text-xl">ELDA</h3>
+              <p class="text-sm opacity-90">تجربه شب یلدا</p>
+            </div>
+          </div>
+
+          <div class="tool-card-content p-5 md:p-6">
+
+            <h3 class="text-xl font-bold mb-3 text-gray-900 dark:text-white">
+              Elda | شب یلدا
+            </h3>
+
+            <p class="tool-description text-sm text-gray-600 dark:text-gray-300">
+              یک تجربه تعاملی و مناسبتی با موضوع شب یلدا؛
+              شامل فضای بصری اختصاصی، پیام تبریک و قابلیت گرفتن فال
+              با حال‌وهوای سنتی طولانی‌ترین شب سال.
+            </p>
+
+            <div class="tool-tags">
+              <span class="px-2 py-1 bg-pink-100 dark:bg-pink-900 text-pink-700 dark:text-pink-300 rounded text-xs">Web Design</span>
+              <span class="px-2 py-1 bg-pink-100 dark:bg-pink-900 text-pink-700 dark:text-pink-300 rounded text-xs">Interactive</span>
+              <span class="px-2 py-1 bg-pink-100 dark:bg-pink-900 text-pink-700 dark:text-pink-300 rounded text-xs">JavaScript</span>
+            </div>
+
+            <a href="https://mahdiklidari190.github.io/Elda/"
+               target="_blank" rel="noopener noreferrer"
+               class="tool-link bg-pink-600 hover:bg-pink-700 text-white">
+              <i class="fas fa-external-link-alt"></i>
+              مشاهده پروژه
+            </a>
+
+          </div>
+        </article>
+
+
+        <!-- BK AI Chat -->
+        <article class="tool-card project-card card-hover bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-xl scroll-reveal">
+
+          <div class="h-48 bg-gradient-to-br from-cyan-500 to-blue-800 flex items-center justify-center relative">
+            <span class="tool-status">مخزن عمومی</span>
+
+            <div class="text-center text-white p-4">
+              <i class="fas fa-comments tool-icon"></i>
+              <h3 class="font-black text-xl">BK AI Chat</h3>
+              <p class="text-sm opacity-90">چت‌بات هوش مصنوعی</p>
+            </div>
+          </div>
+
+          <div class="tool-card-content p-5 md:p-6">
+
+            <h3 class="text-xl font-bold mb-3 text-gray-900 dark:text-white">
+              BK AI Chat
+            </h3>
+
+            <p class="tool-description text-sm text-gray-600 dark:text-gray-300">
+              یک چت‌بات هوش مصنوعی با رابط کاربری مدرن و گرافیکی
+              که برای پشتیبانی از مدل‌های هوش مصنوعی طراحی شده است.
+              هدف پروژه ارائه تجربه‌ای روان، قابل توسعه و اجرا در مرورگر است.
+            </p>
+
+            <div class="tool-tags">
+              <span class="px-2 py-1 bg-cyan-100 dark:bg-cyan-900 text-cyan-700 dark:text-cyan-300 rounded text-xs">AI</span>
+              <span class="px-2 py-1 bg-cyan-100 dark:bg-cyan-900 text-cyan-700 dark:text-cyan-300 rounded text-xs">Chatbot</span>
+              <span class="px-2 py-1 bg-cyan-100 dark:bg-cyan-900 text-cyan-700 dark:text-cyan-300 rounded text-xs">Web App</span>
+            </div>
+
+            <a href="https://github.com/mahdiklidari190/AI-PRO"
+               target="_blank" rel="noopener noreferrer"
+               class="tool-link bg-cyan-700 hover:bg-cyan-800 text-white">
+              <i class="fab fa-github"></i>
+              مشاهده در GitHub
+            </a>
+
+          </div>
+        </article>
+
+
+        <!-- SEAR -->
+        <article class="tool-card project-card card-hover bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-xl scroll-reveal">
+
+          <div class="h-48 bg-gradient-to-br from-orange-500 to-red-700 flex items-center justify-center relative">
+            <span class="tool-status">مخزن عمومی</span>
+
+            <div class="text-center text-white p-4">
+              <i class="fas fa-terminal tool-icon"></i>
+              <h3 class="font-black text-xl">SEAR</h3>
+              <p class="text-sm opacity-90">پروژه نرم‌افزاری</p>
+            </div>
+          </div>
+
+          <div class="tool-card-content p-5 md:p-6">
+
+            <h3 class="text-xl font-bold mb-3 text-gray-900 dark:text-white">
+              SEAR
+            </h3>
+
+            <p class="tool-description text-sm text-gray-600 dark:text-gray-300">
+              یکی از پروژه‌های نرم‌افزاری منتشرشده در GitHub.
+              برای مشاهده جزئیات فنی، ساختار پروژه و کدهای منبع
+              می‌توانید مخزن آن را بررسی کنید.
+            </p>
+
+            <div class="tool-tags">
+              <span class="px-2 py-1 bg-orange-100 dark:bg-orange-900 text-orange-700 dark:text-orange-300 rounded text-xs">GitHub</span>
+              <span class="px-2 py-1 bg-orange-100 dark:bg-orange-900 text-orange-700 dark:text-orange-300 rounded text-xs">Open Source</span>
+            </div>
+
+            <a href="https://github.com/mahdiklidari190/SEAR"
+               target="_blank" rel="noopener noreferrer"
+               class="tool-link bg-orange-600 hover:bg-orange-700 text-white">
+              <i class="fab fa-github"></i>
+              مشاهده مخزن پروژه
+            </a>
+
+          </div>
+        </article>
+
 
       </div>
     </div>
   </section>
 
+
+  <!-- Development Projects -->
+  <section id="development" class="py-16 md:py-20 bg-white dark:bg-gray-800 tool-category">
+
+    <div class="container mx-auto px-4">
+
+      <div class="text-center mb-12">
+        <h2 class="text-2xl md:text-4xl font-black text-gray-900 dark:text-white mb-4 scroll-reveal">
+          پروژه‌های اختصاصی و در حال توسعه
+        </h2>
+
+        <p class="text-gray-600 dark:text-gray-400 text-sm md:text-base">
+          ابزارها و نرم‌افزارهایی که توسعه آن‌ها انجام شده یا همچنان ادامه دارد.
+        </p>
+      </div>
+
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 max-w-7xl mx-auto">
+
+
+        <!-- SMS AI -->
+        <article class="tool-card project-card card-hover bg-gray-50 dark:bg-gray-900 rounded-2xl overflow-hidden shadow-xl scroll-reveal">
+
+          <div class="h-48 bg-gradient-to-br from-red-600 to-rose-800 flex items-center justify-center relative">
+            <span class="tool-status">در حال توسعه</span>
+
+            <div class="text-center text-white p-4">
+              <i class="fas fa-message tool-icon"></i>
+              <h3 class="font-black text-xl">SMS AI</h3>
+              <p class="text-sm opacity-90">تشخیص پیامک‌های مخرب</p>
+            </div>
+          </div>
+
+          <div class="tool-card-content p-5 md:p-6">
+
+            <h3 class="text-xl font-bold mb-3 text-gray-900 dark:text-white">
+              SMS AI | محافظ پیامک
+            </h3>
+
+            <p class="tool-description text-sm text-gray-600 dark:text-gray-300">
+              نرم‌افزار اندرویدی مجهز به مدل هوش مصنوعی اختصاصی
+              برای شناسایی پیامک‌های کلاهبرداری و تبلیغاتی.
+              هدف این برنامه تشخیص پیامک‌های ناخواسته و مخرب،
+              کاهش خطاهای شناسایی و کمک به مدیریت پیامک‌ها است.
+            </p>
+
+            <div class="tool-tags">
+              <span class="px-2 py-1 bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-300 rounded text-xs">Artificial Intelligence</span>
+              <span class="px-2 py-1 bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-300 rounded text-xs">Android</span>
+              <span class="px-2 py-1 bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-300 rounded text-xs">SMS Classification</span>
+              <span class="px-2 py-1 bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-300 rounded text-xs">Machine Learning</span>
+            </div>
+
+          </div>
+        </article>
+
+
+        <!-- Air Mouse -->
+        <article class="tool-card project-card card-hover bg-gray-50 dark:bg-gray-900 rounded-2xl overflow-hidden shadow-xl scroll-reveal">
+
+          <div class="h-48 bg-gradient-to-br from-violet-600 to-indigo-900 flex items-center justify-center relative">
+            <span class="tool-status">در حال توسعه</span>
+
+            <div class="text-center text-white p-4">
+              <i class="fas fa-hand-pointer tool-icon"></i>
+              <h3 class="font-black text-xl">Air Mouse AI</h3>
+              <p class="text-sm opacity-90">کنترل موس با حرکات دست</p>
+            </div>
+          </div>
+
+          <div class="tool-card-content p-5 md:p-6">
+
+            <h3 class="text-xl font-bold mb-3 text-gray-900 dark:text-white">
+              Air Mouse AI
+            </h3>
+
+            <p class="tool-description text-sm text-gray-600 dark:text-gray-300">
+              نرم‌افزار کنترل نشانگر موس با استفاده از دوربین و
+              تشخیص حرکات انگشتان و دست. این پروژه با هدف تبدیل
+              حرکات دست به فرمان‌های مختلف مانند حرکت نشانگر،
+              کلیک، انتخاب و اسکرول توسعه داده شده است.
+            </p>
+
+            <div class="tool-tags">
+              <span class="px-2 py-1 bg-violet-100 dark:bg-violet-900 text-violet-700 dark:text-violet-300 rounded text-xs">Python</span>
+              <span class="px-2 py-1 bg-violet-100 dark:bg-violet-900 text-violet-700 dark:text-violet-300 rounded text-xs">Computer Vision</span>
+              <span class="px-2 py-1 bg-violet-100 dark:bg-violet-900 text-violet-700 dark:text-violet-300 rounded text-xs">MediaPipe</span>
+              <span class="px-2 py-1 bg-violet-100 dark:bg-violet-900 text-violet-700 dark:text-violet-300 rounded text-xs">Gesture Recognition</span>
+            </div>
+
+          </div>
+        </article>
+
+
+        <!-- Security Scanner -->
+        <article class="tool-card project-card card-hover bg-gray-50 dark:bg-gray-900 rounded-2xl overflow-hidden shadow-xl scroll-reveal">
+
+          <div class="h-48 bg-gradient-to-br from-red-500 to-orange-700 flex items-center justify-center relative">
+            <span class="tool-status">ابزار امنیتی</span>
+
+            <div class="text-center text-white p-4">
+              <i class="fas fa-shield-alt tool-icon"></i>
+              <h3 class="font-black text-xl">Security Scanner</h3>
+              <p class="text-sm opacity-90">بررسی امنیت سامانه‌ها</p>
+            </div>
+          </div>
+
+          <div class="tool-card-content p-5 md:p-6">
+
+            <h3 class="text-xl font-bold mb-3 text-gray-900 dark:text-white">
+              Security Scanner Suite
+            </h3>
+
+            <p class="tool-description text-sm text-gray-600 dark:text-gray-300">
+              پروژه‌ای در حوزه امنیت سایبری با تمرکز بر بررسی
+              امنیت وب‌سایت‌ها و شناسایی مشکلات امنیتی.
+              هدف آن فراهم کردن ابزارهایی برای ارزیابی و
+              تحلیل وضعیت امنیتی سامانه‌ها است.
+            </p>
+
+            <div class="tool-tags">
+              <span class="px-2 py-1 bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-300 rounded text-xs">Python</span>
+              <span class="px-2 py-1 bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-300 rounded text-xs">Cyber Security</span>
+              <span class="px-2 py-1 bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-300 rounded text-xs">Web Security</span>
+            </div>
+
+          </div>
+        </article>
+
+
+        <!-- AI Automation -->
+        <article class="tool-card project-card card-hover bg-gray-50 dark:bg-gray-900 rounded-2xl overflow-hidden shadow-xl scroll-reveal">
+
+          <div class="h-48 bg-gradient-to-br from-green-500 to-emerald-800 flex items-center justify-center relative">
+            <span class="tool-status">ابزار اتوماسیون</span>
+
+            <div class="text-center text-white p-4">
+              <i class="fas fa-robot tool-icon"></i>
+              <h3 class="font-black text-xl">AI Automation</h3>
+              <p class="text-sm opacity-90">اتوماسیون هوشمند</p>
+            </div>
+          </div>
+
+          <div class="tool-card-content p-5 md:p-6">
+
+            <h3 class="text-xl font-bold mb-3 text-gray-900 dark:text-white">
+              AI Automation System
+            </h3>
+
+            <p class="tool-description text-sm text-gray-600 dark:text-gray-300">
+              راهکار اتوماسیون فرآیندهای کاری با استفاده از
+              ابزارهایی مانند n8n و سرویس‌های هوش مصنوعی.
+              این نوع سیستم‌ها می‌توانند ارتباط میان سرویس‌ها
+              و اجرای وظایف تکراری را خودکار کنند.
+            </p>
+
+            <div class="tool-tags">
+              <span class="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 rounded text-xs">n8n</span>
+              <span class="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 rounded text-xs">Node.js</span>
+              <span class="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 rounded text-xs">AI Integration</span>
+            </div>
+
+          </div>
+        </article>
+
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Footer CTA -->
+  <section class="py-16 bg-gray-100 dark:bg-gray-900">
+    <div class="container mx-auto px-4 text-center">
+
+      <div class="max-w-3xl mx-auto">
+        <div class="text-blue-600 dark:text-blue-400 text-4xl mb-5">
+          <i class="fas fa-lightbulb"></i>
+        </div>
+
+        <h2 class="text-2xl md:text-3xl font-black text-gray-900 dark:text-white mb-5">
+          ایده‌ای برای همکاری دارید؟
+        </h2>
+
+        <p class="text-gray-600 dark:text-gray-300 text-sm md:text-base leading-8 mb-8">
+          برای توسعه پروژه‌های نرم‌افزاری، طراحی ابزارهای اختصاصی،
+          هوش مصنوعی، امنیت و اتوماسیون آماده بررسی ایده‌ها و همکاری‌های جدید هستم.
+        </p>
+
+        <a href="/contact.html"
+           class="inline-flex items-center gap-3 px-7 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold transition">
+          <i class="fas fa-envelope"></i>
+          ارتباط و همکاری
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
   <div id="footer-container"></div>
+
   <script src="/js/script.js"></script>
+
 </body>
 </html>
