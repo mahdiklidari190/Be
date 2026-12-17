@@ -162,23 +162,96 @@ tr:last-child td{border-bottom:0}
  .question-text{font-size:15px}
  .result-breakdown{grid-template-columns:1fr 1fr 1fr}
 }
+
+/* بازطراحی ناوبری و تجربه موبایل */
+.quick-nav{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;
+ padding:0;margin:0 0 34px;position:static;background:transparent;
+ backdrop-filter:none;overflow:visible
+}
+.quick-nav a{
+ min-width:0;white-space:normal;display:flex;align-items:center;justify-content:center;gap:8px;
+ min-height:48px;padding:8px 10px;border-radius:12px;background:linear-gradient(145deg,#15243a,#101a2b);
+ border:1px solid rgba(255,255,255,.09);font-size:12px;text-align:center;color:#d8e4f5;
+ transition:transform .18s,border-color .18s,background .18s
+}
+.quick-nav a span{display:inline-grid;place-items:center;width:23px;height:23px;flex:0 0 23px;
+ border-radius:7px;background:rgba(124,140,255,.15);color:#aeb8ff;font-size:10px;font-weight:800}
+.quick-nav a:hover{transform:translateY(-2px);border-color:var(--blue);background:#1a2b44}
+.hero{padding:42px 0 24px}
+.hero h1{margin:0 0 8px}
+.osi-area{display:flex;flex-direction:column;gap:14px}
+.layer-list{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.layer-btn{
+ min-width:0;min-height:78px;flex-direction:column;justify-content:center;gap:5px;
+ padding:9px 5px;text-align:center;border-radius:13px
+}
+.layer-btn:hover{transform:translateY(-2px)}
+.layer-no{width:27px;height:27px;flex:0 0 27px;border-radius:8px;font-size:12px}
+.layer-btn strong{font-size:11px;line-height:1.5}
+.layer-btn small{font-size:9px;text-align:center}
+.layer-btn .arr{display:none}
+.layer-detail{min-height:0}
+.detail-top{align-items:center}
+.quiz-footer{align-items:stretch}
+#nextQuestion{min-width:170px;min-height:46px;padding:11px 22px;font-size:14px;font-weight:800;border-radius:13px}
+.option{min-height:48px;line-height:1.8}
+.media-card img{background:linear-gradient(135deg,#172943,#0b1423)}
+.media-card img.image-fallback{object-fit:contain;padding:28px}
+@media(max-width:800px){
+ .quick-nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .layer-list{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .layer-btn{min-height:74px}
+ .osi-area{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+ .hero{padding:27px 0 19px}
+ .hero h1{font-size:clamp(29px,8vw,40px);line-height:1.45}
+ .quick-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:28px}
+ .quick-nav a{min-height:44px;justify-content:flex-start;padding:7px 9px;font-size:11px}
+ .quick-nav a span{width:21px;height:21px;flex-basis:21px}
+ .layer-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .layer-btn{
+  min-height:62px;flex-direction:row;justify-content:flex-start;gap:9px;
+  text-align:right;padding:9px 10px
+ }
+ .layer-no{width:32px;height:32px;flex-basis:32px;font-size:13px}
+ .layer-btn strong{font-size:11px}
+ .layer-btn small{text-align:right;font-size:9px}
+ .layer-detail{padding:14px}
+ .detail-top h3{font-size:18px}
+ .detail-desc{font-size:12px;line-height:2}
+ .detail-grid{grid-template-columns:1fr}
+ .quiz-footer{display:flex;flex-direction:column;gap:10px}
+ .quiz-footer small{order:2;text-align:center;line-height:1.8}
+ #nextQuestion{order:1;width:100%;min-height:54px;font-size:15px;position:sticky;bottom:10px;z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+ .question-text{font-size:15px;line-height:2}
+ .option{padding:13px 12px;min-height:52px;font-size:13px}
+ .feedback{line-height:2.1}
+ .card{padding:14px}
+ .image-strip{grid-template-columns:1fr 1fr}
+ .image-strip .media-card:last-child{display:block}
+}
+
 </style>
 </head>
 <body>
 <main class="container">
 
 <section class="hero" id="top">
- <span class="eyebrow"><i class="dot"></i> مسیر یادگیری شبکه • از پایه تا تحلیل</span>
  <h1>شبکه را لایه‌به‌لایه<br><span class="gradient">درست بفهم</span></h1>
- <p>این دوره فقط حفظ کردن اسم هفت لایه نیست. قدم‌به‌قدم می‌بینی داده چطور ساخته، آدرس‌دهی، منتقل و در مقصد باز می‌شود؛ بعد هم با آزمون سناریومحور خودت را محک می‌زنی.</p>
- <div class="hero-metrics">
-  <div class="metric"><b>۷</b> لایه استاندارد</div><div class="metric"><b>تعامل</b> شبیه‌سازی انتقال</div><div class="metric"><b>۲۰</b> سؤال بانک آزمون</div><div class="metric"><b>موبایل</b> طراحی واکنش‌گرا</div>
- </div>
 </section>
 
 <nav class="quick-nav" aria-label="فهرست آموزش">
- <a href="#intro">شروع</a><a href="#layers">هفت لایه</a><a href="#simulation">شبیه‌سازی</a><a href="#encapsulation">کپسوله‌سازی</a><a href="#realworld">مثال واقعی</a><a href="#protocols">پروتکل‌ها</a><a href="#troubleshoot">عیب‌یابی</a><a href="#exam">آزمون</a>
-</nav>
+  <a href="#intro"><span>۰۱</span> شروع آموزش</a>
+  <a href="#layers"><span>۰۲</span> هفت لایه OSI</a>
+  <a href="#simulation"><span>۰۳</span> شبیه‌سازی</a>
+  <a href="#encapsulation"><span>۰۴</span> کپسوله‌سازی</a>
+  <a href="#realworld"><span>۰۵</span> مثال واقعی</a>
+  <a href="#protocols"><span>۰۶</span> جدول پروتکل‌ها</a>
+  <a href="#troubleshoot"><span>۰۷</span> عیب‌یابی</a>
+  <a href="#exam"><span>۰۸</span> آزمون جامع</a>
+ </nav>
 
 <section id="intro">
  <div class="section-head"><span class="eyebrow">بخش ۰۱ • مفهوم پایه</span><h2>اول بفهمیم OSI برای حل چه مسئله‌ای ساخته شده</h2><p class="section-sub">تصور کن گوشی تو باید با یک سرور در آن‌طرف دنیا ارتباط برقرار کند. سازنده گوشی، سیستم‌عامل، مودم، روتر و سرور باید روی قواعد مشخصی توافق داشته باشند.</p></div>
@@ -188,8 +261,8 @@ tr:last-child td{border-bottom:0}
  </div>
  <div class="card" style="margin-top:15px"><h3 style="font-size:15px;margin-bottom:7px">مثال ساده: فرستادن یک بسته پستی</h3><p style="font-size:13px;color:var(--muted)">نامه را می‌نویسی، داخل پاکت می‌گذاری، نشانی می‌نویسی، آن را به مرکز پستی می‌سپاری و شبکه حمل‌ونقل آن را به مقصد می‌رساند. در شبکه هم داده از برنامه شروع می‌شود، اطلاعات کنترلی می‌گیرد، آدرس‌دهی می‌شود و از رسانه‌ای مثل کابل یا امواج وای‌فای عبور می‌کند. البته این فقط یک تشبیه است؛ جزئیات شبکه دقیق‌تر و فنی‌ترند.</p></div>
  <div class="grid2" style="margin-top:15px">
-  <article class="card media-card"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/OSI%20%D9%85%D9%88%D8%AF%D9%84.svg" alt="نمودار هفت لایه مدل OSI"><div class="media-caption"><b>نمای کلی مدل هفت‌لایه OSI</b><span>منبع: Wikimedia Commons • <a href="https://commons.wikimedia.org/wiki/File:OSI_%D9%85%D9%88%D8%AF%D9%84.svg" target="_blank" rel="noopener">مشاهده منبع و مجوز</a></span></div></article>
-  <article class="card media-card"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/EthernetSwitch.jpg" alt="سوئیچ اترنت و کابل‌های شبکه"><div class="media-caption"><b>نمونه‌ای از تجهیزات شبکه</b><span>سوئیچ اترنت • تصویر با مجوز CC0 در Wikimedia Commons</span></div></article>
+  <article class="card media-card"><img loading="lazy" src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=85" alt="نمودار هفت لایه مدل OSI"><div class="media-caption"><b>زیرساخت و ارتباطات شبکه</b><span>تصویر مفهومی از زیرساخت شبکه</span></div></article>
+  <article class="card media-card"><img loading="lazy" src="https://images.unsplash.com/photo-1606904825846-647eb07f5be2?auto=format&fit=crop&w=1200&q=85" alt="سوئیچ اترنت و کابل‌های شبکه"><div class="media-caption"><b>تجهیزات و زیرساخت شبکه</b><span>نمونه تصویری از تجهیزات شبکه</span></div></article>
  </div>
 </section>
 
@@ -211,7 +284,7 @@ tr:last-child td{border-bottom:0}
    <div class="flow-stack" id="flowStack"></div>
    <div class="device"><span>🖥️</span><small id="targetLabel">دستگاه B</small></div>
   </div>
-  <div class="flow-message" id="flowMessage">برای شروع، «مرحله بعد» را انتخاب کن.</div>
+  <div class="flow-message" id="flowMessage">برای شروع، دکمه «مرحله بعد» را بزن.</div>
   <div class="actions"><button class="btn primary" id="nextFlow">مرحله بعد</button><button class="btn" id="resetFlow">از ابتدا</button></div>
  </div>
 </section>
@@ -241,9 +314,9 @@ tr:last-child td{border-bottom:0}
   <div class="step"><span class="step-no">6</span><div><h4>پردازش در مقصد</h4><p>در مقصد، داده از لایه‌های پایین به بالا پردازش می‌شود. سرآیندها بررسی می‌شوند، داده به برنامه مناسب تحویل داده می‌شود و مرورگر پاسخ وب را نمایش می‌دهد.</p></div></div>
  </div>
  <div class="grid3" style="margin-top:15px">
-  <article class="card media-card"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/EthernetSwitch.jpg" alt="سوئیچ و کابل اترنت"><div class="media-caption"><b>شبکه کابلی</b><span>فریم و ارتباط محلی</span></div></article>
-  <article class="card media-card"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Computer-network.svg" alt="نمودار شبکه کامپیوتری"><div class="media-caption"><b>ارتباط چند دستگاه</b><span>مسیریابی و ارتباط بین شبکه‌ها</span></div></article>
-  <article class="card media-card"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Network_interface_controller.jpg" alt="کارت شبکه"><div class="media-caption"><b>کارت شبکه</b><span>رابط دستگاه با رسانه شبکه</span></div></article>
+  <article class="card media-card"><img loading="lazy" src="https://images.unsplash.com/photo-1606904825846-647eb07f5be2?auto=format&fit=crop&w=1200&q=85" alt="سوئیچ و کابل اترنت"><div class="media-caption"><b>شبکه کابلی</b><span>فریم و ارتباط محلی</span></div></article>
+  <article class="card media-card"><img loading="lazy" src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85" alt="نمودار شبکه کامپیوتری"><div class="media-caption"><b>ارتباط چند دستگاه</b><span>مسیریابی و ارتباط بین شبکه‌ها</span></div></article>
+  <article class="card media-card"><img loading="lazy" src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1200&q=85" alt="کارت شبکه"><div class="media-caption"><b>کارت شبکه</b><span>رابط دستگاه با رسانه شبکه</span></div></article>
  </div>
 </section>
 
@@ -292,10 +365,26 @@ tr:last-child td{border-bottom:0}
  </div>
 </section>
 
-<div class="footer-note">محتوای آموزشی برای یادگیری مدل مرجع OSI تهیه شده است. تصاویر خارجی از Wikimedia Commons بارگذاری می‌شوند و ممکن است به اینترنت نیاز داشته باشند.</div>
+<div class="footer-note">تهیه‌شده برای ارائه درس شبکه، سال ۱۴۰۴<br><strong style="color:#dce7f7">مهدی کلیدری</strong></div>
 </main>
 
 <script>
+// تصاویر خارجی در صورت خطای شبکه با تصویر برداری داخلی جایگزین می‌شوند.
+function makeImageFallback(img){
+ if(img.dataset.fallbackDone) return;
+ img.dataset.fallbackDone='1';
+ img.classList.add('image-fallback');
+ const label=(img.alt||'تصویر شبکه').replace(/[<>&"]/g,'');
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500">
+ <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1b3150"/><stop offset="1" stop-color="#101a2b"/></linearGradient></defs>
+ <rect width="900" height="500" rx="28" fill="url(#g)"/>
+ <g fill="none" stroke="#6d8cff" stroke-width="8" opacity=".8"><rect x="345" y="115" width="210" height="150" rx="18"/><path d="M450 265v65M370 330h160M275 190h70m210 0h70M450 65v50M300 190l-25 -25m325 25 25 -25"/></g>
+ <g fill="#49d6e8"><circle cx="275" cy="190" r="14"/><circle cx="625" cy="190" r="14"/><circle cx="450" cy="65" r="14"/></g>
+ <text x="450" y="410" text-anchor="middle" fill="#dce7f7" font-size="28" font-family="Arial">${label}</text>
+ </svg>`;
+ img.src='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
+}
+document.querySelectorAll('img').forEach(img=>{img.onerror=()=>makeImageFallback(img);});
 const layers=[
 {n:7,name:'کاربرد',en:'Application',icon:'🌐',color:'#ff7887',summary:'نزدیک‌ترین لایه به برنامه‌های کاربر؛ خدمات شبکه را در اختیار نرم‌افزارها می‌گذارد.',role:['فراهم‌کردن خدمات شبکه برای برنامه‌ها','تعریف قالب درخواست و پاسخ سرویس‌ها','پشتیبانی از وب، ایمیل، انتقال فایل و نام‌یابی'],pdu:'Data',address:'مفهوم آدرس برنامه‌ای مانند نام دامنه یا شناسه منبع؛ نه MAC و نه IP به‌تنهایی',protocols:['HTTP / HTTPS','DNS','SMTP / IMAP','SSH','FTP'],devices:['مرورگر و نرم‌افزار ایمیل','وب‌سرور و DNS Server','برنامه‌های سرویس‌گیرنده'],example:'وقتی در مرورگر نشانی یک وب‌سایت را وارد می‌کنی، مرورگر از پروتکل وب برای درخواست محتوا استفاده می‌کند. DNS هم می‌تواند نام دامنه را به نشانی IP نگاشت کند.',misconception:'مرورگر خودش یک پروتکل نیست؛ یک برنامه کاربردی است که از پروتکل‌هایی مانند HTTP و HTTPS استفاده می‌کند.',colorText:'در سطح کاربرد'},
 {n:6,name:'نمایش',en:'Presentation',icon:'🖼️',color:'#ffb36b',summary:'معنای بایت‌ها و قالب نمایش داده را برای دو طرف قابل تفسیر می‌کند.',role:['تبدیل و قالب‌بندی داده','کدگذاری نویسه‌ها مانند UTF-8','فشرده‌سازی یا بازکردن فشرده‌سازی','رمزنگاری و رمزگشایی در مدل مفهومی'],pdu:'Data',address:'آدرس‌دهی مستقل شبکه‌ای ندارد',protocols:['UTF-8 / ASCII','JPEG / PNG','فرمت‌های داده','TLS*'],devices:['کتابخانه‌های نرم‌افزاری','مبدل‌های قالب و کدگذاری'],example:'اگر یک متن با UTF-8 کدگذاری شده باشد، گیرنده باید آن را با همان کدگذاری تفسیر کند. تصویر JPEG هم قالب مشخصی برای نمایش تصویر دارد.',misconception:'TLS در معماری اینترنت جایگاه دقیق و ثابت لایه ۶ ندارد؛ در مدل OSI می‌توان بعضی وظایف رمزنگاری را به لایه نمایش تشبیه کرد.',colorText:'قالب و تفسیر داده'},
@@ -356,7 +445,7 @@ function drawFlow(){
  order.forEach((n,i)=>{const l=layers.find(x=>x.n===n);const d=document.createElement('div');d.className='flow-layer';d.style.background=l.color;d.textContent=`${n} • ${l.name}`;if(i<flowStep)d.classList.add('done');if(i===flowStep&&flowStep<7)d.classList.add('current');stack.appendChild(d)});
  document.getElementById('sourceLabel').textContent=flowMode==='send'?'دستگاه A':'دستگاه B';
  document.getElementById('targetLabel').textContent=flowMode==='send'?'دستگاه B':'دستگاه A';
- document.getElementById('flowMessage').textContent=flowStep===0?'برای شروع، «مرحله بعد» را انتخاب کن.':flowStep===7?(flowMode==='send'?'داده از دستگاه A خارج شد و در مسیر شبکه قرار گرفت.':'داده به لایه کاربرد دستگاه B رسید و در اختیار برنامه قرار گرفت.'):flowText[flowMode][flowStep-1];
+ document.getElementById('flowMessage').textContent=flowStep===0?'برای شروع، دکمه «مرحله بعد» را بزن.':flowStep===7?(flowMode==='send'?'داده از دستگاه A خارج شد و در مسیر شبکه قرار گرفت.':'داده به لایه کاربرد دستگاه B رسید و در اختیار برنامه قرار گرفت.'):flowText[flowMode][flowStep-1];
  document.getElementById('nextFlow').disabled=flowStep===7;
 }
 document.getElementById('sendMode').onclick=()=>{flowMode='send';flowStep=0;document.getElementById('sendMode').classList.add('active');document.getElementById('receiveMode').classList.remove('active');drawFlow()};
@@ -404,7 +493,7 @@ function renderQuestion(){
  <div class="question-text">${q.q}</div>
  <div class="options" id="examOptions"></div>
  <div class="feedback" id="examFeedback">یک گزینه را انتخاب کن. پس از پاسخ، توضیح علمی نمایش داده می‌شود.</div>
- <div class="quiz-footer"><small>به گزینه‌های مشابه دقت کن؛ کلمات کلیدی همیشه کافی نیستند.</small><button class="btn primary" id="nextQuestion" disabled>${qIndex===exam.length-1?'مشاهده نتیجه':'سؤال بعدی'}</button></div>`;
+ <div class="quiz-footer"><small>به گزینه‌های مشابه دقت کن؛ کلمات کلیدی همیشه کافی نیستند.</small><button class="btn primary" id="nextQuestion" disabled>${qIndex===exam.length-1?'مشاهده نتیجه':'ادامه به سؤال بعد'}</button></div>`;
  const wrap=document.getElementById('examOptions');
  q.opts.forEach((o,i)=>{const b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(1575+i)+' ) '+o.text;b.onclick=()=>answerQuestion(i);wrap.appendChild(b)});
  document.getElementById('nextQuestion').onclick=()=>{if(!locked)return;if(qIndex<exam.length-1){qIndex++;renderQuestion()}else showResult()};
