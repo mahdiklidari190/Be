@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>آکادمی شبکه | آموزش تعاملی مدل OSI</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+:root{
+ --bg:#080d19;--panel:#101a2b;--panel2:#152238;--panel3:#1b2b43;
+ --line:rgba(255,255,255,.085);--text:#eef4ff;--muted:#9aabc3;
+ --blue:#7c8cff;--cyan:#49d6e8;--green:#51d6a5;--orange:#ffbd70;
+ --red:#ff7887;--radius:20px;--shadow:0 18px 55px rgba(0,0,0,.23)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:22px}
+body{font-family:Vazirmatn,sans-serif;background:
+ radial-gradient(ellipse at 8% 0%,rgba(91,99,255,.15),transparent 33%),
+ radial-gradient(ellipse at 94% 30%,rgba(39,199,221,.09),transparent 30%),var(--bg);
+ color:var(--text);line-height:1.9;min-height:100vh}
+button{font:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{width:min(1200px,94%);margin:auto}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(124,140,255,.25);background:rgba(124,140,255,.10);color:#bdc5ff;padding:5px 12px;border-radius:30px;font-size:11px}
+.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green)}
+.hero{padding:58px 0 34px;text-align:center}
+.hero h1{font-size:clamp(32px,6vw,62px);font-weight:900;line-height:1.45;letter-spacing:-1.5px;margin:14px 0}
+.gradient{background:linear-gradient(90deg,#50d9e8,#a0a4ff,#d09cff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero p{max-width:760px;margin:0 auto;color:var(--muted);font-size:14px}
+.hero-metrics{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:24px}
+.metric{background:rgba(16,26,43,.8);border:1px solid var(--line);border-radius:13px;padding:9px 16px;font-size:12px;color:#c9d5e8}
+.metric b{color:var(--cyan);font-size:15px;margin-left:5px}
+.quick-nav{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 18px;scrollbar-width:thin;position:sticky;top:0;z-index:10;background:rgba(8,13,25,.88);backdrop-filter:blur(14px)}
+.quick-nav a{white-space:nowrap;border:1px solid var(--line);background:#111c2d;padding:7px 13px;border-radius:30px;font-size:11px;color:#b9c7dd;transition:.2s}
+.quick-nav a:hover{border-color:var(--blue);color:white}
+section{margin:38px 0 65px}
+.section-head{margin-bottom:20px}
+.section-head .eyebrow{margin-bottom:9px}
+h2{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.5}
+.section-sub{font-size:13px;color:var(--muted);margin-top:5px;max-width:850px}
+.card{background:linear-gradient(145deg,rgba(20,32,52,.96),rgba(13,22,37,.97));border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.info-card h3{font-size:16px;margin:8px 0}
+.info-card p{font-size:13px;color:var(--muted)}
+.icon{width:42px;height:42px;display:grid;place-items:center;background:rgba(124,140,255,.13);border:1px solid rgba(124,140,255,.18);border-radius:13px;font-size:21px}
+.callout{margin-top:15px;border:1px solid rgba(255,189,112,.2);background:rgba(255,189,112,.07);color:#efd1a8;padding:14px 16px;border-radius:13px;font-size:12px}
+.tip{border-right:3px solid var(--cyan);background:rgba(73,214,232,.07);padding:13px 15px;border-radius:10px;color:#c5eaf0;font-size:13px;margin-top:14px}
+.media-card{overflow:hidden;padding:0}
+.media-card img{width:100%;height:210px;object-fit:cover;background:#0b1423}
+.media-caption{padding:14px 16px}
+.media-caption b{font-size:13px;display:block}
+.media-caption span{font-size:11px;color:var(--muted)}
+.media-caption a{color:var(--cyan);text-decoration:underline}
+.osi-area{display:grid;grid-template-columns:minmax(270px,.85fr) minmax(0,1.4fr);gap:17px;align-items:start}
+.layer-list{display:flex;flex-direction:column;gap:8px}
+.layer-btn{--lc:#7c8cff;width:100%;display:flex;align-items:center;gap:12px;text-align:right;color:var(--text);background:#101b2c;border:1px solid var(--line);border-radius:13px;padding:10px 12px;transition:.2s}
+.layer-btn:hover{transform:translateX(-3px);background:#17253b}
+.layer-btn.active{border-color:var(--lc);background:color-mix(in srgb,var(--lc) 14%,#101b2c);box-shadow:0 0 22px color-mix(in srgb,var(--lc) 13%,transparent)}
+.layer-no{width:36px;height:36px;flex:0 0 36px;border-radius:10px;background:var(--lc);color:#07101b;font-weight:900;display:grid;place-items:center}
+.layer-btn strong{font-size:13px;display:block}
+.layer-btn small{display:block;direction:ltr;text-align:right;color:var(--muted);font-size:10px}
+.layer-btn .arr{margin-right:auto;color:var(--muted)}
+.layer-detail{min-height:510px}
+.detail-top{display:flex;align-items:center;gap:14px}
+.detail-icon{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:rgba(255,255,255,.06)}
+.detail-top h3{font-size:23px}
+.detail-top small{display:block;color:var(--cyan);direction:ltr;text-align:right;font-size:11px}
+.detail-desc{font-size:13px;color:#c5d1e3;margin:18px 0}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.detail-block{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:13px;padding:13px}
+.detail-block h4{font-size:12px;color:#fff;margin-bottom:8px}
+.detail-block ul{padding-right:17px;color:var(--muted);font-size:12px}
+.detail-block li{margin:3px 0}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-size:10px;background:rgba(124,140,255,.12);border:1px solid rgba(124,140,255,.16);color:#c9ceff;border-radius:8px;padding:4px 8px}
+.example-box{margin-top:13px;padding:13px;border-radius:12px;background:rgba(73,214,232,.07);border-right:3px solid var(--cyan);font-size:12px;color:#c9eaf0}
+.image-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.image-strip .media-card img{height:145px}
+.flow-controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.btn{border:1px solid var(--line);background:#1a2940;color:#dbe6f7;border-radius:11px;padding:9px 15px;font-size:12px;transition:.2s}
+.btn:hover{border-color:var(--blue)}
+.btn.primary{background:linear-gradient(100deg,#7584ff,#5968d9);border:0;color:white;font-weight:700}
+.btn.active{border-color:var(--cyan);background:rgba(73,214,232,.12);color:#d8fbff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.flow-visual{display:grid;grid-template-columns:100px 1fr 100px;align-items:center;gap:12px}
+.device{background:#1a2a42;border:1px solid #334763;border-radius:14px;padding:13px 7px;text-align:center}
+.device span{font-size:27px;display:block}
+.device small{font-size:10px;color:var(--muted)}
+.flow-stack{display:flex;flex-direction:column;gap:5px}
+.flow-layer{font-size:11px;text-align:center;padding:6px;border-radius:7px;color:#07101a;font-weight:800;opacity:.22;transition:.25s}
+.flow-layer.done{opacity:.85}
+.flow-layer.current{opacity:1;outline:2px solid white;outline-offset:1px;transform:scale(1.02)}
+.flow-message{text-align:center;color:var(--muted);font-size:12px;min-height:50px;padding:13px 4px}
+.actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.encap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;direction:ltr}
+.pdu{background:#15243a;border:1px solid var(--line);border-radius:13px;padding:13px 8px;text-align:center}
+.pdu b{font-size:12px;color:var(--cyan);display:block;margin-bottom:8px}
+.pdu-bar{display:flex;gap:3px}
+.pdu-bar span{flex:1;background:#6675d6;color:white;border-radius:5px;padding:7px 2px;font-size:9px}
+.pdu-bar span:last-child{background:#258b9c}
+.pdu small{display:block;color:var(--muted);font-size:10px;margin-top:7px;direction:rtl}
+.steps{display:grid;gap:9px}
+.step{display:grid;grid-template-columns:36px 1fr;gap:12px;padding:13px;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:13px}
+.step-no{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(124,140,255,.17);color:#c6cbff;font-weight:800}
+.step h4{font-size:13px;margin-bottom:3px}
+.step p{font-size:12px;color:var(--muted)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:13px}
+table{border-collapse:collapse;width:100%;min-width:650px;font-size:12px}
+th,td{padding:12px;text-align:right;border-bottom:1px solid var(--line)}
+th{background:#1a2940;color:var(--cyan)}
+td{color:#c2cee0}
+tr:last-child td{border-bottom:0}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.compare h3{font-size:16px;margin-bottom:12px}
+.compare-row{padding:8px;margin:6px 0;text-align:center;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:8px;font-size:11px}
+.quiz-intro{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:15px}
+.quiz-meta{display:flex;gap:8px;flex-wrap:wrap}
+.quiz-meta span{background:#1a2940;border:1px solid var(--line);padding:5px 10px;border-radius:20px;color:#c5d1e4;font-size:11px}
+.progress{height:6px;border-radius:20px;background:#26344b;overflow:hidden;margin:12px 0 20px}
+.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue));transition:.25s}
+.question-top{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:11px}
+.question-text{font-size:17px;font-weight:700;margin:17px 0}
+.question-context{background:rgba(73,214,232,.06);border:1px solid rgba(73,214,232,.13);padding:12px;border-radius:11px;color:#c5e8ed;font-size:12px;margin-bottom:14px}
+.options{display:grid;gap:8px}
+.option{width:100%;text-align:right;padding:12px 14px;background:#17263c;border:1px solid var(--line);border-radius:11px;color:#dce6f5;font-size:12px;transition:.2s}
+.option:hover:not(:disabled){border-color:var(--blue);background:#1d304d}
+.option.correct{border-color:var(--green);background:rgba(81,214,165,.12)}
+.option.wrong{border-color:var(--red);background:rgba(255,120,135,.10)}
+.feedback{font-size:12px;color:var(--muted);margin-top:13px;min-height:42px}
+.quiz-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:13px}
+.quiz-footer small{color:var(--muted);font-size:10px}
+.result{text-align:center;padding:15px}
+.result-score{font-size:54px;color:var(--cyan);font-weight:900;line-height:1.4}
+.result-breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0}
+.result-breakdown div{background:rgba(255,255,255,.04);padding:10px;border-radius:10px}
+.result-breakdown b{display:block;font-size:20px}
+.result-breakdown small{font-size:10px;color:var(--muted)}
+.footer-note{font-size:11px;color:var(--muted);text-align:center;padding:10px 0 45px}
+@media(max-width:800px){
+ .osi-area{grid-template-columns:1fr}
+ .layer-detail{min-height:auto}
+ .detail-grid{grid-template-columns:1fr 1fr}
+ .grid3{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+ .hero{padding-top:36px}
+ .hero h1{letter-spacing:-.8px}
+ .grid2,.grid3,.compare{grid-template-columns:1fr}
+ .image-strip{grid-template-columns:1fr 1fr}
+ .image-strip .media-card:last-child{display:none}
+ .encap-grid{grid-template-columns:1fr 1fr}
+ .flow-visual{grid-template-columns:65px 1fr 65px;gap:6px}
+ .device{padding:10px 3px}
+ .device span{font-size:22px}
+ .device small{font-size:9px}
+ .detail-grid{grid-template-columns:1fr}
+ .card{padding:16px}
+ .quick-nav{margin:0 -3%;padding-right:3%;padding-left:3%}
+ .question-text{font-size:15px}
+ .result-breakdown{grid-template-columns:1fr 1fr 1fr}
+}
+</style>
+</head>
+<body>
+<main class="container">
+
+<section class="hero" id="top">
+ <span class="eyebrow"><i class="dot"></i> مسیر یادگیری شبکه • از پایه تا تحلیل</span>
+ <h1>شبکه را لایه‌به‌لایه<br><span class="gradient">درست بفهم</span></h1>
+ <p>این دوره فقط حفظ کردن اسم هفت لایه نیست. قدم‌به‌قدم می‌بینی داده چطور ساخته، آدرس‌دهی، منتقل و در مقصد باز می‌شود؛ بعد هم با آزمون سناریومحور خودت را محک می‌زنی.</p>
+ <div class="hero-metrics">
+  <div class="metric"><b>۷</b> لایه استاندارد</div><div class="metric"><b>تعامل</b> شبیه‌سازی انتقال</div><div class="metric"><b>۲۰</b> سؤال بانک آزمون</div><div class="metric"><b>موبایل</b> طراحی واکنش‌گرا</div>
+ </div>
+</section>
+
+<nav class="quick-nav" aria-label="فهرست آموزش">
+ <a href="#intro">شروع</a><a href="#layers">هفت لایه</a><a href="#simulation">شبیه‌سازی</a><a href="#encapsulation">کپسوله‌سازی</a><a href="#realworld">مثال واقعی</a><a href="#protocols">پروتکل‌ها</a><a href="#troubleshoot">عیب‌یابی</a><a href="#exam">آزمون</a>
+</nav>
+
+<section id="intro">
+ <div class="section-head"><span class="eyebrow">بخش ۰۱ • مفهوم پایه</span><h2>اول بفهمیم OSI برای حل چه مسئله‌ای ساخته شده</h2><p class="section-sub">تصور کن گوشی تو باید با یک سرور در آن‌طرف دنیا ارتباط برقرار کند. سازنده گوشی، سیستم‌عامل، مودم، روتر و سرور باید روی قواعد مشخصی توافق داشته باشند.</p></div>
+ <div class="grid2">
+  <article class="card info-card"><div class="icon">🧩</div><h3>OSI یک مدل مرجع است</h3><p>OSI مخفف Open Systems Interconnection است. این مدل، ارتباطات شبکه را به هفت لایه با مسئولیت‌های جداگانه تقسیم می‌کند تا بتوانیم طراحی شبکه را بفهمیم، درباره‌اش صحبت کنیم و مشکل‌ها را مرحله‌به‌مرحله پیدا کنیم.</p></article>
+  <article class="card info-card"><div class="icon">🛠️</div><h3>یک استاندارد اجرایی واحد نیست</h3><p>OSI بیشتر یک چارچوب مفهومی و مرجع آموزشی است. اینترنت امروزی عمدتاً از مجموعه پروتکل‌های TCP/IP استفاده می‌کند؛ اما مدل OSI هنوز برای آموزش، طراحی و عیب‌یابی بسیار کاربردی است.</p></article>
+ </div>
+ <div class="card" style="margin-top:15px"><h3 style="font-size:15px;margin-bottom:7px">مثال ساده: فرستادن یک بسته پستی</h3><p style="font-size:13px;color:var(--muted)">نامه را می‌نویسی، داخل پاکت می‌گذاری، نشانی می‌نویسی، آن را به مرکز پستی می‌سپاری و شبکه حمل‌ونقل آن را به مقصد می‌رساند. در شبکه هم داده از برنامه شروع می‌شود، اطلاعات کنترلی می‌گیرد، آدرس‌دهی می‌شود و از رسانه‌ای مثل کابل یا امواج وای‌فای عبور می‌کند. البته این فقط یک تشبیه است؛ جزئیات شبکه دقیق‌تر و فنی‌ترند.</p></div>
+ <div class="grid2" style="margin-top:15px">
+  <article class="card media-card"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/OSI%20%D9%85%D9%88%D8%AF%D9%84.svg" alt="نمودار هفت لایه مدل OSI"><div class="media-caption"><b>نمای کلی مدل هفت‌لایه OSI</b><span>منبع: Wikimedia Commons • <a href="https://commons.wikimedia.org/wiki/File:OSI_%D9%85%D9%88%D8%AF%D9%84.svg" target="_blank" rel="noopener">مشاهده منبع و مجوز</a></span></div></article>
+  <article class="card media-card"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/EthernetSwitch.jpg" alt="سوئیچ اترنت و کابل‌های شبکه"><div class="media-caption"><b>نمونه‌ای از تجهیزات شبکه</b><span>سوئیچ اترنت • تصویر با مجوز CC0 در Wikimedia Commons</span></div></article>
+ </div>
+</section>
+
+<section id="layers">
+ <div class="section-head"><span class="eyebrow">بخش ۰۲ • هسته اصلی دوره</span><h2>هفت لایه را با هم یاد بگیریم</h2><p class="section-sub">هر لایه را انتخاب کن. علاوه بر تعریف، وظیفه، داده‌ای که با آن سروکار دارد، آدرس‌ها، پروتکل‌ها، تجهیزات و یک مثال واقعی را می‌بینی.</p></div>
+ <div class="osi-area">
+  <div class="layer-list" id="layerList"></div>
+  <article class="card layer-detail" id="layerDetail" aria-live="polite"></article>
+ </div>
+ <div class="callout">نکته مهم: در شبکه واقعی، مرز لایه‌ها همیشه به تمیزی نمودار کتاب درسی نیست. بعضی پروتکل‌ها یا قابلیت‌ها بین لایه‌ها قرار می‌گیرند یا در پیاده‌سازی عملی ترکیب می‌شوند. در این دوره هرجا این تفاوت مهم باشد، مشخصش می‌کنیم.</div>
+</section>
+
+<section id="simulation">
+ <div class="section-head"><span class="eyebrow">بخش ۰۳ • یادگیری با مشاهده</span><h2>حرکت داده را خودت کنترل کن</h2><p class="section-sub">در فرستنده، داده از لایه ۷ به ۱ پایین می‌رود. در گیرنده، پس از دریافت سیگنال، پردازش در جهت معکوس انجام می‌شود. دکمه‌ها را بزن و توضیح هر مرحله را بخوان.</p></div>
+ <div class="card">
+  <div class="flow-controls"><button class="btn active" id="sendMode">ارسال از دستگاه A به B</button><button class="btn" id="receiveMode">دریافت در دستگاه B</button></div>
+  <div class="flow-visual">
+   <div class="device"><span>💻</span><small id="sourceLabel">دستگاه A</small></div>
+   <div class="flow-stack" id="flowStack"></div>
+   <div class="device"><span>🖥️</span><small id="targetLabel">دستگاه B</small></div>
+  </div>
+  <div class="flow-message" id="flowMessage">برای شروع، «مرحله بعد» را انتخاب کن.</div>
+  <div class="actions"><button class="btn primary" id="nextFlow">مرحله بعد</button><button class="btn" id="resetFlow">از ابتدا</button></div>
+ </div>
+</section>
+
+<section id="encapsulation">
+ <div class="section-head"><span class="eyebrow">بخش ۰۴ • مفهوم کلیدی</span><h2>کپسوله‌سازی؛ هر لایه چه چیزی به داده اضافه می‌کند؟</h2><p class="section-sub">هنگام ارسال، هر لایه اطلاعات کنترلی موردنیاز خودش را اضافه می‌کند. در سمت گیرنده، این اطلاعات به‌ترتیب بررسی و برداشته می‌شوند؛ به این فرایند Decapsulation می‌گویند.</p></div>
+ <div class="card">
+  <div class="encap-grid">
+   <div class="pdu"><b>داده برنامه</b><div class="pdu-bar"><span>DATA</span></div><small>Data</small></div>
+   <div class="pdu"><b>لایه انتقال</b><div class="pdu-bar"><span>TCP/UDP</span><span>DATA</span></div><small>Segment در TCP / Datagram در UDP</small></div>
+   <div class="pdu"><b>لایه شبکه</b><div class="pdu-bar"><span>IP</span><span>TCP</span><span>DATA</span></div><small>Packet</small></div>
+   <div class="pdu"><b>لایه پیوند</b><div class="pdu-bar"><span>ETH</span><span>IP</span><span>DATA</span><span>FCS</span></div><small>Frame</small></div>
+  </div>
+  <div class="tip"><b>دقت کن:</b> این تصویر ساده‌سازی شده است. فریم اترنت معمولاً سرآیند و دنباله بررسی خطا دارد؛ بسته IP داخل payload فریم قرار می‌گیرد و TCP/UDP نیز سرآیند مخصوص خود را دارد. همه شبکه‌ها دقیقاً از Ethernet استفاده نمی‌کنند.</div>
+ </div>
+</section>
+
+<section id="realworld">
+ <div class="section-head"><span class="eyebrow">بخش ۰۵ • از تئوری تا واقعیت</span><h2>وقتی یک سایت HTTPS را باز می‌کنی چه می‌شود؟</h2><p class="section-sub">این سناریو کمک می‌کند نقش لایه‌ها را در یک اتفاق روزمره کنار هم ببینی.</p></div>
+ <div class="card" style="margin-bottom:14px"><b>آدرس نمونه:</b> <span dir="ltr" style="color:var(--cyan)">https://example.com</span><p style="font-size:12px;color:var(--muted);margin-top:5px">مرورگر باید سرور را پیدا کند، ارتباط برقرار کند، درخواست بفرستد و پاسخ را دریافت کند.</p></div>
+ <div class="steps">
+  <div class="step"><span class="step-no">1</span><div><h4>برنامه و نام دامنه</h4><p>مرورگر درخواست وب را آماده می‌کند. معمولاً برای پیدا کردن نشانی IP دامنه، از DNS کمک گرفته می‌شود. DNS در دسته‌بندی آموزشی معمولاً در لایه کاربرد قرار می‌گیرد.</p></div></div>
+  <div class="step"><span class="step-no">2</span><div><h4>برقراری امنیت و انتقال</h4><p>در HTTPS معمولی، TLS برای امن‌کردن ارتباط استفاده می‌شود. HTTP/1.1 و HTTP/2 معمولاً روی TCP اجرا می‌شوند؛ HTTP/3 از QUIC استفاده می‌کند که بر پایه UDP است. پس نگوییم همه HTTPSها الزاماً TCP هستند.</p></div></div>
+  <div class="step"><span class="step-no">3</span><div><h4>آدرس‌دهی و مسیریابی IP</h4><p>بسته IP آدرس مبدأ و مقصد را دارد. روترها با بررسی اطلاعات مسیریابی، بسته را به سمت شبکه مقصد هدایت می‌کنند.</p></div></div>
+  <div class="step"><span class="step-no">4</span><div><h4>فریم در شبکه محلی</h4><p>برای تحویل به گام بعدی در شبکه محلی، بسته داخل فریم فناوری پیوند داده قرار می‌گیرد. در اترنت، آدرس‌های MAC برای تحویل فریم در همان پیوند استفاده می‌شوند.</p></div></div>
+  <div class="step"><span class="step-no">5</span><div><h4>انتقال سیگنال</h4><p>کارت شبکه بیت‌ها را مطابق فناوری رسانه به سیگنال الکتریکی، نوری یا رادیویی تبدیل می‌کند. در وای‌فای، انتقال از طریق امواج رادیویی است.</p></div></div>
+  <div class="step"><span class="step-no">6</span><div><h4>پردازش در مقصد</h4><p>در مقصد، داده از لایه‌های پایین به بالا پردازش می‌شود. سرآیندها بررسی می‌شوند، داده به برنامه مناسب تحویل داده می‌شود و مرورگر پاسخ وب را نمایش می‌دهد.</p></div></div>
+ </div>
+ <div class="grid3" style="margin-top:15px">
+  <article class="card media-card"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/EthernetSwitch.jpg" alt="سوئیچ و کابل اترنت"><div class="media-caption"><b>شبکه کابلی</b><span>فریم و ارتباط محلی</span></div></article>
+  <article class="card media-card"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Computer-network.svg" alt="نمودار شبکه کامپیوتری"><div class="media-caption"><b>ارتباط چند دستگاه</b><span>مسیریابی و ارتباط بین شبکه‌ها</span></div></article>
+  <article class="card media-card"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Network_interface_controller.jpg" alt="کارت شبکه"><div class="media-caption"><b>کارت شبکه</b><span>رابط دستگاه با رسانه شبکه</span></div></article>
+ </div>
+</section>
+
+<section id="protocols">
+ <div class="section-head"><span class="eyebrow">بخش ۰۶ • مرجع سریع</span><h2>پروتکل، آدرس و واحد داده هر لایه</h2><p class="section-sub">این جدول برای مرور است؛ دسته‌بندی بعضی فناوری‌ها در منابع مختلف ممکن است کمی متفاوت باشد.</p></div>
+ <div class="table-wrap"><table>
+  <thead><tr><th>لایه</th><th>واحد داده رایج</th><th>نمونه فناوری / پروتکل</th><th>نکته مهم</th></tr></thead>
+  <tbody>
+   <tr><td>۷ کاربرد</td><td>Data</td><td>HTTP, DNS, SMTP, SSH</td><td>خدمات شبکه برای برنامه‌ها</td></tr>
+   <tr><td>۶ نمایش</td><td>Data</td><td>UTF-8, JPEG, PNG</td><td>قالب‌بندی و نمایش داده؛ TLS در عمل جایگاه لایه‌ای ساده‌ای ندارد</td></tr>
+   <tr><td>۵ نشست</td><td>Data</td><td>RPC، سازوکارهای نشست</td><td>مدیریت نشست در مدل مرجع</td></tr>
+   <tr><td>۴ انتقال</td><td>Segment / Datagram</td><td>TCP, UDP</td><td>پورت‌ها و ارتباط فرایندها</td></tr>
+   <tr><td>۳ شبکه</td><td>Packet</td><td>IPv4, IPv6, ICMP</td><td>آدرس IP و مسیریابی</td></tr>
+   <tr><td>۲ پیوند داده</td><td>Frame</td><td>Ethernet, Wi-Fi MAC, PPP</td><td>فریم و آدرس MAC در پیوند محلی</td></tr>
+   <tr><td>۱ فیزیکی</td><td>Bits</td><td>Ethernet PHY, Fiber, Radio</td><td>سیگنال و رسانه انتقال</td></tr>
+  </tbody>
+ </table></div>
+ <div class="tip">MAC و IP را قاطی نکن: IP برای آدرس‌دهی منطقی و مسیریابی بین شبکه‌هاست؛ MAC برای تحویل فریم در پیوند محلی به کار می‌رود. پورت TCP/UDP هم برنامه یا سرویس مقصد را مشخص می‌کند.</div>
+</section>
+
+<section id="troubleshoot">
+ <div class="section-head"><span class="eyebrow">بخش ۰۷ • مهارت عملی</span><h2>با مدل OSI عیب‌یابی را منظم انجام بده</h2><p class="section-sub">وقتی اینترنت قطع است، از پایین به بالا بررسی کن. این روش کمک می‌کند به‌جای حدس زدن، دامنه مشکل را محدود کنی.</p></div>
+ <div class="grid2">
+  <article class="card info-card"><div class="icon">🔌</div><h3>لایه ۱ و ۲: اتصال محلی</h3><p>کابل، چراغ لینک، قدرت سیگنال وای‌فای، کارت شبکه، سوئیچ، VLAN و ارتباط MAC را بررسی کن. اگر لینک فیزیکی برقرار نیست، هنوز نوبت بررسی DNS نیست.</p></article>
+  <article class="card info-card"><div class="icon">🧭</div><h3>لایه ۳: IP و مسیر</h3><p>آدرس IP، ماسک شبکه، Default Gateway و مسیر را بررسی کن. ابزارهایی مثل ipconfig، ip، ping و traceroute کمک می‌کنند؛ البته هرکدام محدودیت دارند.</p></article>
+  <article class="card info-card"><div class="icon">🚦</div><h3>لایه ۴: پورت و انتقال</h3><p>بررسی کن سرویس روی پورت موردنظر گوش می‌دهد یا نه و فایروال ارتباط را مسدود نکرده باشد. موفقیت ping به معنی باز بودن پورت TCP نیست.</p></article>
+  <article class="card info-card"><div class="icon">🌍</div><h3>لایه ۷: سرویس و برنامه</h3><p>DNS، تنظیمات مرورگر، گواهی TLS، پاسخ HTTP و وضعیت خود سرور را بررسی کن. ممکن است شبکه سالم باشد اما وب‌سایت از دسترس خارج شده باشد.</p></article>
+ </div>
+ <div class="callout">قاعده طلایی: ابزارها دقیقاً به یک لایه محدود نیستند. برای نمونه ping از ICMP استفاده می‌کند و معمولاً برای بررسی دسترسی IP به کار می‌رود؛ اما پاسخ ندادن ping به‌تنهایی ثابت نمی‌کند مسیر کاملاً قطع است، چون ممکن است ICMP فیلتر شده باشد.</div>
+</section>
+
+<section id="tcpip">
+ <div class="section-head"><span class="eyebrow">بخش ۰۸ • مقایسه</span><h2>OSI با TCP/IP چه تفاوتی دارد؟</h2><p class="section-sub">OSI هفت لایه دارد؛ مدل رایج چهارلایه TCP/IP، لایه‌های بالایی OSI را در Application و دو لایه پایینی را در Link جمع می‌کند.</p></div>
+ <div class="compare">
+  <div class="card"><h3 style="color:var(--cyan)">مدل OSI • هفت لایه</h3><div class="compare-row">۷ — Application</div><div class="compare-row">۶ — Presentation</div><div class="compare-row">۵ — Session</div><div class="compare-row">۴ — Transport</div><div class="compare-row">۳ — Network</div><div class="compare-row">۲ — Data Link</div><div class="compare-row">۱ — Physical</div></div>
+  <div class="card"><h3 style="color:var(--green)">مدل TCP/IP • چهار لایه</h3><div class="compare-row">Application ← لایه‌های ۵ تا ۷ OSI</div><div class="compare-row">Transport ← لایه ۴ OSI</div><div class="compare-row">Internet ← لایه ۳ OSI</div><div class="compare-row">Link / Network Access ← لایه‌های ۱ و ۲ OSI</div><p style="font-size:11px;color:var(--muted);margin-top:12px">این تطبیق آموزشی است؛ نگاشت دقیق همه پروتکل‌ها همیشه یک‌به‌یک نیست.</p></div>
+ </div>
+</section>
+
+<section id="exam">
+ <div class="section-head"><span class="eyebrow">بخش ۰۹ • ارزیابی واقعی</span><h2>آزمون جامع مدل OSI</h2><p class="section-sub">این آزمون فقط حفظیات نیست. سؤال‌ها ترکیبی از مفاهیم، سناریوهای عیب‌یابی و گزینه‌های نزدیک به هم هستند. هر بار ۱۵ سؤال تصادفی از بانک سؤال انتخاب می‌شود و ترتیب گزینه‌ها هم تغییر می‌کند.</p></div>
+ <div class="card" id="quizCard">
+  <div class="quiz-intro"><div><b>آزمون پایان فصل</b><p style="font-size:11px;color:var(--muted)">۱۵ سؤال • بدون محدودیت زمانی • پاسخ تشریحی پس از هر انتخاب</p></div><div class="quiz-meta"><span>مفهومی</span><span>سناریومحور</span><span>ترکیبی</span></div></div>
+  <div class="tip" style="margin-bottom:16px">ترفند آزمون: قبل از انتخاب گزینه، مشخص کن سؤال درباره «آدرس‌دهی»، «انتقال بین برنامه‌ها»، «فریم محلی» یا «سیگنال فیزیکی» است. گزینه‌ای که فقط کلمه آشنایی دارد لزوماً درست نیست.</div>
+  <div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn primary" id="startExam">شروع آزمون</button><button class="btn" id="reviewTopics">مرور هفت لایه</button></div>
+ </div>
+</section>
+
+<div class="footer-note">محتوای آموزشی برای یادگیری مدل مرجع OSI تهیه شده است. تصاویر خارجی از Wikimedia Commons بارگذاری می‌شوند و ممکن است به اینترنت نیاز داشته باشند.</div>
+</main>
+
+<script>
+const layers=[
+{n:7,name:'کاربرد',en:'Application',icon:'🌐',color:'#ff7887',summary:'نزدیک‌ترین لایه به برنامه‌های کاربر؛ خدمات شبکه را در اختیار نرم‌افزارها می‌گذارد.',role:['فراهم‌کردن خدمات شبکه برای برنامه‌ها','تعریف قالب درخواست و پاسخ سرویس‌ها','پشتیبانی از وب، ایمیل، انتقال فایل و نام‌یابی'],pdu:'Data',address:'مفهوم آدرس برنامه‌ای مانند نام دامنه یا شناسه منبع؛ نه MAC و نه IP به‌تنهایی',protocols:['HTTP / HTTPS','DNS','SMTP / IMAP','SSH','FTP'],devices:['مرورگر و نرم‌افزار ایمیل','وب‌سرور و DNS Server','برنامه‌های سرویس‌گیرنده'],example:'وقتی در مرورگر نشانی یک وب‌سایت را وارد می‌کنی، مرورگر از پروتکل وب برای درخواست محتوا استفاده می‌کند. DNS هم می‌تواند نام دامنه را به نشانی IP نگاشت کند.',misconception:'مرورگر خودش یک پروتکل نیست؛ یک برنامه کاربردی است که از پروتکل‌هایی مانند HTTP و HTTPS استفاده می‌کند.',colorText:'در سطح کاربرد'},
+{n:6,name:'نمایش',en:'Presentation',icon:'🖼️',color:'#ffb36b',summary:'معنای بایت‌ها و قالب نمایش داده را برای دو طرف قابل تفسیر می‌کند.',role:['تبدیل و قالب‌بندی داده','کدگذاری نویسه‌ها مانند UTF-8','فشرده‌سازی یا بازکردن فشرده‌سازی','رمزنگاری و رمزگشایی در مدل مفهومی'],pdu:'Data',address:'آدرس‌دهی مستقل شبکه‌ای ندارد',protocols:['UTF-8 / ASCII','JPEG / PNG','فرمت‌های داده','TLS*'],devices:['کتابخانه‌های نرم‌افزاری','مبدل‌های قالب و کدگذاری'],example:'اگر یک متن با UTF-8 کدگذاری شده باشد، گیرنده باید آن را با همان کدگذاری تفسیر کند. تصویر JPEG هم قالب مشخصی برای نمایش تصویر دارد.',misconception:'TLS در معماری اینترنت جایگاه دقیق و ثابت لایه ۶ ندارد؛ در مدل OSI می‌توان بعضی وظایف رمزنگاری را به لایه نمایش تشبیه کرد.',colorText:'قالب و تفسیر داده'},
+{n:5,name:'نشست',en:'Session',icon:'🤝',color:'#f1d56f',summary:'ایجاد، نگهداری و پایان‌دادن به نشست‌های منطقی میان برنامه‌ها را توصیف می‌کند.',role:['برقراری نشست ارتباطی','مدیریت ادامه و پایان نشست','هماهنگ‌کردن تبادل‌های رفت‌وبرگشتی','نقاط بازیابی و همگام‌سازی در برخی سامانه‌ها'],pdu:'Data',address:'شناسه یا وضعیت نشست در سطح نرم‌افزار؛ آدرس شبکه‌ای مستقل ندارد',protocols:['RPC','NetBIOS Session Service','سازوکارهای مدیریت نشست'],devices:['سرویس‌ها و نرم‌افزارهای مدیریت ارتباط'],example:'یک برنامه ممکن است نشست منطقی با سرویس دیگری برقرار کند و وضعیت تعامل را در طول چند درخواست مدیریت کند.',misconception:'ورود کاربر به یک وب‌سایت و کوکی نشست، نمونه‌ای قابل فهم از مفهوم نشست است؛ اما به این معنی نیست که هر کوکی مستقیماً پروتکل لایه ۵ OSI است.',colorText:'مدیریت نشست'},
+{n:4,name:'انتقال',en:'Transport',icon:'📦',color:'#9cdb80',summary:'ارتباط انتها‌به‌انتها بین فرایندهای مبدأ و مقصد را مدیریت می‌کند.',role:['تقسیم داده به واحدهای انتقال','استفاده از شماره پورت مبدأ و مقصد','قابلیت اطمینان، ترتیب و بازفرست در TCP','کنترل جریان و کنترل ازدحام در TCP'],pdu:'TCP Segment یا UDP Datagram',address:'شماره پورت TCP/UDP برای تشخیص برنامه یا سرویس',protocols:['TCP','UDP','QUIC روی UDP'],devices:['پشته شبکه سیستم‌عامل','فایروال لایه انتقال','Load Balancer لایه ۴'],example:'وقتی مرورگر به سرویس HTTPS متصل می‌شود، در HTTP/1.1 یا HTTP/2 معمولاً TCP و پورت مقصد 443 استفاده می‌شود. HTTP/3 از QUIC روی UDP استفاده می‌کند.',misconception:'TCP همیشه سریع‌تر از UDP نیست. TCP قابلیت اطمینان و ترتیب را فراهم می‌کند؛ UDP سربار کمتری دارد و تضمین تحویل و ترتیب را به‌صورت ذاتی ارائه نمی‌دهد.',colorText:'پورت و ارتباط برنامه‌ها'},
+{n:3,name:'شبکه',en:'Network',icon:'🧭',color:'#54d4b8',summary:'آدرس‌دهی منطقی و رساندن بسته‌ها بین شبکه‌های مختلف را بر عهده دارد.',role:['آدرس‌دهی منطقی با IP','انتخاب مسیر و مسیریابی','عبور بسته بین شبکه‌ها','مدیریت TTL یا Hop Limit در IP'],pdu:'Packet (بسته)',address:'IPv4 یا IPv6',protocols:['IPv4 / IPv6','ICMP','IPsec','Routing Protocols مانند OSPF'],devices:['Router','Layer 3 Switch','فایروال شبکه'],example:'اگر سرور در شبکه دیگری باشد، روترها با استفاده از جدول مسیریابی بسته IP را به سمت مقصد هدایت می‌کنند.',misconception:'روتر معمولاً برای ارسال بسته به شبکه بعدی، فریم لایه ۲ جدید می‌سازد؛ آدرس MAC در هر پیوند ممکن است عوض شود، اما آدرس IP مبدأ و مقصد در مسیر معمولاً ثابت می‌ماند (به‌جز مواردی مانند NAT).',colorText:'آدرس IP و مسیر'},
+{n:2,name:'پیوند داده',en:'Data Link',icon:'🔀',color:'#5db9ee',summary:'انتقال فریم روی یک پیوند یا شبکه محلی را مدیریت می‌کند.',role:['قاب‌بندی داده در قالب Frame','آدرس‌دهی MAC در فناوری‌هایی مانند Ethernet','تشخیص خطا با FCS در اترنت','کنترل دسترسی به رسانه'],pdu:'Frame (فریم)',address:'آدرس MAC در شبکه‌هایی مانند Ethernet و Wi-Fi',protocols:['Ethernet (IEEE 802.3)','Wi-Fi MAC (IEEE 802.11)','PPP','802.1Q VLAN'],devices:['Switch لایه ۲','Bridge','کارت شبکه در بخش MAC'],example:'در شبکه اترنت، سوئیچ با بررسی آدرس MAC مقصد فریم تصمیم می‌گیرد آن را از کدام پورت خارج کند.',misconception:'MAC برای تحویل محلی فریم است؛ روترها بسته IP را بین شبکه‌ها هدایت می‌کنند و فریم جدید متناسب با پیوند بعدی ساخته می‌شود.',colorText:'فریم و MAC'},
+{n:1,name:'فیزیکی',en:'Physical',icon:'🔌',color:'#a19aff',summary:'بیت‌ها را به شکل سیگنال روی رسانه انتقال جابه‌جا می‌کند.',role:['تعریف ویژگی‌های الکتریکی یا نوری یا رادیویی','نرخ و زمان‌بندی سیگنال','رسانه و کانکتور فیزیکی','ارسال و دریافت بیت‌ها'],pdu:'Bits (بیت‌ها)',address:'آدرس MAC یا IP در این لایه تفسیر نمی‌شود؛ موضوع سیگنال و رسانه است',protocols:['Ethernet PHY','Fiber Optic PHY','Wi-Fi PHY','Bluetooth PHY'],devices:['کابل مسی و فیبر نوری','آنتن و فرستنده رادیویی','Repeater و Hub سنتی'],example:'در وای‌فای، بیت‌ها با روش مدولاسیون مشخص به سیگنال رادیویی تبدیل می‌شوند و در هوا انتقال پیدا می‌کنند.',misconception:'کابل شبکه به‌تنهایی آدرس IP را نمی‌شناسد. لایه فیزیکی سیگنال را منتقل می‌کند؛ تفسیر فریم و آدرس MAC در لایه بالاتر انجام می‌شود.',colorText:'بیت و سیگنال'}
+];
+const list=document.getElementById('layerList');
+layers.forEach(l=>{
+ const b=document.createElement('button');b.className='layer-btn';b.style.setProperty('--lc',l.color);
+ b.innerHTML=`<span class="layer-no">${l.n}</span><span><strong>${l.icon} لایه ${l.n} • ${l.name}</strong><small>${l.en} Layer</small></span><span class="arr">←</span>`;
+ b.addEventListener('click',()=>showLayer(l.n));list.appendChild(b);
+});
+function showLayer(n){
+ const l=layers.find(x=>x.n===n);
+ document.querySelectorAll('.layer-btn').forEach((b,i)=>b.classList.toggle('active',layers[i].n===n));
+ const el=document.getElementById('layerDetail');el.style.borderColor=l.color;
+ el.innerHTML=`<div class="detail-top"><div class="detail-icon">${l.icon}</div><div><h3>لایه ${l.n} • ${l.name}</h3><small>${l.en} Layer</small></div></div>
+ <p class="detail-desc">${l.summary}</p>
+ <div class="detail-grid">
+  <div class="detail-block"><h4>وظایف اصلی</h4><ul>${l.role.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+  <div class="detail-block"><h4>پروتکل‌ها و فناوری‌ها</h4><div class="pills">${l.protocols.map(x=>`<span class="pill">${x}</span>`).join('')}</div></div>
+  <div class="detail-block"><h4>واحد داده (PDU)</h4><p style="font-size:12px;color:var(--cyan)">${l.pdu}</p><h4 style="margin-top:10px">آدرس یا شناسه</h4><p style="font-size:11px;color:var(--muted)">${l.address}</p></div>
+  <div class="detail-block"><h4>تجهیزات یا اجزای مرتبط</h4><ul>${l.devices.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ </div>
+ <div class="example-box"><b>مثال واقعی:</b> ${l.example}</div>
+ <div class="callout"><b>اشتباه رایج:</b> ${l.misconception}</div>`;
+}
+showLayer(7);
+
+// Layer-by-layer transmission simulation
+let flowMode='send',flowStep=0;
+const sendOrder=[7,6,5,4,3,2,1],receiveOrder=[1,2,3,4,5,6,7];
+const flowText={
+ send:[
+ 'لایه کاربرد: برنامه، داده موردنیاز سرویس را آماده می‌کند؛ مثلاً درخواست HTTP.',
+ 'لایه نمایش: قالب داده و کدگذاری آن قابل تفسیر می‌شود؛ این لایه در مدل مرجع نقش مفهومی دارد.',
+ 'لایه نشست: مدیریت نشست منطقی در معماری مفهومی بررسی می‌شود.',
+ 'لایه انتقال: TCP یا UDP داده را برای برنامه مقصد و پورت مشخص آماده می‌کند.',
+ 'لایه شبکه: بسته IP با آدرس مبدأ و مقصد ساخته می‌شود.',
+ 'لایه پیوند داده: بسته درون یک فریم متناسب با پیوند محلی قرار می‌گیرد.',
+ 'لایه فیزیکی: بیت‌ها روی کابل، فیبر یا امواج رادیویی ارسال می‌شوند.'
+ ],
+ receive:[
+ 'لایه فیزیکی: سیگنال دریافت می‌شود و بیت‌ها بازیابی می‌شوند.',
+ 'لایه پیوند داده: فریم بررسی می‌شود و محتوای آن به لایه شبکه تحویل داده می‌شود.',
+ 'لایه شبکه: سرآیند IP بررسی می‌شود و بسته به مقصد مناسب تحویل داده می‌شود.',
+ 'لایه انتقال: شماره پورت مشخص می‌کند داده به کدام فرایند تحویل شود؛ TCP در صورت استفاده، ترتیب و قابلیت اطمینان را مدیریت می‌کند.',
+ 'لایه نشست: وضعیت تعامل منطقی برنامه‌ها مدیریت می‌شود، اگر معماری به آن نیاز داشته باشد.',
+ 'لایه نمایش: داده با قالب و کدگذاری مناسب تفسیر می‌شود.',
+ 'لایه کاربرد: داده به برنامه مقصد می‌رسد؛ مثلاً مرورگر پاسخ را پردازش می‌کند.'
+ ]};
+function drawFlow(){
+ const order=flowMode==='send'?sendOrder:receiveOrder;
+ const stack=document.getElementById('flowStack');stack.innerHTML='';
+ order.forEach((n,i)=>{const l=layers.find(x=>x.n===n);const d=document.createElement('div');d.className='flow-layer';d.style.background=l.color;d.textContent=`${n} • ${l.name}`;if(i<flowStep)d.classList.add('done');if(i===flowStep&&flowStep<7)d.classList.add('current');stack.appendChild(d)});
+ document.getElementById('sourceLabel').textContent=flowMode==='send'?'دستگاه A':'دستگاه B';
+ document.getElementById('targetLabel').textContent=flowMode==='send'?'دستگاه B':'دستگاه A';
+ document.getElementById('flowMessage').textContent=flowStep===0?'برای شروع، «مرحله بعد» را انتخاب کن.':flowStep===7?(flowMode==='send'?'داده از دستگاه A خارج شد و در مسیر شبکه قرار گرفت.':'داده به لایه کاربرد دستگاه B رسید و در اختیار برنامه قرار گرفت.'):flowText[flowMode][flowStep-1];
+ document.getElementById('nextFlow').disabled=flowStep===7;
+}
+document.getElementById('sendMode').onclick=()=>{flowMode='send';flowStep=0;document.getElementById('sendMode').classList.add('active');document.getElementById('receiveMode').classList.remove('active');drawFlow()};
+document.getElementById('receiveMode').onclick=()=>{flowMode='receive';flowStep=0;document.getElementById('receiveMode').classList.add('active');document.getElementById('sendMode').classList.remove('active');drawFlow()};
+document.getElementById('nextFlow').onclick=()=>{if(flowStep<7)flowStep++;drawFlow()};
+document.getElementById('resetFlow').onclick=()=>{flowStep=0;drawFlow()};
+drawFlow();
+
+// Comprehensive question bank. Each run draws 15 questions and shuffles options.
+const bank=[
+{cat:'مفهومی',q:'کدام عبارت درباره مدل OSI دقیق‌تر است؟',o:['یک مدل مرجع هفت‌لایه برای توصیف ارتباطات شبکه است','سیستم‌عامل مخصوص روترهاست','پروتکل اجباری تمام شبکه‌های اینترنت است','فقط برای شبکه‌های بی‌سیم طراحی شده'],a:0,e:'OSI چارچوب مرجع مفهومی است؛ اینترنت عملاً عمدتاً بر پایه مجموعه پروتکل‌های TCP/IP کار می‌کند.'},
+{cat:'تشخیص لایه',q:'کارت شبکه بیت‌ها را به سیگنال الکتریکی یا رادیویی تبدیل می‌کند. این کار به کدام لایه مربوط است؟',o:['لایه پیوند داده','لایه فیزیکی','لایه شبکه','لایه انتقال'],a:1,e:'تبدیل بیت‌ها به سیگنال و انتقال روی رسانه وظیفه لایه فیزیکی است.'},
+{cat:'سناریو',q:'دو کامپیوتر در یک شبکه اترنت هستند. سوئیچ با استفاده از MAC مقصد تصمیم می‌گیرد فریم را از کدام پورت بفرستد. کدام لایه درگیر است؟',o:['لایه ۲','لایه ۳','لایه ۴','لایه ۷'],a:0,e:'سوئیچ لایه ۲ جدول MAC دارد و بر اساس آدرس MAC فریم را هدایت می‌کند.'},
+{cat:'دام مفهومی',q:'کدام گزینه تفاوت IP و MAC را بهتر بیان می‌کند؟',o:['هر دو دقیقاً یک کاربرد دارند','IP برای مسیریابی منطقی و MAC برای تحویل فریم در پیوند محلی استفاده می‌شود','MAC فقط برای اینترنت و IP فقط برای LAN است','IP در لایه فیزیکی و MAC در لایه کاربرد است'],a:1,e:'IP آدرس‌دهی منطقی بین شبکه‌ها را فراهم می‌کند؛ MAC در فناوری‌هایی مانند اترنت برای تحویل فریم در پیوند محلی کاربرد دارد.'},
+{cat:'سناریو',q:'کاربر می‌تواند IP سرور را ping کند، اما اتصال به سرویس وب روی پورت 443 برقرار نمی‌شود. کدام بررسی منطقی‌تر است؟',o:['فقط تعویض کابل فیبر','بررسی سرویس، فایروال و دسترسی TCP به پورت 443','تغییر آدرس MAC سرور بدون بررسی','بررسی فقط لایه نمایش'],a:1,e:'ping موفق، دسترسی IP را تا حدی نشان می‌دهد اما باز بودن پورت TCP را تضمین نمی‌کند. باید سرویس و فایروال و اتصال پورت بررسی شوند.'},
+{cat:'تشخیص لایه',q:'شماره پورت TCP مقصد 443 به کدام لایه تعلق دارد؟',o:['فیزیکی','پیوند داده','انتقال','شبکه'],a:2,e:'شماره پورت TCP/UDP در لایه انتقال برای شناسایی فرایند یا سرویس مقصد استفاده می‌شود.'},
+{cat:'دام مفهومی',q:'کدام جمله درباره TCP و UDP درست است؟',o:['UDP همیشه تحویل مطمئن و مرتب را تضمین می‌کند','TCP قابلیت اطمینان و ترتیب را فراهم می‌کند؛ UDP این تضمین‌ها را به‌صورت ذاتی ندارد','TCP در لایه شبکه است','UDP فقط برای وای‌فای استفاده می‌شود'],a:1,e:'TCP قابلیت اطمینان، ترتیب و بازفرست را ارائه می‌دهد. UDP سبک‌تر است اما تضمین تحویل و ترتیب ندارد.'},
+{cat:'پروتکل',q:'DNS معمولاً در کدام لایه مدل OSI دسته‌بندی می‌شود؟',o:['کاربرد','فیزیکی','پیوند داده','انتقال'],a:0,e:'DNS سرویس نام‌یابی در لایه کاربرد است؛ هرچند معمولاً از UDP یا TCP در لایه انتقال استفاده می‌کند.'},
+{cat:'دام مفهومی',q:'روتر بسته‌ای را از یک شبکه اترنت به شبکه بعدی می‌فرستد. معمولاً چه اتفاقی برای فریم لایه ۲ می‌افتد؟',o:['همان فریم بدون تغییر تا مقصد نهایی می‌رود','روتر فریم ورودی را باز می‌کند و برای پیوند خروجی فریم جدید می‌سازد','آدرس MAC به آدرس IP تبدیل می‌شود','فریم به سیگنال وای‌فای تبدیل می‌شود بدون سرآیند جدید'],a:1,e:'روتر در هر پیوند، فریم همان پیوند را پردازش می‌کند و برای پیوند بعدی فریم متناسب با فناوری خروجی می‌سازد. بسته IP معمولاً حفظ می‌شود، مگر تغییراتی مانند NAT.'},
+{cat:'مفهومی',q:'کپسوله‌سازی (Encapsulation) به چه معناست؟',o:['حذف تمام سرآیندها در فرستنده','اضافه شدن اطلاعات کنترلی لایه‌ها به داده هنگام حرکت به سمت لایه‌های پایین‌تر','تبدیل IP به MAC در تمام لایه‌ها','فشرده‌سازی اجباری همه فایل‌ها'],a:1,e:'هر لایه اطلاعات کنترلی موردنیاز خودش را اضافه می‌کند؛ در گیرنده فرایند معکوس Decapsulation انجام می‌شود.'},
+{cat:'واحد داده',q:'واحد داده رایج در لایه شبکه IP چه نام دارد؟',o:['Bit','Frame','Packet','Segment'],a:2,e:'واحد داده لایه شبکه معمولاً Packet یا بسته نامیده می‌شود.'},
+{cat:'واحد داده',q:'کدام تطبیق واحد داده صحیح است؟',o:['فیزیکی—Frame؛ پیوند—Bit','انتقال—Segment/Datagram؛ پیوند—Frame','شبکه—Segment؛ انتقال—Packet','کاربرد—Bit؛ فیزیکی—Data'],a:1,e:'در مدل آموزشی: لایه انتقال Segment یا Datagram، لایه شبکه Packet، لایه پیوند Frame و لایه فیزیکی Bit دارد.'},
+{cat:'سناریو',q:'چراغ Link پورت اترنت خاموش است و سیستم هیچ اتصال فیزیکی نشان نمی‌دهد. از کجا باید شروع کرد؟',o:['لایه فیزیکی و کابل/پورت','DNS','پورت TCP 443','HTTP'],a:0,e:'نبود لینک معمولاً ابتدا بررسی لایه فیزیکی را می‌طلبد: کابل، کانکتور، پورت، برق و وضعیت کارت شبکه.'},
+{cat:'دام مفهومی',q:'اگر ping به یک مقصد پاسخ ندهد، کدام نتیجه‌گیری علمی‌تر است؟',o:['قطعاً کابل خراب است','قطعاً DNS مشکل دارد','ممکن است ICMP فیلتر شده باشد؛ باید با ابزارهای دیگر هم بررسی کرد','قطعاً سرور خاموش است'],a:2,e:'ping از ICMP استفاده می‌کند. پاسخ ندادن ممکن است ناشی از فیلتر ICMP باشد و به‌تنهایی قطع کامل مسیر را ثابت نمی‌کند.'},
+{cat:'مفهومی',q:'وظیفه اصلی لایه شبکه چیست؟',o:['مدیریت فایل‌های مرورگر','آدرس‌دهی منطقی و مسیریابی بسته‌ها','تبدیل بیت به نور','ساخت نشست کاربر'],a:1,e:'IP و مسیریابی از مفاهیم اصلی لایه شبکه‌اند.'},
+{cat:'سناریو',q:'در یک LAN، کامپیوتر مقصد در همان subnet است. برای ارسال فریم اترنت به مقصد، سیستم به چه چیزی نیاز دارد؟',o:['MAC مقصد','شماره پورت HTTP مقصد','نام کاربری وب‌سایت','آدرس فیزیکی کابل'],a:0,e:'برای تحویل فریم در شبکه محلی اترنت، MAC مقصد لازم است. اگر MAC در کش ARP نباشد، میزبان می‌تواند با ARP آن را پیدا کند.'},
+{cat:'دام مفهومی',q:'کدام گزینه درباره ARP دقیق‌تر است؟',o:['ARP پروتکل مسیریابی بین قاره‌ای است','در IPv4، ARP برای یافتن MAC متناظر با IPv4 در شبکه محلی به کار می‌رود','ARP شماره پورت TCP را پیدا می‌کند','ARP جایگزین DNS است'],a:1,e:'ARP در شبکه‌های IPv4 برای نگاشت آدرس IPv4 همسایه به MAC استفاده می‌شود. IPv6 از Neighbor Discovery استفاده می‌کند.'},
+{cat:'سناریو',q:'نام دامنه در مرورگر باز نمی‌شود، اما دسترسی مستقیم به IP سرور کار می‌کند. کدام بخش را بررسی می‌کنی؟',o:['DNS و تنظیمات نام‌یابی','کابل و کانکتور ابتدا و فقط','شماره MAC مانیتور','فشرده‌سازی تصویر'],a:0,e:'وقتی IP کار می‌کند اما نام دامنه resolve نمی‌شود، DNS یکی از نخستین موارد بررسی است.'},
+{cat:'دام مفهومی',q:'کدام گزاره درباره TLS و لایه‌های OSI دقیق‌تر است؟',o:['TLS همیشه و بدون اختلاف دقیقاً لایه ۶ است','TLS در اینترنت مدرن در دسته‌بندی لایه‌ای ساده به‌طور قطعی فقط یک لایه OSI را اشغال نمی‌کند','TLS یک کابل فیزیکی است','TLS پروتکل مسیریابی IP است'],a:1,e:'مدل OSI مفهومی است. TLS اغلب بین کاربرد و انتقال توصیف می‌شود و نسبت‌دادن قطعی آن به لایه نمایش ساده‌سازی آموزشی است.'},
+{cat:'مقایسه',q:'در مدل چهارلایه TCP/IP، کدام لایه معمولاً وظایف سه لایه Application، Presentation و Session در OSI را پوشش می‌دهد؟',o:['Internet','Transport','Application','Link'],a:2,e:'در مدل چهارلایه رایج TCP/IP، لایه Application وظایف لایه‌های ۵ تا ۷ OSI را در یک گروه جمع می‌کند.'},
+{cat:'سناریوی ترکیبی',q:'دستگاه به روتر وای‌فای متصل است و IP معتبر دارد، اما فقط یک وب‌سایت خاص باز نمی‌شود. بهترین رویکرد چیست؟',o:['فوراً کارت شبکه را تعویض کن','فقط لایه فیزیکی را مقصر بدان','DNS، اتصال پورت، TLS، پاسخ HTTP و وضعیت همان سایت را مرحله‌ای بررسی کن','آدرس MAC را به‌صورت تصادفی تغییر بده'],a:2,e:'وقتی اتصال محلی و IP برقرار است، باید لایه‌های بالاتر و خود سرویس را بررسی کرد؛ مشکل ممکن است DNS، فایروال، TLS یا سرور باشد.'}
+];
+let exam=[],qIndex=0,score=0,answers=[],locked=false;
+function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
+function startExam(){
+ exam=shuffle(bank).slice(0,15).map(q=>{const opts=q.o.map((text,i)=>({text,correct:i===q.a}));return {...q,opts:shuffle(opts)}});
+ qIndex=0;score=0;answers=[];locked=false;renderQuestion();
+}
+function renderQuestion(){
+ const q=exam[qIndex];locked=false;
+ const card=document.getElementById('quizCard');
+ card.innerHTML=`<div class="quiz-intro"><div><b>آزمون پایان فصل</b><p style="font-size:11px;color:var(--muted)">${q.cat} • پاسخ را با دقت انتخاب کن</p></div><div class="quiz-meta"><span>سؤال ${qIndex+1} از ${exam.length}</span><span>امتیاز ${score}</span></div></div>
+ <div class="progress"><div id="examProgress" style="width:${qIndex/exam.length*100}%"></div></div>
+ <div class="question-top"><span>سؤال ${qIndex+1}</span><span>بدون نمره منفی</span></div>
+ <div class="question-text">${q.q}</div>
+ <div class="options" id="examOptions"></div>
+ <div class="feedback" id="examFeedback">یک گزینه را انتخاب کن. پس از پاسخ، توضیح علمی نمایش داده می‌شود.</div>
+ <div class="quiz-footer"><small>به گزینه‌های مشابه دقت کن؛ کلمات کلیدی همیشه کافی نیستند.</small><button class="btn primary" id="nextQuestion" disabled>${qIndex===exam.length-1?'مشاهده نتیجه':'سؤال بعدی'}</button></div>`;
+ const wrap=document.getElementById('examOptions');
+ q.opts.forEach((o,i)=>{const b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(1575+i)+' ) '+o.text;b.onclick=()=>answerQuestion(i);wrap.appendChild(b)});
+ document.getElementById('nextQuestion').onclick=()=>{if(!locked)return;if(qIndex<exam.length-1){qIndex++;renderQuestion()}else showResult()};
+}
+function answerQuestion(i){
+ if(locked)return;locked=true;
+ const q=exam[qIndex],selected=q.opts[i],buttons=[...document.querySelectorAll('#examOptions .option')];
+ buttons.forEach((b,j)=>{b.disabled=true;if(q.opts[j].correct)b.classList.add('correct')});
+ if(selected.correct)score++;else buttons[i].classList.add('wrong');
+ answers.push({category:q.cat,correct:selected.correct});
+ document.getElementById('examFeedback').innerHTML=(selected.correct?'✓ درست است. ':'✕ این گزینه درست نیست. ')+q.e;
+ document.getElementById('nextQuestion').disabled=false;
+}
+function showResult(){
+ const total=exam.length,percent=Math.round(score/total*100);
+ const groups={};answers.forEach((a,i)=>{const cat=exam[i].cat;groups[cat]??={all:0,ok:0};groups[cat].all++;if(a.correct)groups[cat].ok++});
+ const weak=Object.entries(groups).filter(([k,v])=>v.ok<v.all).map(([k,v])=>k);
+ document.getElementById('quizCard').innerHTML=`<div class="result"><div style="font-size:42px">${percent>=85?'🏆':percent>=60?'🎯':'📘'}</div><h3 style="font-size:22px">نتیجه آزمون</h3><div class="result-score">${score} از ${total}</div><p style="color:var(--muted);font-size:12px">درصد پاسخ صحیح: ${percent}%</p>
+ <div class="result-breakdown"><div><b>${score}</b><small>پاسخ درست</small></div><div><b>${total-score}</b><small>پاسخ نادرست</small></div><div><b>${percent}%</b><small>درصد موفقیت</small></div></div>
+ <p style="font-size:13px;color:var(--muted)">${percent>=85?'درک بسیار خوبی از مباحث نشان دادی. برای تسلط بیشتر، سناریوهای عملی شبکه را تمرین کن.':percent>=60?'مفاهیم پایه را تا حد خوبی می‌شناسی، اما هنوز چند بخش نیاز به مرور دارد.':'بهتر است دوباره آموزش لایه‌ها و مثال‌های واقعی را مرور کنی و سپس آزمون را تکرار کنی.'}</p>
+ ${weak.length?`<div class="callout" style="text-align:right"><b>موضوعاتی که در آن‌ها اشتباه داشتی:</b><br>${weak.join('، ')}<br><small>این دسته‌ها را مرور کن؛ نتیجه فقط راهنمای مطالعه است، نه ارزیابی قطعی توانایی تو.</small></div>`:''}
+ <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px"><button class="btn primary" id="retryExam">آزمون تصادفی جدید</button><button class="btn" id="reviewLayer">مرور لایه‌ها</button></div></div>`;
+ document.getElementById('retryExam').onclick=startExam;
+ document.getElementById('reviewLayer').onclick=()=>document.getElementById('layers').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('startExam').onclick=startExam;
+document.getElementById('reviewTopics').onclick=()=>document.getElementById('layers').scrollIntoView({behavior:'smooth'});
+</script>
+</body>
+</html>
