@@ -3,651 +3,339 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <title>نمونه‌کارهای بردیا کلیدری | Rustica، DARKWOLF و طراحی وب</title>
-
-  <meta name="description" content="مشاهده نمونه‌کارهای بردیا کلیدری؛ شامل طراحی مدرن وب‌سایت رستیکا (Rustica) برای کارفرما، توسعه اختصاصی DARKWOLF AGENCY، VitalAge، NETSCOPE و وب‌سایت آموزشی آنفلوانزا.">
-
-  <meta name="keywords" content="بردیا کلیدری, نمونه کار طراحی سایت, Rustica, رستیکا, طراحی فرانت اند, طراحی مدرن وب, DARKWOLF AGENCY, VitalAge, NETSCOPE, سئو, برنامه نویسی">
-
+  <title>نمونه‌کارها | بردیا کلیدری</title>
+  <meta name="description" content="نمونه‌کارهای بردیا کلیدری در زمینه توسعه وب، طراحی رابط کاربری، سامانه‌های تحت وب و پروژه‌های هوش مصنوعی؛ شامل Rustica، DARKWOLF، پزشکینو، Karsaz، FlxFy، VitalAge و SMS_AI.">
+  <meta name="keywords" content="بردیا کلیدری, نمونه کار, طراحی سایت, توسعه وب, Laravel, React, هوش مصنوعی, پزشکینو, SMS_AI">
   <meta name="author" content="بردیا کلیدری">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="googlebot" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#0f172a">
-
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0b1220">
   <link rel="canonical" href="https://klidari.ir/projects.html">
-  <link rel="alternate" hreflang="fa-IR" href="https://klidari.ir/projects.html">
-  <link rel="alternate" hreflang="x-default" href="https://klidari.ir/projects.html">
-
-  <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fa_IR">
   <meta property="og:site_name" content="بردیا کلیدری">
-  <meta property="og:title" content="نمونه‌کارهای بردیا کلیدری | Rustica و DARKWOLF">
-  <meta property="og:description" content="مجموعه‌ای از پروژه‌های طراحی و توسعه وب‌سایت؛ شامل رستیکا (Rustica)، DARKWOLF AGENCY، VitalAge و NETSCOPE.">
+  <meta property="og:title" content="نمونه‌کارها | بردیا کلیدری">
+  <meta property="og:description" content="مجموعه‌ای از پروژه‌های طراحی و توسعه وب، رابط کاربری و هوش مصنوعی.">
   <meta property="og:url" content="https://klidari.ir/projects.html">
   <meta property="og:image" content="https://raw.githubusercontent.com/mahdiklidari190/Be/refs/heads/main/project/Wood/Image/p1.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="نمونه‌کار طراحی مدرن وب‌سایت رستیکا Rustica">
-
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="نمونه‌کارهای بردیا کلیدری">
-  <meta name="twitter:description" content="مشاهده پروژه‌های طراحی وب‌سایت Rustica، DARKWOLF AGENCY و سایر پروژه‌ها.">
-  <meta name="twitter:image" content="https://raw.githubusercontent.com/mahdiklidari190/Be/refs/heads/main/project/Wood/Image/p1.jpg">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-
-  <!-- Performance -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-  <link rel="preconnect" href="https://cdn.tailwindcss.com">
-  <link rel="preconnect" href="https://raw.githubusercontent.com">
-
-  <!-- External Stylesheets -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="/css/style.css">
-
-  <!-- Tailwind -->
   <script src="https://cdn.tailwindcss.com"></script>
-
   <script>
     tailwind.config = {
       darkMode: 'class',
-      theme: {
-        extend: {}
-      }
+      theme: { extend: { fontFamily: { sans: ['Vazirmatn', 'Tahoma', 'sans-serif'] } } }
     };
   </script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: light; }
+    body { font-family: Vazirmatn, Tahoma, sans-serif; }
+    .portfolio-hero {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(59,130,246,.23), transparent 30%),
+        radial-gradient(circle at 88% 72%, rgba(139,92,246,.20), transparent 28%),
+        linear-gradient(135deg,#080f1d 0%,#101b31 55%,#111827 100%);
+    }
+    .project-card { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+    .project-card:hover { transform: translateY(-6px); box-shadow: 0 22px 55px rgba(15,23,42,.13); }
+    .project-cover { min-height: 210px; position: relative; overflow: hidden; }
+    .project-cover img { width:100%; height:100%; min-height:210px; object-fit:cover; transition:transform .5s ease; }
+    .project-card:hover .project-cover img { transform:scale(1.045); }
+    .cover-overlay { position:absolute; inset:0; background:linear-gradient(180deg,transparent 35%,rgba(2,6,23,.60)); }
+    .cover-placeholder { min-height:210px; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:12px; color:white; }
+    .filter-btn { border:1px solid #dbe2ea; padding:9px 16px; border-radius:999px; font-size:13px; font-weight:700; transition:.2s; }
+    .filter-btn.active { color:white; background:#2563eb; border-color:#2563eb; }
+    .dark .filter-btn { border-color:#374151; color:#d1d5db; }
+    .dark .filter-btn.active { color:white; background:#2563eb; border-color:#2563eb; }
+    .tech-tag { display:inline-flex; align-items:center; border-radius:8px; padding:5px 9px; font-size:11px; font-weight:700; background:#eef2ff; color:#4338ca; }
+    .dark .tech-tag { background:rgba(79,70,229,.18); color:#c7d2fe; }
+    .project-link { display:inline-flex; justify-content:center; align-items:center; gap:8px; width:100%; border-radius:12px; padding:12px 14px; background:#2563eb; color:#fff; font-weight:800; font-size:13px; transition:background .2s; }
+    .project-link:hover { background:#1d4ed8; }
+    .project-link.secondary { background:#e5e7eb; color:#111827; }
+    .dark .project-link.secondary { background:#374151; color:#f9fafb; }
+    .project-link.disabled { background:#e5e7eb; color:#6b7280; cursor:default; }
+    .dark .project-link.disabled { background:#374151; color:#9ca3af; }
+    .project-card[hidden] { display:none !important; }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; } }
+  </style>
 
-  <!-- Structured Data -->
   <script type="application/ld+json">
   {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://klidari.ir/#website",
-        "url": "https://klidari.ir/",
-        "name": "بردیا کلیدری",
-        "inLanguage": "fa-IR",
-        "publisher": {
-          "@id": "https://klidari.ir/#person"
-        }
-      },
-      {
-        "@type": "Person",
-        "@id": "https://klidari.ir/#person",
-        "name": "بردیا کلیدری",
-        "url": "https://klidari.ir/"
-      },
-      {
-        "@type": "CollectionPage",
-        "@id": "https://klidari.ir/projects.html#webpage",
-        "url": "https://klidari.ir/projects.html",
-        "name": "پروژه‌ها و نمونه‌کارهای بردیا کلیدری",
-        "description": "مجموعه پروژه‌های طراحی و توسعه وب‌سایت شامل Rustica، DARKWOLF AGENCY، VitalAge، NETSCOPE و Influenza.",
-        "inLanguage": "fa-IR",
-        "isPartOf": {
-          "@id": "https://klidari.ir/#website"
-        },
-        "about": {
-          "@id": "https://klidari.ir/#person"
-        },
-        "breadcrumb": {
-          "@id": "https://klidari.ir/projects.html#breadcrumb"
-        },
-        "mainEntity": {
-          "@id": "https://klidari.ir/projects.html#projects"
-        }
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://klidari.ir/projects.html#breadcrumb",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "صفحه اصلی",
-            "item": "https://klidari.ir/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "پروژه‌ها و نمونه‌کارها",
-            "item": "https://klidari.ir/projects.html"
-          }
-        ]
-      },
-      {
-        "@type": "ItemList",
-        "@id": "https://klidari.ir/projects.html#projects",
-        "name": "نمونه‌کارهای طراحی و توسعه وب‌سایت بردیا کلیدری",
-        "numberOfItems": 5,
-        "itemListOrder": "https://schema.org/ItemListOrderAscending",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "item": {
-              "@type": "WebSite",
-              "name": "Rustica",
-              "alternateName": "رستیکا",
-              "url": "https://klidari.ir/project/Wood/index.html",
-              "image": "https://raw.githubusercontent.com/mahdiklidari190/Be/refs/heads/main/project/Wood/Image/p1.jpg",
-              "description": "طراحی و توسعه وب‌سایت رستیکا برای کارفرما با رویکرد طراحی مدرن فرانت‌اند و تجربه کاربری حرفه‌ای."
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "item": {
-              "@type": "WebSite",
-              "name": "DARKWOLF AGENCY",
-              "url": "https://darkwolfagency.com/",
-              "description": "طراحی و توسعه اختصاصی وب‌سایت چندزبانه، سئو و خدمات دیجیتال."
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "item": {
-              "@type": "WebSite",
-              "name": "VitalAge",
-              "url": "https://klidari.ir/project/BodyAge/index.html",
-              "description": "وب‌سایت سلامت دیجیتال برای ارزیابی عملکرد بدن و توانایی‌های شناختی."
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 4,
-            "item": {
-              "@type": "WebSite",
-              "name": "NETSCOPE",
-              "url": "https://klidari.ir/project/IP_Analyzer/index.html",
-              "description": "وب‌سایت تحلیل شبکه، سرعت اینترنت، پینگ و اطلاعات IP."
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 5,
-            "item": {
-              "@type": "WebSite",
-              "name": "Influenza",
-              "url": "https://klidari.ir/project/Influenza/index.html",
-              "description": "وب‌سایت آموزشی درباره آنفلوانزا، علائم و روش‌های پیشگیری."
-            }
-          }
-        ]
-      }
+    "@context":"https://schema.org",
+    "@graph":[
+      {"@type":"Person","@id":"https://klidari.ir/#person","name":"بردیا کلیدری","url":"https://klidari.ir/"},
+      {"@type":"CollectionPage","@id":"https://klidari.ir/projects.html#page","url":"https://klidari.ir/projects.html","name":"نمونه‌کارهای بردیا کلیدری","inLanguage":"fa-IR","about":{"@id":"https://klidari.ir/#person"}},
+      {"@type":"ItemList","name":"نمونه‌کارهای بردیا کلیدری","itemListOrder":"https://schema.org/ItemListOrderAscending","numberOfItems":12,
+       "itemListElement":[
+        {"@type":"ListItem","position":1,"item":{"@type":"WebSite","name":"Rustica","url":"https://klidari.ir/project/Wood/index.html"}},
+        {"@type":"ListItem","position":2,"item":{"@type":"WebSite","name":"DARKWOLF AGENCY","url":"https://darkwolfagency.com/"}},
+        {"@type":"ListItem","position":3,"item":{"@type":"WebSite","name":"پزشکینو","url":"https://linter-pluck-93878513.figma.site/#/dashboard"}},
+        {"@type":"ListItem","position":4,"item":{"@type":"WebSite","name":"Karsaz","url":"https://karsaz.vercel.app/"}},
+        {"@type":"ListItem","position":5,"item":{"@type":"WebSite","name":"FlxFy","url":"https://flxfysal.vercel.app/"}},
+        {"@type":"ListItem","position":6,"item":{"@type":"SoftwareApplication","name":"SMS_AI"}},
+        {"@type":"ListItem","position":7,"item":{"@type":"WebSite","name":"VitalAge","url":"https://klidari.ir/project/BodyAge/index.html"}},
+        {"@type":"ListItem","position":8,"item":{"@type":"WebSite","name":"NETSCOPE","url":"https://klidari.ir/project/IP_Analyzer/index.html"}},
+        {"@type":"ListItem","position":9,"item":{"@type":"WebSite","name":"Influenza","url":"https://klidari.ir/project/Influenza/index.html"}},
+        {"@type":"ListItem","position":10,"item":{"@type":"CreativeWork","name":"پنل مدیریت سایت"}},
+        {"@type":"ListItem","position":11,"item":{"@type":"CreativeWork","name":"Cafe Land"}},
+        {"@type":"ListItem","position":12,"item":{"@type":"CreativeWork","name":"نوین صنعت پرتو گستر وندا"}}
+       ]}
     ]
   }
   </script>
 </head>
 
-<body class="bg-gray-50 dark:bg-gray-900 transition-colors duration-500">
-
-  <!-- Skip Navigation -->
-  <a href="#main-content"
-     class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:right-3 focus:z-50 focus:bg-white focus:px-4 focus:py-2 focus:rounded-lg">
-    رفتن به محتوای اصلی
-  </a>
-
-  <!-- Header -->
+<body class="bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:right-3 focus:z-50 focus:bg-white focus:px-4 focus:py-2 focus:rounded-lg">رفتن به محتوای اصلی</a>
   <div id="header-container"></div>
 
   <main id="main-content">
-
-    <!-- Hero Section -->
-    <section class="parallax-bg py-16 md:py-24 text-white bg-gray-900">
-      <div class="container mx-auto px-4 max-w-7xl text-center">
-
-        <p class="text-blue-300 font-semibold text-sm md:text-base mb-4 scroll-reveal">
-          PORTFOLIO / SELECTED WORK
+    <section class="portfolio-hero text-white py-16 md:py-24">
+      <div class="max-w-7xl mx-auto px-4 text-center">
+        <p class="text-blue-300 text-xs md:text-sm font-extrabold tracking-widest mb-5">PORTFOLIO / SELECTED WORK</p>
+        <h1 class="text-3xl md:text-5xl lg:text-6xl font-black leading-tight mb-6">پروژه‌ها و نمونه‌کارها</h1>
+        <p class="max-w-3xl mx-auto text-gray-300 text-sm md:text-lg leading-9">
+          مجموعه‌ای از تجربه‌ها و پروژه‌هایم در توسعه وب، طراحی رابط کاربری و ساخت ابزارهای نرم‌افزاری؛
+          از وب‌سایت‌های شرکتی و سامانه‌های کاربردی تا پروژه‌های هوش مصنوعی.
         </p>
-
-        <h1 class="text-3xl md:text-5xl lg:text-6xl font-black leading-tight mb-6 text-white scroll-reveal">
-          پروژه‌ها و نمونه‌کارها
-        </h1>
-
-        <p class="max-w-3xl mx-auto text-gray-200 text-sm md:text-lg leading-8 scroll-reveal">
-          مجموعه‌ای از وب‌سایت‌های طراحی و توسعه‌یافته در حوزه‌های مختلف؛
-          از طراحی وب‌سایت‌های شرکتی و تجاری تا سلامت دیجیتال،
-          فناوری و آموزش، با تمرکز بر رابط کاربری، تجربه کاربری،
-          عملکرد فنی و استانداردهای بهینه‌سازی موتورهای جست‌وجو.
-        </p>
-
+        <div class="flex flex-wrap justify-center gap-3 mt-9">
+          <div class="rounded-2xl border border-white/15 bg-white/5 px-5 py-3"><strong class="block text-2xl">۱۰+</strong><span class="text-xs text-gray-300">پروژه و تجربه</span></div>
+          <div class="rounded-2xl border border-white/15 bg-white/5 px-5 py-3"><strong class="block text-2xl">۲</strong><span class="text-xs text-gray-300">حوزه اصلی فعالیت</span></div>
+          <div class="rounded-2xl border border-white/15 bg-white/5 px-5 py-3"><strong class="block text-2xl">Web + AI</strong><span class="text-xs text-gray-300">توسعه و فناوری</span></div>
+        </div>
       </div>
     </section>
 
-    <!-- Projects Section -->
-    <section class="py-14 md:py-20 bg-white dark:bg-gray-800"
-             aria-labelledby="projects-heading">
-
-      <div class="container mx-auto px-4 max-w-7xl">
-
-        <!-- Section Heading -->
-        <div class="text-center mb-10 md:mb-14 scroll-reveal">
-
-          <h2 id="projects-heading"
-              class="text-2xl md:text-4xl font-extrabold text-gray-900 dark:text-white mb-4">
-            <span class="gradient-text">وب‌سایت‌های طراحی و توسعه‌یافته</span>
-          </h2>
-
-          <p class="text-gray-600 dark:text-gray-300 text-sm md:text-base max-w-2xl mx-auto leading-8">
-            در این بخش می‌توانید نمونه‌هایی از پروژه‌های طراحی و پیاده‌سازی‌شده
-            را مشاهده کنید. برای بررسی هر پروژه، تصویر یا دکمه مشاهده وب‌سایت را انتخاب کنید.
+    <section class="py-12 md:py-16">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="text-center mb-8">
+          <p class="text-blue-600 dark:text-blue-400 text-xs font-extrabold tracking-widest mb-3">SELECTED PROJECTS</p>
+          <h2 class="text-2xl md:text-4xl font-black mb-3">کارهایی که روی آن‌ها کار کرده‌ام</h2>
+          <p class="text-gray-600 dark:text-gray-400 text-sm leading-8 max-w-2xl mx-auto">
+            برای پیدا کردن سریع‌تر پروژه موردنظر، می‌توانید نمونه‌کارها را بر اساس حوزه فیلتر کنید.
           </p>
-
         </div>
 
-        <!-- Projects Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 md:gap-8">
-
-          <!-- Project 01: RUSTICA -->
-          <article class="card-hover bg-gray-50 dark:bg-gray-900 rounded-2xl overflow-hidden shadow-xl flex flex-col scroll-reveal">
-
-            <a href="https://klidari.ir/project/Wood/index.html"
-               target="_blank"
-               rel="noopener noreferrer"
-               aria-label="مشاهده وب‌سایت رستیکا">
-
-              <img
-                class="w-full h-56 object-cover"
-                src="https://raw.githubusercontent.com/mahdiklidari190/Be/refs/heads/main/project/Wood/Image/p1.jpg"
-                alt="نمای طراحی مدرن وب‌سایت رستیکا Rustica، پروژه اختصاصی طراحی فرانت‌اند برای کارفرما"
-                width="900"
-                height="600"
-                fetchpriority="high"
-                decoding="async">
-
-            </a>
-
-            <div class="p-5 md:p-6 flex flex-col flex-1">
-
-              <div class="flex items-center justify-between gap-3 mb-3">
-                <span class="text-xs font-bold tracking-wider text-amber-600 dark:text-amber-400">
-                  RUSTICA · MODERN WEB DESIGN
-                </span>
-                <i class="fa-solid fa-couch text-amber-600 text-xl" aria-hidden="true"></i>
-              </div>
-
-              <h3 class="text-xl md:text-2xl font-extrabold mb-3 text-gray-900 dark:text-white">
-                Rustica | رستیکا
-              </h3>
-
-              <h4 class="font-bold text-gray-800 dark:text-gray-100 mb-2">
-                طراحی مدرن و توسعه فرانت‌اند وب‌سایت رستیکا
-              </h4>
-
-              <p class="text-gray-600 dark:text-gray-300 text-sm leading-7 mb-5">
-                طراحی و توسعه وب‌سایت رستیکا (Rustica) به‌عنوان یک پروژه
-                اختصاصی برای کارفرما، با تمرکز بر طراحی مدرن فرانت‌اند،
-                ساختار بصری حرفه‌ای و تجربه کاربری روان.
-                در این پروژه تلاش شده است با استفاده از چیدمان اصولی،
-                طراحی رابط کاربری یکپارچه و جزئیات بصری دقیق،
-                هویت دیجیتال برند به شکلی جذاب و حرفه‌ای نمایش داده شود.
-              </p>
-
-              <div class="flex flex-wrap gap-2 mb-6">
-                <span class="bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 px-3 py-1 rounded-lg text-xs">
-                  طراحی مدرن UI
-                </span>
-                <span class="bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 px-3 py-1 rounded-lg text-xs">
-                  Front-End
-                </span>
-                <span class="bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 px-3 py-1 rounded-lg text-xs">
-                  UX Design
-                </span>
-                <span class="bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 px-3 py-1 rounded-lg text-xs">
-                  Responsive Design
-                </span>
-                <span class="bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 px-3 py-1 rounded-lg text-xs">
-                  Client Project
-                </span>
-              </div>
-
-              <div class="mt-auto">
-                <a href="https://klidari.ir/project/Wood/index.html"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="block text-center bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl transition-colors duration-300">
-                  مشاهده وب‌سایت رستیکا
-                  <i class="fa-solid fa-arrow-left mr-2" aria-hidden="true"></i>
-                </a>
-              </div>
-
-            </div>
-          </article>
-
-          <!-- Project 02: DARKWOLF AGENCY -->
-          <article class="card-hover bg-gray-50 dark:bg-gray-900 rounded-2xl overflow-hidden shadow-xl flex flex-col scroll-reveal">
-
-            <a href="https://darkwolfagency.com/"
-               target="_blank"
-               rel="noopener noreferrer"
-               aria-label="مشاهده وب‌سایت DARKWOLF AGENCY">
-
-              <img
-                class="w-full h-56 object-cover"
-                src="https://assets.awwwards.com/awards/element/2025/01/6776532f75307014522245.png"
-                alt="نمای طراحی وب‌سایت آژانس دیجیتال DARKWOLF AGENCY"
-                width="900"
-                height="600"
-                loading="lazy"
-                decoding="async">
-
-            </a>
-
-            <div class="p-5 md:p-6 flex flex-col flex-1">
-
-              <div class="flex items-center justify-between gap-3 mb-3">
-                <span class="text-xs font-bold tracking-wider text-violet-600 dark:text-violet-400">
-                  CUSTOM DEVELOPMENT · SEO · AI
-                </span>
-                <i class="fa-solid fa-paw text-violet-500 text-xl" aria-hidden="true"></i>
-              </div>
-
-              <h3 class="text-xl md:text-2xl font-extrabold mb-3 text-gray-900 dark:text-white">
-                DARKWOLF AGENCY
-              </h3>
-
-              <h4 class="font-bold text-gray-800 dark:text-gray-100 mb-2">
-                طراحی و کدنویسی اختصاصی وب‌سایت از صفر تا صد
-              </h4>
-
-              <p class="text-gray-600 dark:text-gray-300 text-sm leading-7 mb-5">
-                طراحی و توسعه اختصاصی وب‌سایت چندزبانه DARKWOLF AGENCY
-                از صفر تا صد، با کدنویسی اختصاصی و بدون استفاده از قالب آماده.
-                این پروژه با هدف معرفی حرفه‌ای خدمات آژانس در حوزه سئو،
-                توسعه وب، اتوماسیون هوش مصنوعی و برندسازی اجرا شده است.
-              </p>
-
-              <p class="text-gray-600 dark:text-gray-300 text-sm leading-7 mb-5">
-                ساختار صفحات، رابط کاربری و بخش‌های اصلی وب‌سایت به‌صورت
-                اختصاصی طراحی و پیاده‌سازی شده‌اند. همچنین ساختار چندزبانه
-                و بهینه‌سازی موتورهای جست‌وجو (SEO) از بخش‌های مهم این پروژه هستند.
-                وب‌سایت برای معرفی خدمات به کسب‌وکارهای منطقه مرسبورگ و زاله‌کرایس
-                و همچنین مخاطبان بین‌المللی توسعه یافته است.
-              </p>
-
-              <div class="flex flex-wrap gap-2 mb-6">
-                <span class="bg-violet-100 dark:bg-violet-900/40 text-violet-700 dark:text-violet-300 px-3 py-1 rounded-lg text-xs">
-                  کدنویسی اختصاصی
-                </span>
-                <span class="bg-violet-100 dark:bg-violet-900/40 text-violet-700 dark:text-violet-300 px-3 py-1 rounded-lg text-xs">
-                  Custom Development
-                </span>
-                <span class="bg-violet-100 dark:bg-violet-900/40 text-violet-700 dark:text-violet-300 px-3 py-1 rounded-lg text-xs">
-                  Technical SEO
-                </span>
-                <span class="bg-violet-100 dark:bg-violet-900/40 text-violet-700 dark:text-violet-300 px-3 py-1 rounded-lg text-xs">
-                  چندزبانه
-                </span>
-                <span class="bg-violet-100 dark:bg-violet-900/40 text-violet-700 dark:text-violet-300 px-3 py-1 rounded-lg text-xs">
-                  توسعه وب
-                </span>
-                <span class="bg-violet-100 dark:bg-violet-900/40 text-violet-700 dark:text-violet-300 px-3 py-1 rounded-lg text-xs">
-                  AI Automation
-                </span>
-                <span class="bg-violet-100 dark:bg-violet-900/40 text-violet-700 dark:text-violet-300 px-3 py-1 rounded-lg text-xs">
-                  Branding
-                </span>
-              </div>
-
-              <div class="mt-auto">
-                <a href="https://darkwolfagency.com/"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="block text-center bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl transition-colors duration-300">
-                  مشاهده وب‌سایت DARKWOLF
-                  <i class="fa-solid fa-arrow-left mr-2" aria-hidden="true"></i>
-                </a>
-              </div>
-
-            </div>
-          </article>
-
-          <!-- Project 03: VitalAge -->
-          <article class="card-hover bg-gray-50 dark:bg-gray-900 rounded-2xl overflow-hidden shadow-xl flex flex-col scroll-reveal">
-
-            <a href="https://klidari.ir/project/BodyAge/index.html"
-               target="_blank"
-               rel="noopener noreferrer"
-               aria-label="مشاهده وب‌سایت VitalAge">
-
-              <img
-                class="w-full h-56 object-cover"
-                src="https://res-3.cloudinary.com/gll/image/upload/v1772901353/jd01tef9va8aoxuaauih.jpg"
-                alt="نمای وب‌سایت VitalAge برای ارزیابی سن عملکردی بدن و سلامت"
-                width="900"
-                height="600"
-                loading="lazy"
-                decoding="async">
-
-            </a>
-
-            <div class="p-5 md:p-6 flex flex-col flex-1">
-
-              <div class="flex items-center justify-between gap-3 mb-3">
-                <span class="text-xs font-bold tracking-wider text-emerald-600 dark:text-emerald-400">
-                  HEALTH & WELLNESS
-                </span>
-                <i class="fa-solid fa-heart-pulse text-emerald-500 text-xl" aria-hidden="true"></i>
-              </div>
-
-              <h3 class="text-xl md:text-2xl font-extrabold mb-3 text-gray-900 dark:text-white">
-                VitalAge
-              </h3>
-
-              <h4 class="font-bold text-gray-800 dark:text-gray-100 mb-2">
-                طراحی و توسعه وب‌سایت سلامت دیجیتال
-              </h4>
-
-              <p class="text-gray-600 dark:text-gray-300 text-sm leading-7 mb-5">
-                طراحی و توسعه یک وب‌سایت در حوزه سلامت دیجیتال که با مجموعه‌ای
-                از آزمون‌های عملکردی، شناختی و سبک زندگی، وضعیت سلامت و توانایی‌های
-                بدن را بررسی می‌کند و گزارش اختصاصی در اختیار کاربران قرار می‌دهد.
-              </p>
-
-              <div class="flex flex-wrap gap-2 mb-6">
-                <span class="bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 px-3 py-1 rounded-lg text-xs">
-                  طراحی وب‌سایت
-                </span>
-                <span class="bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 px-3 py-1 rounded-lg text-xs">
-                  سلامت دیجیتال
-                </span>
-                <span class="bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 px-3 py-1 rounded-lg text-xs">
-                  آزمون‌های عملکردی
-                </span>
-              </div>
-
-              <div class="mt-auto">
-                <a href="https://klidari.ir/project/BodyAge/index.html"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="block text-center bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl transition-colors duration-300">
-                  مشاهده وب‌سایت
-                  <i class="fa-solid fa-arrow-left mr-2" aria-hidden="true"></i>
-                </a>
-              </div>
-
-            </div>
-          </article>
-
-          <!-- Project 04: NETSCOPE -->
-          <article class="card-hover bg-gray-50 dark:bg-gray-900 rounded-2xl overflow-hidden shadow-xl flex flex-col scroll-reveal">
-
-            <a href="https://klidari.ir/project/IP_Analyzer/index.html"
-               target="_blank"
-               rel="noopener noreferrer"
-               aria-label="مشاهده وب‌سایت NETSCOPE">
-
-              <img
-                class="w-full h-56 object-cover"
-                src="https://cdn.iplocation.net/assets/images/blog/2026/featured/visitors-ip-addresses.png"
-                alt="نمای مفهومی تحلیل شبکه، آدرس IP و موقعیت جغرافیایی اتصال اینترنت"
-                width="900"
-                height="600"
-                loading="lazy"
-                decoding="async">
-
-            </a>
-
-            <div class="p-5 md:p-6 flex flex-col flex-1">
-
-              <div class="flex items-center justify-between gap-3 mb-3">
-                <span class="text-xs font-bold tracking-wider text-blue-600 dark:text-blue-400">
-                  NETWORK & INTERNET
-                </span>
-                <i class="fa-solid fa-network-wired text-blue-500 text-xl" aria-hidden="true"></i>
-              </div>
-
-              <h3 class="text-xl md:text-2xl font-extrabold mb-3 text-gray-900 dark:text-white">
-                NETSCOPE
-              </h3>
-
-              <h4 class="font-bold text-gray-800 dark:text-gray-100 mb-2">
-                طراحی و توسعه وب‌سایت تحلیل شبکه و اینترنت
-              </h4>
-
-              <p class="text-gray-600 dark:text-gray-300 text-sm leading-7 mb-5">
-                طراحی و توسعه وب‌سایتی کاربردی برای بررسی و تحلیل وضعیت اتصال اینترنت؛
-                شامل تست سرعت، پینگ، آپلود، دانلود، نمایش آدرس IP و اطلاعات
-                موقعیت جغرافیایی در یک محیط یکپارچه.
-              </p>
-
-              <div class="flex flex-wrap gap-2 mb-6">
-                <span class="bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 px-3 py-1 rounded-lg text-xs">
-                  طراحی وب‌سایت
-                </span>
-                <span class="bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 px-3 py-1 rounded-lg text-xs">
-                  تست سرعت اینترنت
-                </span>
-                <span class="bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 px-3 py-1 rounded-lg text-xs">
-                  IP Analysis
-                </span>
-                <span class="bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 px-3 py-1 rounded-lg text-xs">
-                  Network Tools
-                </span>
-              </div>
-
-              <div class="mt-auto">
-                <a href="https://klidari.ir/project/IP_Analyzer/index.html"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="block text-center bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl transition-colors duration-300">
-                  مشاهده وب‌سایت
-                  <i class="fa-solid fa-arrow-left mr-2" aria-hidden="true"></i>
-                </a>
-              </div>
-
-            </div>
-          </article>
-
-          <!-- Project 05: Influenza -->
-          <article class="card-hover bg-gray-50 dark:bg-gray-900 rounded-2xl overflow-hidden shadow-xl flex flex-col scroll-reveal">
-
-            <a href="https://klidari.ir/project/Influenza/index.html"
-               target="_blank"
-               rel="noopener noreferrer"
-               aria-label="مشاهده وب‌سایت آموزشی آنفلوانزا">
-
-              <img
-                class="w-full h-56 object-cover"
-                src="https://wwwn.cdc.gov/phil/PHIL_Images/23225/23225_lores.jpg"
-                alt="تصویر علمی ویروس آنفلوانزا در وب‌سایت آموزشی"
-                width="900"
-                height="600"
-                loading="lazy"
-                decoding="async">
-
-            </a>
-
-            <div class="p-5 md:p-6 flex flex-col flex-1">
-
-              <div class="flex items-center justify-between gap-3 mb-3">
-                <span class="text-xs font-bold tracking-wider text-rose-600 dark:text-rose-400">
-                  HEALTH EDUCATION
-                </span>
-                <i class="fa-solid fa-shield-virus text-rose-500 text-xl" aria-hidden="true"></i>
-              </div>
-
-              <h3 class="text-xl md:text-2xl font-extrabold mb-3 text-gray-900 dark:text-white">
-                Influenza
-              </h3>
-
-              <h4 class="font-bold text-gray-800 dark:text-gray-100 mb-2">
-                طراحی و توسعه وب‌سایت آموزشی آنفلوانزا
-              </h4>
-
-              <p class="text-gray-600 dark:text-gray-300 text-sm leading-7 mb-5">
-                طراحی و توسعه یک وب‌سایت آموزشی با هدف افزایش آگاهی درباره آنفلوانزا،
-                علائم بیماری و روش‌های پیشگیری. محتوای این وب‌سایت به زبان ساده
-                اطلاعات لازم را برای شناخت بهتر بیماری و محافظت از سلامت افراد ارائه می‌دهد.
-              </p>
-
-              <div class="flex flex-wrap gap-2 mb-6">
-                <span class="bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 px-3 py-1 rounded-lg text-xs">
-                  طراحی وب‌سایت
-                </span>
-                <span class="bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 px-3 py-1 rounded-lg text-xs">
-                  آموزش سلامت
-                </span>
-                <span class="bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 px-3 py-1 rounded-lg text-xs">
-                  آگاهی‌بخشی
-                </span>
-                <span class="bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 px-3 py-1 rounded-lg text-xs">
-                  پیشگیری
-                </span>
-              </div>
-
-              <div class="mt-auto">
-                <a href="https://klidari.ir/project/Influenza/index.html"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="block text-center bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl transition-colors duration-300">
-                  مشاهده وب‌سایت
-                  <i class="fa-solid fa-arrow-left mr-2" aria-hidden="true"></i>
-                </a>
-              </div>
-
-            </div>
-          </article>
-
-        </div>
-
-        <!-- More Projects -->
-        <div class="mt-14 md:mt-20 text-center scroll-reveal">
-
-          <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-300 mb-5">
-            <i class="fa-solid fa-code-branch text-2xl" aria-hidden="true"></i>
+        <div class="flex flex-col md:flex-row gap-3 justify-between items-center mb-8">
+          <div class="flex flex-wrap justify-center gap-2" role="group" aria-label="فیلتر پروژه‌ها">
+            <button class="filter-btn active" data-filter="all" type="button" aria-pressed="true">همه پروژه‌ها</button>
+            <button class="filter-btn" data-filter="web" type="button" aria-pressed="false">طراحی و توسعه وب</button>
+            <button class="filter-btn" data-filter="frontend" type="button" aria-pressed="false">Front-End و UI</button>
+            <button class="filter-btn" data-filter="ai" type="button" aria-pressed="false">هوش مصنوعی و نرم‌افزار</button>
           </div>
+          <label class="relative w-full md:w-72">
+            <span class="sr-only">جست‌وجو در پروژه‌ها</span>
+            <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+            <input id="project-search" type="search" placeholder="جست‌وجوی پروژه..." class="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 py-3 pr-11 pl-4 text-sm outline-none focus:ring-2 focus:ring-blue-500">
+          </label>
+        </div>
 
-          <h2 class="text-xl md:text-2xl font-extrabold text-gray-900 dark:text-white mb-3">
-            وب‌سایت‌های بیشتری در راه هستند
-          </h2>
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
 
-          <p class="text-gray-600 dark:text-gray-300 leading-8">
-            نمونه‌کارهای جدید به‌زودی به این مجموعه اضافه خواهند شد.
-          </p>
+          <article class="project-card bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-2xl overflow-hidden flex flex-col" data-category="frontend web" data-search="rustica رستیکا طراحی وب فرانت اند ui ux">
+            <a class="project-cover block" href="https://klidari.ir/project/Wood/index.html" target="_blank" rel="noopener noreferrer" aria-label="مشاهده پروژه Rustica">
+              <img src="https://raw.githubusercontent.com/mahdiklidari190/Be/refs/heads/main/project/Wood/Image/p1.jpg" alt="نمای وب‌سایت Rustica" loading="lazy" decoding="async">
+              <span class="cover-overlay"></span><span class="absolute bottom-4 right-4 text-white text-xs font-bold">CLIENT PROJECT · WEB DESIGN</span>
+            </a>
+            <div class="p-5 md:p-6 flex flex-col flex-1">
+              <h3 class="text-xl font-black mb-2">Rustica | رستیکا</h3>
+              <p class="text-sm font-bold text-gray-700 dark:text-gray-200 mb-2">طراحی رابط کاربری و توسعه فرانت‌اند</p>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-7 mb-4">طراحی وب‌سایت رستیکا با تمرکز بر ظاهر مدرن، چیدمان منظم، نمایش مناسب محتوا و تجربه کاربری روان. این پروژه به‌عنوان یک کار اختصاصی برای کارفرما انجام شده است.</p>
+              <div class="flex flex-wrap gap-2 mb-5"><span class="tech-tag">Front-End</span><span class="tech-tag">UI Design</span><span class="tech-tag">Responsive</span></div>
+              <a class="project-link mt-auto" href="https://klidari.ir/project/Wood/index.html" target="_blank" rel="noopener noreferrer">مشاهده وب‌سایت <i class="fa-solid fa-arrow-left"></i></a>
+            </div>
+          </article>
+
+          <article class="project-card bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-2xl overflow-hidden flex flex-col" data-category="web frontend" data-search="darkwolf agency دارک ولف آژانس دیجیتال سئو چند زبانه">
+            <a class="project-cover block" href="https://darkwolfagency.com/" target="_blank" rel="noopener noreferrer" aria-label="مشاهده DARKWOLF AGENCY">
+              <img src="https://assets.awwwards.com/awards/element/2025/01/6776532f75307014522245.png" alt="تصویر معرفی DARKWOLF AGENCY" loading="lazy" decoding="async">
+              <span class="cover-overlay"></span><span class="absolute bottom-4 right-4 text-white text-xs font-bold">CUSTOM WEB DEVELOPMENT</span>
+            </a>
+            <div class="p-5 md:p-6 flex flex-col flex-1">
+              <h3 class="text-xl font-black mb-2">DARKWOLF AGENCY</h3>
+              <p class="text-sm font-bold text-gray-700 dark:text-gray-200 mb-2">طراحی و توسعه اختصاصی وب‌سایت</p>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-7 mb-4">توسعه وب‌سایت آژانس با ساختار اختصاصی، صفحات چندزبانه و تمرکز بر معرفی خدمات دیجیتال، توسعه وب و سئو. در این پروژه از قالب آماده استفاده نشده است.</p>
+              <div class="flex flex-wrap gap-2 mb-5"><span class="tech-tag">Custom Development</span><span class="tech-tag">SEO</span><span class="tech-tag">Multi-language</span></div>
+              <a class="project-link mt-auto" href="https://darkwolfagency.com/" target="_blank" rel="noopener noreferrer">مشاهده وب‌سایت <i class="fa-solid fa-arrow-left"></i></a>
+            </div>
+          </article>
+
+          <article class="project-card bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-2xl overflow-hidden flex flex-col" data-category="frontend web" data-search="pezeshkino پزشکینو پزشک نوبت دهی دکتر رزرو وقت">
+            <a class="project-cover block" href="https://linter-pluck-93878513.figma.site/#/dashboard" target="_blank" rel="noopener noreferrer" aria-label="مشاهده پروژه پزشکینو">
+              <div class="cover-placeholder" style="background:radial-gradient(circle at 20% 20%,#38bdf8,transparent 35%),linear-gradient(135deg,#123c68,#172554 60%,#312e81)">
+                <i class="fa-solid fa-calendar-check text-6xl"></i><strong class="text-2xl">پزشکینو</strong><span class="text-sm text-blue-100">Doctor Appointment UI</span>
+              </div>
+              <span class="cover-overlay"></span><span class="absolute bottom-4 right-4 text-white text-xs font-bold">FRONT-END · FIGMA SITE</span>
+            </a>
+            <div class="p-5 md:p-6 flex flex-col flex-1">
+              <h3 class="text-xl font-black mb-2">پزشکینو</h3>
+              <p class="text-sm font-bold text-gray-700 dark:text-gray-200 mb-2">رابط کاربری سامانه نوبت‌گیری پزشک</p>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-7 mb-4">طراحی فرانت‌اند یک سامانه نوبت‌گیری آنلاین پزشکان با تمرکز بر دسترسی ساده به بخش‌های مختلف، نمایش اطلاعات و مسیر کاربری روشن. نسخه معرفی‌شده در حال حاضر فرانت‌اند است و نباید آن را سامانه رزرو متصل به Backend معرفی کرد.</p>
+              <div class="flex flex-wrap gap-2 mb-5"><span class="tech-tag">Front-End</span><span class="tech-tag">UI / UX</span><span class="tech-tag">Appointment UI</span></div>
+              <a class="project-link mt-auto" href="https://linter-pluck-93878513.figma.site/#/dashboard" target="_blank" rel="noopener noreferrer">مشاهده نمونه تعاملی <i class="fa-solid fa-arrow-left"></i></a>
+            </div>
+          </article>
+
+          <article class="project-card bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-2xl overflow-hidden flex flex-col" data-category="web frontend" data-search="karsaz کارساز وب سایت">
+            <div class="project-cover"><div class="cover-placeholder" style="background:linear-gradient(135deg,#0f766e,#164e63 55%,#0f172a)"><i class="fa-solid fa-briefcase text-6xl"></i><strong class="text-3xl">KARSAZ</strong><span class="text-sm text-teal-100">Web Project</span></div></div>
+            <div class="p-5 md:p-6 flex flex-col flex-1">
+              <h3 class="text-xl font-black mb-2">Karsaz</h3>
+              <p class="text-sm font-bold text-gray-700 dark:text-gray-200 mb-2">پروژه وب</p>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-7 mb-4">یکی از پروژه‌های وب معرفی‌شده در مجموعه نمونه‌کارها. برای مشاهده نسخه آنلاین و بررسی مستقیم ساختار و رابط کاربری، از لینک پروژه استفاده کنید.</p>
+              <div class="flex flex-wrap gap-2 mb-5"><span class="tech-tag">Web Project</span><span class="tech-tag">Online Demo</span></div>
+              <a class="project-link mt-auto" href="https://karsaz.vercel.app/" target="_blank" rel="noopener noreferrer">مشاهده پروژه <i class="fa-solid fa-arrow-left"></i></a>
+            </div>
+          </article>
+
+          <article class="project-card bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-2xl overflow-hidden flex flex-col" data-category="web frontend" data-search="flxfy فلکسی وب سایت">
+            <div class="project-cover"><div class="cover-placeholder" style="background:linear-gradient(135deg,#7c3aed,#312e81 60%,#111827)"><i class="fa-solid fa-layer-group text-6xl"></i><strong class="text-3xl">FlxFy</strong><span class="text-sm text-violet-100">Web Project</span></div></div>
+            <div class="p-5 md:p-6 flex flex-col flex-1">
+              <h3 class="text-xl font-black mb-2">FlxFy</h3>
+              <p class="text-sm font-bold text-gray-700 dark:text-gray-200 mb-2">پروژه وب</p>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-7 mb-4">پروژه‌ای دیگر از مجموعه کارهای وب. نسخه آنلاین برای مشاهده خروجی و بررسی تجربه کاربری در دسترس است.</p>
+              <div class="flex flex-wrap gap-2 mb-5"><span class="tech-tag">Web Project</span><span class="tech-tag">Online Demo</span></div>
+              <a class="project-link mt-auto" href="https://flxfysal.vercel.app/" target="_blank" rel="noopener noreferrer">مشاهده پروژه <i class="fa-solid fa-arrow-left"></i></a>
+            </div>
+          </article>
+
+          <article class="project-card bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-2xl overflow-hidden flex flex-col" data-category="ai" data-search="sms ai پیامک تبلیغاتی کلاهبرداری اندروید هوش مصنوعی">
+            <div class="project-cover"><div class="cover-placeholder" style="background:radial-gradient(circle at 75% 20%,#22c55e,transparent 30%),linear-gradient(135deg,#064e3b,#0f172a)"><i class="fa-solid fa-message text-6xl"></i><strong class="text-3xl">SMS_AI</strong><span class="text-sm text-green-100">Smart SMS Classification</span></div></div>
+            <div class="p-5 md:p-6 flex flex-col flex-1">
+              <h3 class="text-xl font-black mb-2">SMS_AI</h3>
+              <p class="text-sm font-bold text-gray-700 dark:text-gray-200 mb-2">تشخیص پیامک‌های تبلیغاتی و مشکوک</p>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-7 mb-4">پروژه اندرویدی با هدف دسته‌بندی پیامک‌ها و کمک به شناسایی پیامک‌های تبلیغاتی و کلاهبرداری. تمرکز پروژه بر کاهش خطا در تشخیص و بهبود تجربه مدیریت پیامک‌هاست.</p>
+              <div class="flex flex-wrap gap-2 mb-5"><span class="tech-tag">Android</span><span class="tech-tag">AI / ML</span><span class="tech-tag">SMS Classification</span></div>
+              <span class="project-link disabled mt-auto">اطلاعات نسخه عمومی به‌زودی</span>
+            </div>
+          </article>
+
+          <article class="project-card bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-2xl overflow-hidden flex flex-col" data-category="web frontend" data-search="vitalage سلامت دیجیتال سن عملکردی بدن">
+            <a class="project-cover block" href="https://klidari.ir/project/BodyAge/index.html" target="_blank" rel="noopener noreferrer" aria-label="مشاهده VitalAge">
+              <img src="https://res-3.cloudinary.com/gll/image/upload/v1772901353/jd01tef9va8aoxuaauih.jpg" alt="نمای وب‌سایت VitalAge" loading="lazy" decoding="async"><span class="cover-overlay"></span><span class="absolute bottom-4 right-4 text-white text-xs font-bold">HEALTH & WELLNESS</span>
+            </a>
+            <div class="p-5 md:p-6 flex flex-col flex-1">
+              <h3 class="text-xl font-black mb-2">VitalAge</h3>
+              <p class="text-sm font-bold text-gray-700 dark:text-gray-200 mb-2">وب‌سایت سلامت دیجیتال</p>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-7 mb-4">طراحی یک صفحه وب برای ارزیابی برخی توانایی‌های عملکردی و شناختی با نمایش نتایج به کاربر. این ابزار ماهیت غربالگری و اطلاع‌رسانی دارد و جایگزین تشخیص پزشکی نیست.</p>
+              <div class="flex flex-wrap gap-2 mb-5"><span class="tech-tag">Web Development</span><span class="tech-tag">Health UI</span><span class="tech-tag">Interactive Tests</span></div>
+              <a class="project-link mt-auto" href="https://klidari.ir/project/BodyAge/index.html" target="_blank" rel="noopener noreferrer">مشاهده وب‌سایت <i class="fa-solid fa-arrow-left"></i></a>
+            </div>
+          </article>
+
+          <article class="project-card bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-2xl overflow-hidden flex flex-col" data-category="web" data-search="netscope شبکه اینترنت ip پینگ تست سرعت">
+            <a class="project-cover block" href="https://klidari.ir/project/IP_Analyzer/index.html" target="_blank" rel="noopener noreferrer" aria-label="مشاهده NETSCOPE">
+              <img src="https://cdn.iplocation.net/assets/images/blog/2026/featured/visitors-ip-addresses.png" alt="تصویر مفهومی تحلیل IP و شبکه" loading="lazy" decoding="async"><span class="cover-overlay"></span><span class="absolute bottom-4 right-4 text-white text-xs font-bold">NETWORK TOOLS</span>
+            </a>
+            <div class="p-5 md:p-6 flex flex-col flex-1">
+              <h3 class="text-xl font-black mb-2">NETSCOPE</h3>
+              <p class="text-sm font-bold text-gray-700 dark:text-gray-200 mb-2">ابزارهای بررسی شبکه و اینترنت</p>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-7 mb-4">وب‌سایتی برای نمایش و بررسی اطلاعات اتصال اینترنت، از جمله تست سرعت، پینگ و اطلاعات IP در یک محیط یکپارچه.</p>
+              <div class="flex flex-wrap gap-2 mb-5"><span class="tech-tag">Network Tools</span><span class="tech-tag">IP Analysis</span><span class="tech-tag">Web</span></div>
+              <a class="project-link mt-auto" href="https://klidari.ir/project/IP_Analyzer/index.html" target="_blank" rel="noopener noreferrer">مشاهده وب‌سایت <i class="fa-solid fa-arrow-left"></i></a>
+            </div>
+          </article>
+
+          <article class="project-card bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-2xl overflow-hidden flex flex-col" data-category="web frontend" data-search="influenza آنفلوانزا آموزش سلامت">
+            <a class="project-cover block" href="https://klidari.ir/project/Influenza/index.html" target="_blank" rel="noopener noreferrer" aria-label="مشاهده وب‌سایت آموزشی آنفلوانزا">
+              <img src="https://wwwn.cdc.gov/phil/PHIL_Images/23225/23225_lores.jpg" alt="تصویر علمی ویروس آنفلوانزا" loading="lazy" decoding="async"><span class="cover-overlay"></span><span class="absolute bottom-4 right-4 text-white text-xs font-bold">HEALTH EDUCATION</span>
+            </a>
+            <div class="p-5 md:p-6 flex flex-col flex-1">
+              <h3 class="text-xl font-black mb-2">Influenza</h3>
+              <p class="text-sm font-bold text-gray-700 dark:text-gray-200 mb-2">وب‌سایت آموزشی آنفلوانزا</p>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-7 mb-4">وب‌سایتی آموزشی برای آشنایی با آنفلوانزا، علائم و روش‌های پیشگیری، با هدف ارائه اطلاعات قابل فهم به کاربران.</p>
+              <div class="flex flex-wrap gap-2 mb-5"><span class="tech-tag">Web Design</span><span class="tech-tag">Health Education</span></div>
+              <a class="project-link mt-auto" href="https://klidari.ir/project/Influenza/index.html" target="_blank" rel="noopener noreferrer">مشاهده وب‌سایت <i class="fa-solid fa-arrow-left"></i></a>
+            </div>
+          </article>
+
+          <article class="project-card bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-2xl overflow-hidden flex flex-col" data-category="frontend web" data-search="پنل مدیریت dashboard admin panel ویدیو آپارات">
+            <div class="project-cover"><div class="cover-placeholder" style="background:linear-gradient(135deg,#334155,#0f172a 65%,#1e40af)"><i class="fa-solid fa-gauge-high text-6xl"></i><strong class="text-2xl">ADMIN PANEL</strong><span class="text-sm text-slate-200">Management Dashboard</span></div></div>
+            <div class="p-5 md:p-6 flex flex-col flex-1">
+              <h3 class="text-xl font-black mb-2">پنل مدیریت سایت</h3>
+              <p class="text-sm font-bold text-gray-700 dark:text-gray-200 mb-2">طراحی و پیاده‌سازی پنل مدیریتی</p>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-7 mb-4">نمونه‌ای از کارهای انجام‌شده در زمینه طراحی پنل مدیریت و رابط کاربری بخش مدیریتی. ویدئوی معرفی برای مشاهده در دسترس است.</p>
+              <div class="flex flex-wrap gap-2 mb-5"><span class="tech-tag">Dashboard UI</span><span class="tech-tag">Admin Panel</span></div>
+              <a class="project-link mt-auto" href="https://www.aparat.com/v/fszae86?refererRef=search" target="_blank" rel="noopener noreferrer">مشاهده ویدئوی معرفی <i class="fa-solid fa-play"></i></a>
+            </div>
+          </article>
+
+          <article class="project-card bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-2xl overflow-hidden flex flex-col" data-category="web frontend" data-search="cafe land کافه لند پروژه وب">
+            <div class="project-cover"><div class="cover-placeholder" style="background:linear-gradient(135deg,#92400e,#451a03 65%,#1f2937)"><i class="fa-solid fa-mug-hot text-6xl"></i><strong class="text-3xl">Cafe Land</strong><span class="text-sm text-amber-100">Web Project</span></div></div>
+            <div class="p-5 md:p-6 flex flex-col flex-1">
+              <h3 class="text-xl font-black mb-2">Cafe Land</h3>
+              <p class="text-sm font-bold text-gray-700 dark:text-gray-200 mb-2">پروژه مرتبط با وب</p>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-7 mb-4">از پروژه‌هایی که در سوابق کاری و نمونه‌کارها به آن اشاره شده است. لینک عمومی برای نمایش در این صفحه در اختیار نیست.</p>
+              <div class="flex flex-wrap gap-2 mb-5"><span class="tech-tag">Web Project</span></div>
+              <span class="project-link disabled mt-auto">لینک عمومی ثبت نشده</span>
+            </div>
+          </article>
+
+          <article class="project-card bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-2xl overflow-hidden flex flex-col" data-category="web" data-search="نوین صنعت پرتو گستر وندا شرکت پروژه">
+            <div class="project-cover"><div class="cover-placeholder" style="background:linear-gradient(135deg,#475569,#1e293b 65%,#0f172a)"><i class="fa-solid fa-industry text-6xl"></i><strong class="text-xl text-center px-4">نوین صنعت پرتو گستر وندا</strong><span class="text-sm text-slate-200">Company Project</span></div></div>
+            <div class="p-5 md:p-6 flex flex-col flex-1">
+              <h3 class="text-xl font-black mb-2">نوین صنعت پرتو گستر وندا</h3>
+              <p class="text-sm font-bold text-gray-700 dark:text-gray-200 mb-2">پروژه مرتبط با شرکت</p>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-7 mb-4">یکی از تجربه‌های کاری معرفی‌شده در حوزه پروژه‌های شرکتی. برای جلوگیری از درج آدرس اشتباه، تا زمان ثبت لینک رسمی فقط نام پروژه نمایش داده می‌شود.</p>
+              <div class="flex flex-wrap gap-2 mb-5"><span class="tech-tag">Company Project</span></div>
+              <span class="project-link disabled mt-auto">لینک عمومی ثبت نشده</span>
+            </div>
+          </article>
 
         </div>
 
+        <p id="no-results" class="hidden text-center text-gray-500 dark:text-gray-400 py-12">پروژه‌ای با این عبارت یا دسته‌بندی پیدا نشد.</p>
+
+        <div class="mt-14 rounded-3xl p-7 md:p-10 bg-slate-900 text-white text-center">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-500/20 text-blue-300 flex items-center justify-center text-2xl mb-5"><i class="fa-solid fa-code"></i></div>
+          <h2 class="text-2xl md:text-3xl font-black mb-3">برای همکاری یا مشاهده جزئیات بیشتر آماده‌ام</h2>
+          <p class="text-sm md:text-base leading-8 text-slate-300 max-w-2xl mx-auto mb-6">اگر برای توسعه وب‌سایت، ساخت یک سامانه اختصاصی یا بررسی یک ایده نرم‌افزاری به همکاری نیاز دارید، می‌توانید از طریق راه‌های ارتباطی سایت با من در تماس باشید.</p>
+          <a href="/#contact" class="inline-flex items-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 px-6 py-3 font-bold transition">ارتباط با من <i class="fa-solid fa-arrow-left"></i></a>
+        </div>
       </div>
     </section>
-
   </main>
 
-  <!-- Footer -->
   <div id="footer-container"></div>
-
-  <!-- Main JavaScript -->
   <script src="/js/script.js" defer></script>
+  <script>
+    (() => {
+      const buttons = [...document.querySelectorAll('.filter-btn')];
+      const cards = [...document.querySelectorAll('.project-card')];
+      const search = document.getElementById('project-search');
+      const noResults = document.getElementById('no-results');
+      let activeFilter = 'all';
 
+      function updateProjects() {
+        const query = (search.value || '').trim().toLocaleLowerCase('fa-IR');
+        let visible = 0;
+        cards.forEach(card => {
+          const categories = (card.dataset.category || '').split(/\s+/);
+          const searchable = (card.dataset.search || '') + ' ' + card.innerText;
+          const matchesFilter = activeFilter === 'all' || categories.includes(activeFilter);
+          const matchesSearch = !query || searchable.toLocaleLowerCase('fa-IR').includes(query);
+          const show = matchesFilter && matchesSearch;
+          card.hidden = !show;
+          if (show) visible++;
+        });
+        noResults.classList.toggle('hidden', visible !== 0);
+      }
+
+      buttons.forEach(button => {
+        button.addEventListener('click', () => {
+          activeFilter = button.dataset.filter;
+          buttons.forEach(item => {
+            const selected = item === button;
+            item.classList.toggle('active', selected);
+            item.setAttribute('aria-pressed', String(selected));
+          });
+          updateProjects();
+        });
+      });
+      search.addEventListener('input', updateProjects);
+    })();
+  </script>
 </body>
 </html>
